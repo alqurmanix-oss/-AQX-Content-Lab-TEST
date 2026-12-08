@@ -416,7 +416,7 @@ article ol li{counter-increment:c}article ol li:before{content:counter(c);positi
     <div class="pane" id="p-quiz"><div id="qz"></div></div>
     <div class="pane" id="p-fav"><h5>⭐ اقتباساتي المحفوظة</h5><div id="fl"><p>حدّد أي فقرة في المقال واضغط «حفظ».</p></div></div>
     <div class="pane" id="p-share">
-      <h5>شارك المقال</h5><div class="row"><button data-sh="wa">واتساب</button><button data-sh="tg">تليجرام</button><button data-sh="x">X</button><button data-sh="fb">فيسبوك</button><button data-sh="in">لينكدإن</button><button data-sh="ml">بريد</button><button data-sh="nat">📱 أندرويد/نظام</button></div>
+      <h5>شارك المقال</h5><div class="row"><button data-sh="wa">واتساب</button><button data-sh="tg">تليجرام</button><button data-sh="x">X</button><button data-sh="fb">فيسبوك</button><button data-sh="in">لينكدإن</button><button data-sh="ml">بريد</button><button data-sh="nat">📱 أندرويد/نظام</button></div><h5 style="margin-top:22px">🌐 ترجمة المقال</h5><div class="row"><button data-tr="en">English</button><button data-tr="fr">Français</button><button data-tr="es">Español</button><button data-tr="de">Deutsch</button><button data-tr="tr">Türkçe</button></div>
     </div>
   </div>
 </div>
@@ -487,7 +487,30 @@ var fs=19;function F(d){fs=Math.min(30,Math.max(14,fs+d));R.style.setProperty('-
 $$('[data-m]').forEach(function(b){b.onclick=function(){R.classList.remove('light','sepia');if(b.dataset.m)R.classList.add(b.dataset.m);L.set('mode',b.dataset.m)}});var md=L.get('mode','');if(md)R.classList.add(md);
 $('#fc').onclick=function(){R.classList.toggle('focus');toast('تم تبديل القراءة المركّزة')};
 /* استماع */
-var sp=0;function listen(){var s=window.speechSynthesis;if(!s)return toast('المتصفح لا يدعم الاستماع');if(sp){s.cancel();sp=0;return toast('تم الإيقاف')}var u=new SpeechSynthesisUtterance($('#art').innerText.slice(0,32000));u.lang='ar-SA';u.rate=.95;u.onend=function(){sp=0};s.speak(u);sp=1;toast('🎧 جاري الاستماع')}
+var sp=0,listenQueue=[],listenIndex=0;
+function listen(){
+ var synth=window.speechSynthesis;
+ if(!synth||!window.SpeechSynthesisUtterance)return toast('المتصفح لا يدعم الاستماع الصوتي');
+ if(synth.speaking&&!synth.paused){synth.pause();toast('⏸ تم إيقاف الاستماع مؤقتاً');return}
+ if(synth.paused){synth.resume();toast('▶ تم استكمال الاستماع');return}
+ synth.cancel();
+ listenQueue=$('#art p, #art h2, #art h3, #art li').map(function(e){return e.innerText.trim()}).filter(function(t){return t.length>0});
+ if(!listenQueue.length)listenQueue=[$('#art').innerText.trim()];
+ listenIndex=0;sp=1;
+ var voices=synth.getVoices(),voice=voices.find(function(v){return /^ar([_-]|$)/i.test(v.lang)})||voices.find(function(v){return /arab/i.test(v.name)});
+ function speakNext(){
+  if(!sp)return;
+  if(listenIndex>=listenQueue.length){sp=0;toast('✅ انتهت قراءة المقال');return}
+  var u=new SpeechSynthesisUtterance(listenQueue[listenIndex++]);
+  u.lang=voice?voice.lang:'ar';
+  if(voice)u.voice=voice;
+  u.rate=.95;u.pitch=1;
+  u.onend=speakNext;
+  u.onerror=function(e){if(e.error!=='canceled'){sp=0;toast('تعذر إكمال الاستماع')}};
+  synth.speak(u);
+ }
+ speakNext();toast('🎧 بدأ الاستماع إلى المقال');
+}
 ['#dl','#ls','#heroListen'].forEach(function(s){$(s).onclick=listen});
 /* FAQ */
 $$('.fq button').forEach(function(b){b.onclick=function(){var f=b.parentNode,o=f.classList.contains('open');$$('.fq').forEach(function(x){x.classList.remove('open')});if(!o)f.classList.add('open')}});$('.fq').classList.add('open');
@@ -511,8 +534,27 @@ $('#sw').onclick=function(){open('https://wa.me/?text='+encodeURIComponent('«'+
 $('#sk').onclick=function(){var c=document.createElement('canvas');c.width=1080;c.height=1080;var x=c.getContext('2d'),g=x.createLinearGradient(0,0,1080,1080);g.addColorStop(0,'#2a1163');g.addColorStop(1,'#0e4a6b');x.fillStyle=g;x.fillRect(0,0,1080,1080);x.fillStyle='#f5c451';x.font='bold 220px serif';x.textAlign='center';x.fillText('”',540,260);x.fillStyle='#fff';x.font='bold 46px Cairo,sans-serif';x.direction='rtl';var w=stx.split(' '),l='',y=380,ls=[];w.forEach(function(k){if(x.measureText(l+' '+k).width>860){ls.push(l);l=k}else l+=' '+k});ls.push(l);ls.slice(0,9).forEach(function(s){x.fillText(s.trim(),540,y);y+=72});x.fillStyle='#f5c451';x.font='bold 36px Cairo,sans-serif';x.fillText('AQX CAPITAL — نقود الرؤية. نصنع التأثير.',540,1020);var a=document.createElement('a');a.download='aqx-quote.png';a.href=c.toDataURL();a.click();sel.style.display='none';toast('🖼 تم إنشاء البطاقة')};
 /* مشاركة */
 var U=function(){return encodeURIComponent(location.href)},TT=encodeURIComponent('لماذا نعجز عن تغيير حياتنا رغم معرفتنا بما يجب فعله؟');
-$$('[data-sh]').forEach(function(b){b.onclick=function(){var k=b.dataset.sh;if(k==='nat'){if(navigator.share)navigator.share({title:document.title,url:location.href});else toast('المشاركة غير مدعومة');return}
-var m={wa:'https://wa.me/?text='+TT+'%20'+U(),tg:'https://t.me/share/url?url='+U()+'&text='+TT,x:'https://twitter.com/intent/tweet?text='+TT+'&url='+U(),fb:'https://www.facebook.com/sharer/sharer.php?u='+U(),in:'https://www.linkedin.com/sharing/share-offsite/?url='+U(),ml:'mailto:?subject='+TT+'&body='+U()};open(m[k])}});
+function copyShareLink(){
+ var text=document.title+'\\n'+location.href;
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast('تم نسخ رابط المقال للمشاركة ✓')}).catch(function(){toast('تعذر النسخ؛ انسخ الرابط من شريط العنوان')});return}
+ var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');toast('تم نسخ رابط المقال ✓')}catch(e){toast('تعذر النسخ؛ انسخ الرابط من شريط العنوان')}t.remove();
+}
+$('[data-sh]').forEach(function(b){b.onclick=function(){
+ var k=b.dataset.sh;
+ if(k==='nat'){
+  if(navigator.share){navigator.share({title:document.title,text:'اقرأ هذا المقال من AQX CAPITAL',url:location.href}).catch(function(e){if(e.name!=='AbortError')copyShareLink()})}
+  else copyShareLink();
+  return;
+ }
+ var m={wa:'https://wa.me/?text='+TT+'%20'+U(),tg:'https://t.me/share/url?url='+U()+'&text='+TT,x:'https://twitter.com/intent/tweet?text='+TT+'&url='+U(),fb:'https://www.facebook.com/sharer/sharer.php?u='+U(),in:'https://www.linkedin.com/sharing/share-offsite/?url='+U(),ml:'mailto:?subject='+TT+'&body='+U()};
+ if(m[k])window.open(m[k],'_blank','noopener');
+}});
+$('[data-tr]').forEach(function(b){b.onclick=function(){
+ var target=b.dataset.tr;
+ var url='https://translate.google.com/translate?sl=auto&tl='+encodeURIComponent(target)+'&u='+encodeURIComponent(location.href);
+ window.open(url,'_blank','noopener');
+ toast('جارٍ فتح ترجمة المقال');
+}});
 $('#cp').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(location.href);toast('تم نسخ الرابط ✓')};$('#pr').onclick=function(){print()};
 ['sugg','fix','rep'].forEach(function(i){$('#'+i).onclick=function(){location.href='mailto:?subject='+encodeURIComponent({sugg:'اقتراح موضوع - AQX',fix:'اقتراح تصحيح - AQX',rep:'بلاغ عن مشكلة - AQX'}[i])+'&body='+U()}});
 /* ملاحظات */
