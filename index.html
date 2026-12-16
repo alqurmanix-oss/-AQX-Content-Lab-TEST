@@ -669,7 +669,7 @@ requestAnimationFrame(frame);
       var body = document.createElement('div');
       var name = document.createElement('div');
       name.className = 'nm';
-      name.textContent = review.title || 'مستخدم AQX';
+      name.textContent = (review.title || 'مستخدم AQX') + (review.moderation_status === 'pending' ? ' · قيد المراجعة' : '');
       var rating = document.createElement('div');
       rating.className = 'st';
       rating.textContent = stars(review.rating);
