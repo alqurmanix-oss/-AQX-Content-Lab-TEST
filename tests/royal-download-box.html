@@ -1,0 +1,246 @@
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+.a3p{--em:#0b4a41;--jade:#14806c;--gold:#c59a3d;--shine:#fbeab0;--ivory:#fffdf6;--pink:#e84d8a;--vio:#7c4dff;position:fixed;z-index:99999;left:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:min(340px,calc(100vw - 32px));direction:rtl;text-align:center;font-family:Tajawal,Tahoma,sans-serif;pointer-events:none}
+.a3p *,.a3p *::before,.a3p *::after{box-sizing:border-box}
+.a3p button,.a3p a{font-family:inherit;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.a3p-card{position:relative;margin-bottom:16px;padding:6px;border-radius:170px 170px 28px 28px;background:linear-gradient(120deg,#c59a3d,#fbeab0,#e84d8a,#7c4dff,#12b5d6,#fbeab0,#c59a3d);background-size:400% 400%;animation:a3p-flow 7s linear infinite;box-shadow:0 30px 60px -18px rgba(11,74,65,.5),0 0 40px rgba(124,77,255,.25);opacity:0;visibility:hidden;transform:translateY(28px) scale(.9);transform-origin:bottom left;transition:opacity .35s,transform .55s cubic-bezier(.2,1.3,.4,1),visibility .55s}
+.a3p.is-open .a3p-card{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.a3p-inner{position:relative;overflow:auto;max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px);padding:30px 24px 22px;border-radius:164px 164px 22px 22px;background:radial-gradient(circle at 50% 0,#d8f7ec,transparent 60%),radial-gradient(circle at 0 100%,#ffe3f0,transparent 50%),var(--ivory)}
+.a3p-inner::after{content:"";position:absolute;top:8px;left:8px;right:8px;bottom:8px;border:1px dashed rgba(197,154,61,.6);border-radius:156px 156px 15px 15px;pointer-events:none}
+.a3p-seal{display:block;width:88px;height:88px;margin:0 auto 12px;filter:drop-shadow(0 8px 12px rgba(11,74,65,.35))}
+.a3p-star{transform-origin:50% 50%;animation:a3p-spin 14s linear infinite}
+.a3p-title{margin:0 0 8px;font:700 25px/1.5 "El Messiri",Tahoma,serif;background:linear-gradient(90deg,#0b4a41,#7c4dff,#e84d8a,#c59a3d,#0b4a41);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:a3p-flow 5s linear infinite}
+.a3p-text{margin:0 auto 18px;max-width:250px;font-size:15px;line-height:1.9;color:#2f5a52;font-weight:500;animation:a3p-blink 2.2s ease-in-out infinite}
+.a3p a.a3p-download{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;overflow:hidden;min-height:54px;border-radius:16px;font-size:18px;font-weight:800;text-decoration:none;color:var(--shine);background:linear-gradient(135deg,var(--jade),var(--em) 70%);box-shadow:inset 0 0 0 1px var(--gold),0 12px 22px -10px var(--em);transition:transform .25s;animation:a3p-glowbtn 2.4s ease-in-out infinite}
+.a3p a.a3p-download:hover{color:#fff;transform:translateY(-3px)}
+.a3p-download::before{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,244,200,.5),transparent);animation:a3p-sweep 3s ease-in-out infinite}
+.a3p-download svg{width:22px;height:22px;flex:none}
+.a3p a.a3p-preview{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;overflow:hidden;min-height:52px;margin-top:10px;border-radius:16px;font-size:17px;font-weight:800;text-decoration:none;color:#e9fbff;background:linear-gradient(120deg,#1a0a55,#4b2fc9,#0e86b8,#4b2fc9,#1a0a55);background-size:300% 100%;box-shadow:inset 0 0 0 1px rgba(125,249,255,.7),0 12px 22px -10px #4b2fc9;transition:transform .25s,box-shadow .25s;animation:a3p-flow 6s linear infinite}
+.a3p a.a3p-preview:hover{color:#fff;transform:translateY(-3px);box-shadow:inset 0 0 0 1.5px #7df9ff,0 0 28px 4px rgba(125,249,255,.55)}
+.a3p-preview::before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;animation:a3p-twinkle 1.8s ease-in-out infinite;background-image:radial-gradient(1.5px 1.5px at 12% 30%,#fff,transparent),radial-gradient(1px 1px at 30% 70%,#7df9ff,transparent),radial-gradient(1.5px 1.5px at 55% 25%,#ffe29a,transparent),radial-gradient(1px 1px at 75% 65%,#fff,transparent),radial-gradient(1.5px 1.5px at 90% 35%,#ff7ac6,transparent)}
+.a3p-preview svg{position:relative;width:23px;height:23px;flex:none;animation:a3p-orbit 3s ease-in-out infinite}
+.a3p-preview span{position:relative}
+.a3p .a3p-close{margin-top:8px;padding:8px 18px;border:0;background:none;cursor:pointer;font-size:14px;color:#6d827d}
+.a3p .a3p-close:hover{color:var(--em);text-decoration:underline}
+.a3p .a3p-toggle{display:flex;align-items:center;gap:12px;margin:0;padding:8px 8px 8px 26px;cursor:pointer;border:2px solid transparent;border-radius:60px;color:#fff;font-size:17px;font-weight:800;line-height:1.4;background:linear-gradient(135deg,var(--jade),var(--em)) padding-box,linear-gradient(120deg,#fbeab0,#e84d8a,#7c4dff,#12b5d6,#fbeab0) border-box;box-shadow:0 14px 30px -10px rgba(11,74,65,.7);transition:transform .25s}
+.a3p .a3p-toggle:hover{transform:translateY(-3px)}
+.a3p-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:var(--em);background:linear-gradient(135deg,#fff5c9,var(--gold));animation:a3p-pulse 1.6s ease-out 3}
+.a3p-icon svg{width:24px;height:24px;transition:transform .4s}
+.a3p.is-open .a3p-icon svg{transform:rotate(180deg)}
+.a3p button:focus-visible,.a3p a:focus-visible{outline:3px solid #e0a100;outline-offset:3px}
+@keyframes a3p-flow{0%{background-position:0 50%}100%{background-position:300% 50%}}
+@keyframes a3p-spin{to{transform:rotate(360deg)}}
+@keyframes a3p-blink{0%,100%{opacity:1;text-shadow:0 0 12px rgba(20,128,108,.45)}50%{opacity:.2;text-shadow:none}}
+@keyframes a3p-glowbtn{0%,100%{box-shadow:inset 0 0 0 1px var(--gold),0 12px 22px -10px var(--em)}50%{box-shadow:inset 0 0 0 2px var(--shine),0 0 26px 4px rgba(47,209,160,.65),0 12px 22px -10px var(--em)}}
+@keyframes a3p-sweep{0%{left:-60%}60%,100%{left:130%}}
+@keyframes a3p-twinkle{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes a3p-orbit{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-3px) rotate(8deg)}}
+@keyframes a3p-pulse{0%{box-shadow:0 0 0 0 rgba(251,234,176,.9)}100%{box-shadow:0 0 0 16px rgba(251,234,176,0)}}
+@media (max-width:480px){.a3p{left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:auto}.a3p .a3p-toggle{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.a3p,.a3p *{animation:none!important;transition:none!important}}
+</style>
+
+<div class="a3p" id="a3pBox">
+  <div class="a3p-card" id="a3pPanel" role="dialog" aria-labelledby="a3pTitle">
+    <div class="a3p-inner">
+      <svg class="a3p-seal" viewBox="0 0 100 100" aria-hidden="true">
+        <defs><linearGradient id="a3pGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbeab0"/><stop offset=".5" stop-color="#c59a3d"/><stop offset="1" stop-color="#8d6a22"/></linearGradient></defs>
+        <g class="a3p-star" fill="url(#a3pGold)">
+          <rect x="18" y="18" width="64" height="64" rx="5"/>
+          <rect x="18" y="18" width="64" height="64" rx="5" transform="rotate(45 50 50)"/>
+        </g>
+        <circle cx="50" cy="50" r="28" fill="#0b4a41"/>
+        <path d="M50 35v24m-11-10 11 11 11-11M38 66h24" fill="none" stroke="#fbeab0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h2 class="a3p-title" id="a3pTitle">قالبك جاهز للتحميل</h2>
+      <p class="a3p-text">هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة، لقد تم توليد هذا النص من مولد النص العربى</p>
+      <a class="a3p-download" href="https://arabic3professional.blogspot.com/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg>
+        تحميل القالب
+      </a>
+      <a class="a3p-preview" href="https://aqx-nexcode.blogspot.com/p/blog-page.html?m=1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-25 12 12)"/></svg>
+        <span>معاينة</span>
+      </a>
+      <button type="button" class="a3p-close">إغلاق</button>
+    </div>
+  </div>
+  <button type="button" class="a3p-toggle" aria-expanded="false" aria-controls="a3pPanel">
+    <span class="a3p-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>
+    </span>
+    تحميل القالب
+  </button>
+</div>
+
+<script>
+/*PORTAL_START*/
+window.a3pPortal=function(url){
+var go=function(){location.href=url};
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){go();return}
+if(window.__a3pBusy)return;
+window.__a3pBusy=1;
+var AC=window.AudioContext||window.webkitAudioContext,ac=null,an=null,bins=null;
+var ov=document.createElement('div');
+ov.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;background:#07041f;opacity:0;transition:opacity .35s;touch-action:none';
+var cv=document.createElement('canvas');
+cv.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;display:block';
+var tx=document.createElement('div');
+tx.style.cssText='position:absolute;left:0;right:0;bottom:calc(12% + env(safe-area-inset-bottom,0px));text-align:center;direction:rtl;color:#e9fbff;font:800 20px/1.6 Tajawal,Tahoma,sans-serif;text-shadow:0 0 14px #12b5d6,0 0 30px #7c4dff;pointer-events:none';
+tx.textContent='جارٍ فتح البوابة';
+var sk=document.createElement('button');
+sk.type='button';sk.textContent='تخطي';
+sk.style.cssText='position:absolute;top:calc(16px + env(safe-area-inset-top,0px));left:16px;padding:8px 18px;border:1px solid rgba(255,255,255,.35);border-radius:30px;background:rgba(255,255,255,.12);color:#fff;font:700 14px Tajawal,Tahoma,sans-serif;cursor:pointer';
+ov.appendChild(cv);ov.appendChild(tx);ov.appendChild(sk);document.body.appendChild(ov);
+requestAnimationFrame(function(){ov.style.opacity=1});
+
+function sound(){
+try{
+ac=new AC();if(ac.resume)ac.resume();
+var n=ac.currentTime+.02;
+var comp=ac.createDynamicsCompressor(),master=ac.createGain();
+master.gain.value=.9;
+an=ac.createAnalyser();an.fftSize=128;bins=new Uint8Array(an.frequencyBinCount);
+master.connect(comp);comp.connect(an);an.connect(ac.destination);
+function env(g,a,peak,hold,end){g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(peak,n+a);g.gain.setValueAtTime(peak,n+hold);g.gain.linearRampToValueAtTime(.0001,n+end)}
+var lp=ac.createBiquadFilter();lp.type='lowpass';lp.Q.value=6;
+lp.frequency.setValueAtTime(140,n);lp.frequency.exponentialRampToValueAtTime(2600,n+3.5);
+var dg=ac.createGain();env(dg,.8,.32,3.3,4.2);
+[[48,'sawtooth'],[48.8,'sawtooth'],[96.5,'sine']].forEach(function(o){
+var s=ac.createOscillator();s.type=o[1];
+s.frequency.setValueAtTime(o[0],n);s.frequency.exponentialRampToValueAtTime(o[0]*3,n+3.5);
+s.connect(lp);s.start(n);s.stop(n+4.3)});
+lp.connect(dg);dg.connect(master);
+var sw=ac.createOscillator();sw.type='sine';
+sw.frequency.setValueAtTime(180,n);sw.frequency.exponentialRampToValueAtTime(2800,n+3.5);
+var sg=ac.createGain();env(sg,1.2,.13,3.2,4);
+var lf=ac.createOscillator(),lg=ac.createGain();lf.frequency.value=8;lg.gain.value=.06;
+lf.connect(lg);lg.connect(sg.gain);
+sw.connect(sg);sg.connect(master);sw.start(n);sw.stop(n+4.3);lf.start(n);lf.stop(n+4.3);
+var len=ac.sampleRate*2,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);
+for(var i=len;i-->0;)d[i]=Math.random()*2-1;
+var ns=ac.createBufferSource();ns.buffer=buf;ns.loop=true;
+var bp=ac.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.4;
+bp.frequency.setValueAtTime(300,n);bp.frequency.exponentialRampToValueAtTime(7000,n+3.6);
+var ng=ac.createGain();
+ng.gain.setValueAtTime(.0001,n);ng.gain.setValueAtTime(.0001,n+.9);ng.gain.linearRampToValueAtTime(.55,n+3.4);ng.gain.linearRampToValueAtTime(.0001,n+4.2);
+ns.connect(bp);bp.connect(ng);ng.connect(master);ns.start(n);ns.stop(n+4.3);
+function ping(t,f,v,dur){
+var o=ac.createOscillator(),g=ac.createGain(),out=g;
+o.type='sine';o.frequency.value=f;
+g.gain.setValueAtTime(.0001,n+t);g.gain.exponentialRampToValueAtTime(v,n+t+.02);g.gain.exponentialRampToValueAtTime(.0001,n+t+dur);
+o.connect(g);
+if(ac.createStereoPanner){var p=ac.createStereoPanner();p.pan.value=Math.random()*2-1;g.connect(p);out=p}
+out.connect(master);o.start(n+t);o.stop(n+t+dur+.05)}
+[523.25,783.99,1174.66].forEach(function(f,i){ping(i*.12,f,.16,1.4)});
+var sc=[523.25,659.25,783.99,987.77,1174.66,1567.98,2093];
+for(var k=16;k-->0;)ping(.4+(16-k)*.17,sc[Math.floor(Math.random()*7)]*(Math.random()>.5?1:2),.05,.35);
+var ib=ac.createOscillator(),ig=ac.createGain();ib.type='sine';
+ib.frequency.setValueAtTime(170,n+3.45);ib.frequency.exponentialRampToValueAtTime(26,n+4.3);
+ig.gain.setValueAtTime(.0001,n+3.45);ig.gain.exponentialRampToValueAtTime(.7,n+3.5);ig.gain.exponentialRampToValueAtTime(.0001,n+4.4);
+ib.connect(ig);ig.connect(master);ib.start(n+3.45);ib.stop(n+4.5);
+}catch(e){ac=null;an=null}
+}
+if(AC)sound();
+if(navigator.vibrate)navigator.vibrate([40,60,40,60,120,80,220]);
+
+var c2=cv.getContext('2d'),W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2);
+function rs(){W=window.innerWidth;H=window.innerHeight;cv.width=W*dpr;cv.height=H*dpr}
+rs();window.addEventListener('resize',rs);
+var cols=['#7df9ff','#b794ff','#ff7ac6','#ffe29a','#ffffff'];
+function mk(){return{x:(Math.random()-.5)*2,y:(Math.random()-.5)*2,z:Math.random()*.97+.03,c:cols[Math.floor(Math.random()*5)]}}
+var st=[];for(var i=460;i-->0;)st.push(mk());
+function ss(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
+function nb(x,y,r,c){var q=c2.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,c);q.addColorStop(1,'rgba(0,0,0,0)');c2.fillStyle=q;c2.fillRect(-20,-20,W+40,H+40)}
+var t0=performance.now(),last=t0,fin=0,said=0;
+function end(){
+if(fin)return;
+fin=1;go();
+setTimeout(function(){window.removeEventListener('resize',rs);if(ov.parentNode)ov.parentNode.removeChild(ov);if(ac){try{ac.close()}catch(e){}}window.__a3pBusy=0},1800)}
+sk.addEventListener('click',end);
+
+function frame(now){
+if(fin)return;
+var t=(now-t0)/1000,dt=Math.min(.05,(now-last)/1000);last=now;
+var bass=0;
+if(an){an.getByteFrequencyData(bins);var sm=0;for(var j=6;j-->0;)sm+=bins[j];bass=sm/1530}
+var w=ss(1,2.1,t),e=ss(2.7,3.9,t),sp=.05+w*1.7,f=Math.max(W,H)*.22,X=W/2,Y=H/2;
+var sh=w*(1-e)*4;
+c2.setTransform(dpr,0,0,dpr,(Math.random()-.5)*sh*dpr,(Math.random()-.5)*sh*dpr);
+c2.globalCompositeOperation='source-over';c2.globalAlpha=1;
+var g=c2.createRadialGradient(X,Y,0,X,Y,Math.max(W,H)*.75);
+g.addColorStop(0,'#2a0f66');g.addColorStop(.5,'#10073a');g.addColorStop(1,'#04031a');
+c2.fillStyle=g;c2.fillRect(-20,-20,W+40,H+40);
+nb(W*.25+Math.sin(t*.5)*30,H*.3,Math.max(W,H)*.5,'rgba(232,77,138,.22)');
+nb(W*.8,H*.7+Math.cos(t*.4)*30,Math.max(W,H)*.5,'rgba(18,181,214,.2)');
+c2.globalCompositeOperation='lighter';c2.lineCap='round';
+st.forEach(function(s){
+var pz=s.z+sp*dt*(1+w*3);
+s.z-=sp*dt;
+if(.02>s.z){var n2=mk();s.x=n2.x;s.y=n2.y;s.z=1;s.c=n2.c;return}
+var ex=X+s.x*f/s.z,ey=Y+s.y*f/s.z,px=X+s.x*f/pz,py=Y+s.y*f/pz;
+c2.globalAlpha=Math.min(1,(1-s.z)*1.4+.15);
+c2.strokeStyle=s.c;c2.lineWidth=(1-s.z)*2.4+.4;
+c2.beginPath();c2.moveTo(px,py);c2.lineTo(ex,ey);c2.stroke()});
+
+var p=Math.min(1,t/1.4),pp=1+2.70158*Math.pow(p-1,3)+1.70158*Math.pow(p-1,2);
+var R=Math.min(W,H)*.22*pp*(1+bass*.14)*(1+e*e*9);
+if(R>2){
+c2.globalAlpha=1;
+var h=c2.createRadialGradient(X,Y,R*.5,X,Y,R*2.3);
+h.addColorStop(0,'rgba(124,77,255,.6)');h.addColorStop(.5,'rgba(18,181,214,.18)');h.addColorStop(1,'rgba(0,0,0,0)');
+c2.fillStyle=h;c2.fillRect(-20,-20,W+40,H+40);
+c2.save();c2.beginPath();c2.arc(X,Y,R,0,6.2832);c2.clip();
+c2.globalCompositeOperation='source-over';
+var dg2=c2.createRadialGradient(X,Y,0,X,Y,R);
+dg2.addColorStop(0,'#d9fbff');dg2.addColorStop(.22,'#5b6bff');dg2.addColorStop(.6,'#2a0f7a');dg2.addColorStop(1,'#0a0630');
+c2.fillStyle=dg2;c2.fillRect(X-R,Y-R,R*2,R*2);
+c2.globalCompositeOperation='lighter';
+['#7df9ff','#ff7ac6','#b794ff','#ffe29a'].forEach(function(col,a){
+c2.beginPath();var r=0;
+while(1>=r){var an2=a*1.5708+r*5-t*3.2,rr=r*R,qx=X+Math.cos(an2)*rr,qy=Y+Math.sin(an2)*rr;if(r)c2.lineTo(qx,qy);else c2.moveTo(qx,qy);r+=.04}
+c2.strokeStyle=col;c2.lineWidth=Math.max(2,R*.06);c2.globalAlpha=.5;c2.stroke()});
+c2.restore();
+c2.globalAlpha=.2;c2.strokeStyle='#7df9ff';c2.lineWidth=Math.max(10,R*.12);
+c2.beginPath();c2.arc(X,Y,R,0,6.2832);c2.stroke();
+[[1,'#7df9ff',5,1],[1.08,'#b794ff',3.5,-1.4],[1.17,'#ff7ac6',2.5,.8]].forEach(function(o){
+c2.beginPath();c2.arc(X,Y,R*o[0],0,6.2832);
+c2.lineWidth=o[2]*(1+bass*1.5);c2.strokeStyle=o[1];
+c2.setLineDash([R*.35,R*.12,R*.06,R*.12]);c2.lineDashOffset=-t*R*o[3]*.8;c2.stroke()});
+c2.setLineDash([]);
+for(var k=14;k-->0;){
+var aa=t*(1+k%3*.5)+k*.45,rr2=R*(1.06+.1*Math.sin(t*3+k));
+c2.fillStyle=cols[k%5];c2.beginPath();
+c2.arc(X+Math.cos(aa)*rr2,Y+Math.sin(aa)*rr2,2.5+bass*3,0,6.2832);c2.fill()}
+}
+if(t>2.1){if(!said){said=1;tx.textContent='جارٍ العبور...'}}
+var fl=ss(3.45,4,t);
+if(fl>0){c2.globalCompositeOperation='source-over';c2.globalAlpha=fl;c2.fillStyle='#e8fdff';c2.fillRect(-20,-20,W+40,H+40)}
+if(t>4.15){end();return}
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+};
+/*PORTAL_END*/
+
+(function () {
+  var box = document.getElementById('a3pBox');
+  var toggle = box.querySelector('.a3p-toggle');
+  var pv = box.querySelector('.a3p-preview');
+  function setOpen(open) {
+    box.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+  function isOpen() { return box.classList.contains('is-open'); }
+  toggle.addEventListener('click', function () { setOpen(!isOpen()); });
+  box.querySelector('.a3p-close').addEventListener('click', function () { setOpen(false); toggle.focus(); });
+  pv.addEventListener('click', function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return;
+    e.preventDefault();
+    window.a3pPortal(pv.href);
+  });
+  document.addEventListener('click', function (e) { if (!box.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { if (isOpen()) { setOpen(false); toggle.focus(); } }
+  });
+})();
+</script>
