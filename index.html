@@ -591,3 +591,276 @@ requestAnimationFrame(frame);
   render();
 })();
 </script>
+
+<!-- AQX_NEXCODE_REMOTE_ENGINE_V1: database-backed copy, votes, ratings and reviews -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function () {
+  'use strict';
+  if (window.__AQX_NEXCODE_REMOTE_ENGINE_V1__) return;
+  window.__AQX_NEXCODE_REMOTE_ENGINE_V1__ = true;
+
+  var SUPABASE_URL = 'https://thqsmhdmqnqjcessjokz.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_AdGFL2OTN5ZpzELXtk1IjA_5B1o6Kng';
+  var ASSET_ID = '02708921-2680-49a5-aa39-5b584fc7c3be';
+  var VERSION_ID = '0e98484c-5246-4808-94f1-38499e73a8db';
+  var box = document.getElementById('cbxBox');
+  if (!box || !window.supabase || !window.supabase.createClient) return;
+
+  var db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+  });
+  var user = null;
+  var metrics = { copy_count: 0, like_count: 0, dislike_count: 0, rating_average: 0, rating_count: 0 };
+  var currentVote = null;
+  var busyVote = false;
+  var busyReview = false;
+  var copyBusy = false;
+
+  function q(selector) { return box.querySelector(selector); }
+  function counter(name, value) {
+    document.querySelectorAll('[data-n="' + name + '"]').forEach(function (el) {
+      el.textContent = String(value);
+    });
+  }
+  function notify(message) {
+    var toast = document.getElementById('cbxToast');
+    var label = document.getElementById('cbxToastTxt');
+    if (toast && label) {
+      label.textContent = message;
+      toast.classList.remove('show');
+      void toast.offsetWidth;
+      toast.classList.add('show');
+      window.clearTimeout(window.__aqxNexcodeToastTimer);
+      window.__aqxNexcodeToastTimer = window.setTimeout(function () {
+        toast.classList.remove('show');
+      }, 2300);
+    }
+  }
+  function setNote(message, ok) {
+    var note = document.getElementById('cbxNote');
+    if (note) {
+      note.textContent = message || '';
+      note.style.color = ok ? '#0b8068' : '#d63b3b';
+    }
+  }
+  function makeUuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+      var r = Math.random() * 16 | 0;
+      return (c === 'x' ? r : (r & 3 | 8)).toString(16);
+    });
+  }
+  function stars(n) {
+    n = Math.max(0, Math.min(5, Number(n) || 0));
+    return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
+  }
+  function renderReviews(rows) {
+    var list = document.getElementById('cbxList');
+    if (!list) return;
+    list.textContent = '';
+    rows.forEach(function (review) {
+      var row = document.createElement('div');
+      row.className = 'cbx-rev';
+      var pic = document.createElement('div');
+      pic.className = 'pic';
+      pic.textContent = '👑';
+      pic.style.background = 'linear-gradient(135deg,#ffd45e,#f59e0b)';
+      var body = document.createElement('div');
+      var name = document.createElement('div');
+      name.className = 'nm';
+      name.textContent = review.title || 'مستخدم AQX';
+      var rating = document.createElement('div');
+      rating.className = 'st';
+      rating.textContent = stars(review.rating);
+      var message = document.createElement('p');
+      message.textContent = review.review_body || '';
+      body.appendChild(name);
+      body.appendChild(rating);
+      body.appendChild(message);
+      row.appendChild(pic);
+      row.appendChild(body);
+      list.appendChild(row);
+    });
+  }
+  function renderMetrics() {
+    counter('copy', metrics.copy_count);
+    counter('like', metrics.like_count);
+    counter('dislike', metrics.dislike_count);
+    counter('avg', Number(metrics.rating_average || 0).toFixed(1));
+    counter('avg2', Number(metrics.rating_average || 0).toFixed(1));
+    counter('cnt', metrics.rating_count);
+    var like = box.querySelector('[data-a="like"]');
+    var dislike = box.querySelector('[data-a="dislike"]');
+    if (like) like.classList.toggle('on', currentVote === 1);
+    if (dislike) dislike.classList.toggle('on', currentVote === -1);
+  }
+  async function loadRemote() {
+    var m = await db.from('nexcode_asset_metrics')
+      .select('copy_count,like_count,dislike_count,rating_average,rating_count')
+      .eq('asset_id', ASSET_ID).maybeSingle();
+    if (m.error) throw m.error;
+    if (m.data) metrics = m.data;
+
+    var auth = await db.auth.getUser();
+    user = auth.data && auth.data.user ? auth.data.user : null;
+    currentVote = null;
+    if (user) {
+      var v = await db.from('nexcode_asset_votes')
+        .select('vote').eq('asset_id', ASSET_ID).eq('user_id', user.id).maybeSingle();
+      if (v.error) throw v.error;
+      if (v.data) currentVote = Number(v.data.vote);
+    }
+    var r = await db.from('nexcode_reviews')
+      .select('rating,title,review_body,created_at,moderation_status')
+      .eq('asset_id', ASSET_ID)
+      .order('created_at', { ascending: false })
+      .limit(30);
+    if (r.error) throw r.error;
+    renderMetrics();
+    renderReviews(r.data || []);
+  }
+
+  async function recordCopy() {
+    var result = await db.from('nexcode_access_events').insert({
+      asset_id: ASSET_ID,
+      version_id: null,
+      event_type: 'copy',
+      source_origin: location.origin,
+      event_key: makeUuid()
+    });
+    if (result.error) throw result.error;
+    await loadRemote();
+  }
+
+  async function copyCode() {
+    if (copyBusy) return;
+    copyBusy = true;
+    var code = document.getElementById('cbxCode');
+    try {
+      var value = code ? code.value : '';
+      if (!value) throw new Error('لم يتم العثور على الكود');
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(value);
+      } else {
+        code.focus();
+        code.select();
+        code.setSelectionRange(0, value.length);
+        if (!document.execCommand('copy')) throw new Error('تعذر نسخ الكود من هذا المتصفح');
+      }
+      notify('تم النسخ');
+      try { await recordCopy(); }
+      catch (err) { console.error('[AQX NEXCODE] copy tracking:', err); }
+    } catch (err) {
+      notify(err && err.message ? err.message : 'تعذر النسخ');
+    } finally {
+      copyBusy = false;
+    }
+  }
+
+  async function saveVote(value) {
+    if (busyVote) return;
+    busyVote = true;
+    try {
+      var auth = await db.auth.getUser();
+      user = auth.data && auth.data.user ? auth.data.user : null;
+      if (!user) {
+        notify('سجّل الدخول بحساب AQX أولاً للتصويت');
+        await loadRemote();
+        return;
+      }
+      if (currentVote === value) {
+        var removed = await db.from('nexcode_asset_votes')
+          .delete().eq('asset_id', ASSET_ID).eq('user_id', user.id);
+        if (removed.error) throw removed.error;
+      } else {
+        var saved = await db.from('nexcode_asset_votes').upsert({
+          asset_id: ASSET_ID,
+          user_id: user.id,
+          vote: value
+        }, { onConflict: 'asset_id,user_id' });
+        if (saved.error) throw saved.error;
+      }
+      await loadRemote();
+    } catch (err) {
+      console.error('[AQX NEXCODE] vote:', err);
+      notify('لم يتم حفظ التصويت. حاول مرة أخرى');
+      try { await loadRemote(); } catch (_) {}
+    } finally {
+      busyVote = false;
+    }
+  }
+
+  async function submitReview(event) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (busyReview) return;
+    busyReview = true;
+    try {
+      var auth = await db.auth.getUser();
+      user = auth.data && auth.data.user ? auth.data.user : null;
+      if (!user) {
+        setNote('سجّل الدخول بحساب AQX أولاً لإرسال التقييم والمراجعة');
+        return;
+      }
+      var name = (document.getElementById('cbxName').value || '').trim();
+      var message = (document.getElementById('cbxMsg').value || '').trim();
+      var starsSelected = document.querySelectorAll('#cbxStars .cbx-s5.on');
+      var rating = starsSelected.length;
+      if (!rating) { setNote('اختر عدد النجوم أولاً'); return; }
+      if (!name) { setNote('اكتب اسمك من فضلك'); return; }
+      if (!message) { setNote('اكتب مراجعتك من فضلك'); return; }
+
+      setNote('جارٍ إرسال مراجعتك...', true);
+      var saved = await db.from('nexcode_reviews').insert({
+        asset_id: ASSET_ID,
+        reviewer_id: user.id,
+        rating: rating,
+        title: name,
+        review_body: message
+      });
+      if (saved.error) {
+        if (saved.error.code === '23505') {
+          setNote('سبق وأرسلت تقييمًا لهذا الكود. لا يمكن تكراره.');
+          return;
+        }
+        throw saved.error;
+      }
+      document.getElementById('cbxName').value = '';
+      document.getElementById('cbxMsg').value = '';
+      document.querySelectorAll('#cbxStars .cbx-s5').forEach(function (star) { star.classList.remove('on'); });
+      setNote('وصل تقييمك بنجاح، وسيظهر بعد المراجعة والاعتماد.', true);
+      notify('تم استلام تقييمك');
+      await loadRemote();
+    } catch (err) {
+      console.error('[AQX NEXCODE] review:', err);
+      setNote('تعذر إرسال المراجعة الآن. حاول مرة أخرى.');
+    } finally {
+      busyReview = false;
+    }
+  }
+
+  var copyButton = box.querySelector('[data-a="copy"]');
+  var likeButton = box.querySelector('[data-a="like"]');
+  var dislikeButton = box.querySelector('[data-a="dislike"]');
+  var reviewButton = document.getElementById('cbxSend');
+  if (copyButton) copyButton.addEventListener('click', function (event) {
+    event.preventDefault(); event.stopImmediatePropagation(); copyCode();
+  }, true);
+  if (likeButton) likeButton.addEventListener('click', function (event) {
+    event.preventDefault(); event.stopImmediatePropagation(); saveVote(1);
+  }, true);
+  if (dislikeButton) dislikeButton.addEventListener('click', function (event) {
+    event.preventDefault(); event.stopImmediatePropagation(); saveVote(-1);
+  }, true);
+  if (reviewButton) reviewButton.addEventListener('click', submitReview, true);
+
+  loadRemote().catch(function (err) {
+    console.error('[AQX NEXCODE] initial load:', err);
+    notify('تعذر الاتصال بقاعدة بيانات AQX');
+  });
+  db.auth.onAuthStateChange(function () {
+    loadRemote().catch(function (err) { console.error('[AQX NEXCODE] auth refresh:', err); });
+  });
+})();
+</script>
