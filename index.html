@@ -819,27 +819,33 @@ requestAnimationFrame(frame);
       }
 
       setNote('جارٍ إرسال مراجعتك...', true);
-      var saved = await db.from('nexcode_reviews').insert({
-        asset_id: ASSET_ID,
-        reviewer_id: null,
-        guest_id: guestId,
-        rating: rating,
-        title: name,
-        review_body: message,
-        moderation_status: 'pending'
+      var moderated = await db.functions.invoke('nexcode-review-moderator', {
+        body: {
+          asset_id: ASSET_ID,
+          guest_id: guestId,
+          rating: rating,
+          title: name,
+          review_body: message
+        }
       });
-      if (saved.error) {
-        if (saved.error.code === '23505') {
-          setNote('سبق وأرسلت مراجعة من هذا المتصفح لهذا الكود.');
+      if (moderated.error) {
+        var detail = moderated.error && moderated.error.message ? moderated.error.message : '';
+        if (/duplicate_submission|409/i.test(detail)) {
+          setNote('سبق وأرسلت مراجعة مكررة لهذا الكود.');
           return;
         }
-        throw saved.error;
+        throw moderated.error;
+      }
+      var decision = moderated.data || {};
+      if (decision.status === 'rejected') {
+        setNote(decision.message || 'لم تُقبل المراجعة للنشر.');
+        return;
       }
       document.getElementById('cbxName').value = '';
       document.getElementById('cbxMsg').value = '';
       document.querySelectorAll('#cbxStars .cbx-s5').forEach(function (star) { star.classList.remove('on'); });
-      setNote('تم استلام مراجعتك وستظهر بعد المراجعة والاعتماد.', true);
-      notify('تم استلام مراجعتك');
+      setNote(decision.message || 'تم استلام المراجعة.', true);
+      notify(decision.status === 'approved' ? 'تم اعتماد المراجعة ونشرها' : 'تم استلام المراجعة للتدقيق');
       await loadRemote();
     } catch (err) {
       console.error('[AQX NEXCODE] public review:', err);
