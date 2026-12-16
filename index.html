@@ -837,6 +837,10 @@ requestAnimationFrame(frame);
         throw moderated.error;
       }
       var decision = moderated.data || {};
+      if (decision.status === 'duplicate') {
+        setNote(decision.message || 'سبق وأرسلت مراجعة لهذا الكود.');
+        return;
+      }
       if (decision.status === 'rejected') {
         setNote(decision.message || 'لم تُقبل المراجعة للنشر.');
         return;
