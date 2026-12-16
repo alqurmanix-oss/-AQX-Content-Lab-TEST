@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102a26">
+<title>مولّد تضمين AQX NEXCODE</title>
+<style>
+:root{color-scheme:dark;--bg:#081714;--panel:#10231f;--panel2:#142d27;--line:#29483e;--gold:#d9b76b;--text:#f5f2e9;--muted:#a9bbb2;--green:#2ca786}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0,#1b493b 0,transparent 42%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+.wrap{width:min(1180px,calc(100% - 32px));margin:34px auto 60px}.head{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:24px}.brand{font-size:13px;letter-spacing:2px;color:var(--gold);font-weight:bold}.head h1{font-size:clamp(24px,4vw,38px);margin:8px 0}.head p{color:var(--muted);margin:0;line-height:1.8}.mark{width:58px;height:58px;border:1px solid #8d7442;border-radius:18px;display:grid;place-items:center;color:var(--gold);font-size:27px;flex:none;background:#152b24}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.9fr);gap:20px;align-items:start}.panel{background:linear-gradient(145deg,rgba(21,48,40,.98),rgba(12,30,26,.98));border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 22px 70px #0005}.panel h2{font-size:19px;margin:0 0 18px}.field{margin:0 0 16px}.field label{display:block;color:#d6e2db;font-size:13px;margin-bottom:8px}.field input,.field textarea{width:100%;border:1px solid #35574b;border-radius:12px;background:#091a16;color:#fff;padding:13px 14px;font:inherit;outline:none}.field input:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d9b76b20}.field textarea{min-height:86px;resize:vertical;line-height:1.7}.colorrow{display:flex;align-items:center;gap:12px}.colorrow input[type=color]{width:58px;height:46px;padding:4px;cursor:pointer}.colorrow span{font-size:12px;color:var(--muted)}.hint{font-size:12px;color:var(--muted);line-height:1.8;margin-top:7px}
+.previewbox{height:480px;position:relative;border:1px solid #35574b;border-radius:17px;overflow:hidden;background:linear-gradient(135deg,#edf4ee,#dce8df)}.previewbox iframe{border:0;width:100%;height:100%;background:transparent}.previewlabel{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px;margin-bottom:10px}.output{margin-top:20px}.output label{display:block;font-size:13px;color:#d6e2db;margin:14px 0 8px}.output textarea{width:100%;min-height:88px;direction:ltr;text-align:left;white-space:pre;overflow:auto;border:1px solid #35574b;border-radius:12px;background:#071510;color:#dcebe3;padding:12px;font:12px/1.6 ui-monospace,monospace}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:bold;font-size:14px;cursor:pointer}.primary{background:linear-gradient(135deg,#e8cd8b,#b48b3c);color:#1d211a}.secondary{background:#1b3d32;border:1px solid #3e6756;color:#e8f0eb}.btn:disabled{opacity:.45;cursor:not-allowed}.status{font-size:12px;color:var(--muted);line-height:1.8;margin-top:14px;min-height:22px}.foot{color:#80958a;font-size:12px;text-align:center;margin-top:22px;line-height:1.8}.notice{border:1px solid #65552f;background:#342b17;color:#ead9a7;border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.8;margin-top:14px}
+body.render-mode{background:transparent;min-height:0;overflow:hidden}.render-error{font:14px Tahoma,Arial,sans-serif;color:#6d261d;padding:18px;background:#fff4ef;border:1px solid #e7b7a8;border-radius:12px;margin:12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.wrap{margin-top:20px}.head{align-items:flex-start}.previewbox{height:430px}}
+</style>
+</head>
+<body>
+<div id="builder" class="wrap">
+  <header class="head">
+    <div><div class="brand">AQX NEXCODE · SITE INTEGRATION</div><h1>خصص صندوقك وأنشئ التضمين</h1><p>عدّل شكل الصندوق ومحتواه، ثم انسخ رابط العرض أو كود التضمين إلى موقعك.</p></div>
+    <div class="mark" aria-hidden="true">✦</div>
+  </header>
+  <main class="layout">
+    <section class="panel">
+      <h2>إعدادات الصندوق</h2>
+      <div class="field"><label for="targetUrl">الرابط الذي يفتحه الزائر</label><input id="targetUrl" type="url" placeholder="https://example.com/download" autocomplete="url"></div>
+      <div class="field"><label for="boxTitle">اسم الصندوق / نص الزر</label><input id="boxTitle" maxlength="90" placeholder="اكتب الاسم"></div>
+      <div class="field"><label for="boxDescription">الوصف</label><textarea id="boxDescription" maxlength="260" placeholder="اكتب وصفًا مختصرًا للصندوق"></textarea></div>
+      <div class="field"><label for="boxColor">اللون الأساسي</label><div class="colorrow"><input id="boxColor" type="color" value="#0b4a41"><span>سيتم تطبيق اللون على عناصر الصندوق الرئيسية.</span></div></div>
+      <div class="actions"><button class="btn primary" id="generateBtn" type="button">إنشاء الرابط وكود التضمين</button><button class="btn secondary" id="resetBtn" type="button">استعادة الافتراضي</button></div>
+      <div id="status" class="status" role="status">جارٍ تحميل بيانات الكود المنشور من قاعدة AQX…</div>
+      <div class="notice">التضمين الذكي يجلب آخر نسخة منشورة من AQX عند فتحه. لا تضع الكود الأصلي داخل موقعك؛ انسخ كود iframe الناتج فقط.</div>
+    </section>
+    <section class="panel">
+      <div class="previewlabel"><span>معاينة مباشرة</span><span id="previewState">بانتظار تحميل الكود</span></div>
+      <div class="previewbox"><iframe id="previewFrame" title="معاينة صندوق التحميل" loading="eager" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe></div>
+      <div class="output" id="outputs" hidden>
+        <label for="shareLink">رابط الصندوق بإعداداتك</label><textarea id="shareLink" readonly></textarea><button class="btn secondary" type="button" data-copy="shareLink">نسخ الرابط</button>
+        <label for="embedCode">كود التضمين لموقعك</label><textarea id="embedCode" readonly></textarea><button class="btn primary" type="button" data-copy="embedCode">نسخ كود التضمين</button>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">AQX NEXCODE · التعديلات هنا خاصة بالتضمين الذي تنشئه، ولا تغيّر النسخة الأصلية في قاعدة البيانات.</footer>
+</div>
+<script>
+(function(){
+"use strict";
+var SUPABASE_URL="https://thqsmhdmqnqjcessjokz.supabase.co";
+var SUPABASE_KEY="sb_publishable_AdGFL2OTN5ZpzELXtk1IjA_5B1o6Kng";
+var ASSET_ID="02708921-2680-49a5-aa39-5b584fc7c3be";
+var PAGE_URL="https://alqurmanix-oss.github.io/-AQX-Content-Lab-TEST/site-embed-builder.html";
+var $=function(id){return document.getElementById(id)};
+var params=new URLSearchParams(location.search);
+function safeUrl(value){try{var u=new URL(value);return (u.protocol==="https:"||u.protocol==="http:")?u.href:""}catch(e){return ""}}
+function escAttr(s){return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function lighten(hex,amount){var h=hex.replace("#","");var n=parseInt(h,16);var r=(n>>16)&255,g=(n>>8)&255,b=n&255;r=Math.round(r+(255-r)*amount);g=Math.round(g+(255-g)*amount);b=Math.round(b+(255-b)*amount);return "#"+[r,g,b].map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+function getConfig(){return {url:$("targetUrl").value.trim(),title:$("boxTitle").value.trim(),description:$("boxDescription").value.trim(),color:$("boxColor").value}}
+function makeUrl(c){var u=new URL(PAGE_URL);u.searchParams.set("render","1");u.searchParams.set("asset",ASSET_ID);u.searchParams.set("url",c.url);u.searchParams.set("title",c.title);u.searchParams.set("description",c.description);u.searchParams.set("color",c.color);return u.href}
+function renderMode(){
+ document.body.className="render-mode";
+ var b=$("builder");if(b)b.remove();
+ var asset=params.get("asset")||ASSET_ID;
+ if(asset!==ASSET_ID){document.body.innerHTML='<div class="render-error">معرّف الكود غير صالح.</div>';return}
+ var cfg={url:safeUrl(params.get("url")||""),title:(params.get("title")||"").slice(0,90),description:(params.get("description")||"").slice(0,260),color:/^#[0-9a-f]{6}$/i.test(params.get("color")||"")?params.get("color"):"#0b4a41"};
+ if(!cfg.url){document.body.innerHTML='<div class="render-error">رابط الوجهة غير صالح. ارجع إلى أداة AQX وأدخل رابطًا يبدأ بـ https:// أو http://.</div>';return}
+ fetch(SUPABASE_URL+"/rest/v1/nexcode_assets?id=eq."+encodeURIComponent(asset)+"&select=id,title,visibility,lifecycle_status,current_version_id",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,Accept:"application/json"},cache:"no-store"})
+ .then(function(r){if(!r.ok)throw new Error("تعذر قراءة بيانات الكود ("+r.status+")");return r.json()})
+ .then(function(rows){if(!rows||!rows.length)throw new Error("الكود غير متاح أو غير منشور.");var a=rows[0];if(a.visibility!=="public"||a.lifecycle_status!=="published"||!a.current_version_id)throw new Error("هذا الكود ليس منشورًا للعامة.");return fetch(SUPABASE_URL+"/rest/v1/nexcode_versions?id=eq."+encodeURIComponent(a.current_version_id)+"&asset_id=eq."+encodeURIComponent(asset)+"&lifecycle_status=eq.published&select=html_code",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,Accept:"application/json"},cache:"no-store"})})
+ .then(function(r){if(!r.ok)throw new Error("تعذر تحميل النسخة المنشورة ("+r.status+")");return r.json()})
+ .then(function(rows){if(!rows||!rows.length||!rows[0].html_code)throw new Error("لم يتم العثور على كود HTML منشور.");var parser=new DOMParser();var doc=parser.parseFromString(rows[0].html_code,"text/html");var title=doc.querySelector(".a3p-title");var desc=doc.querySelector(".a3p-text");var link=doc.querySelector("a.a3p-download");var toggle=doc.querySelector(".a3p-toggle");if(title&&cfg.title)title.textContent=cfg.title;if(desc&&cfg.description)desc.textContent=cfg.description;if(link){link.href=cfg.url;link.target="_blank";link.rel="noopener noreferrer";link.setAttribute("aria-label",cfg.title||"فتح الرابط");replaceText(link,cfg.title||"افتح الرابط")}if(toggle&&cfg.title)replaceText(toggle,cfg.title);var style=doc.createElement("style");style.textContent=".a3p{--em:"+cfg.color+"!important;--jade:"+lighten(cfg.color,.28)+"!important;--gold:"+lighten(cfg.color,.48)+"!important}.a3p .a3p-toggle{background:linear-gradient(135deg,var(--jade),var(--em)) padding-box,linear-gradient(120deg,var(--gold),var(--jade),var(--em),var(--gold)) border-box!important}.a3p a.a3p-download{background:linear-gradient(135deg,var(--jade),var(--em) 70%)!important}.a3p .a3p-icon{color:var(--em)!important}.a3p .a3p-card{box-shadow:0 25px 55px -18px "+cfg.color+"88,0 0 28px "+cfg.color+"33!important}";doc.head.appendChild(style);doc.title=cfg.title||doc.title||"AQX NEXCODE";document.open();document.write("<!doctype html>"+doc.documentElement.outerHTML);document.close()})
+ .catch(function(err){document.body.innerHTML='<div class="render-error"></div>';document.body.firstChild.textContent="AQX NEXCODE: "+err.message});
+}
+function replaceText(el,text){Array.prototype.slice.call(el.childNodes).forEach(function(n){if(n.nodeType===3)el.removeChild(n)});el.appendChild(document.createTextNode(" "+text))}
+if(params.get("render")==="1"){renderMode();return}
+var original={};
+function setStatus(msg){$("status").textContent=msg}
+function preview(){var c=getConfig();if(!safeUrl(c.url)){ $("previewState").textContent="أدخل رابطًا صحيحًا";return} $("previewFrame").src=makeUrl(c);$("previewState").textContent="يتم تحديث المعاينة"}
+function loadAsset(){
+ var url=SUPABASE_URL+"/rest/v1/nexcode_assets?id=eq."+encodeURIComponent(ASSET_ID)+"&select=id,title,description,visibility,lifecycle_status,current_version_id";
+ return fetch(url,{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,Accept:"application/json"},cache:"no-store"})
+ .then(function(r){if(!r.ok)throw new Error("فشل الاتصال بقاعدة البيانات ("+r.status+")");return r.json()})
+ .then(function(rows){if(!rows||!rows.length)throw new Error("لم يتم العثور على الكود.");var a=rows[0];if(a.visibility!=="public"||a.lifecycle_status!=="published"||!a.current_version_id)throw new Error("الكود غير منشور للعامة.");original={url:"https://arabic3professional.blogspot.com/",title:a.title||"تحميل القالب",description:a.description||"",color:"#0b4a41"};$("targetUrl").value=original.url;$("boxTitle").value=original.title;$("boxDescription").value=original.description;$("boxColor").value=original.color;setStatus("تم تحميل بيانات الكود المنشور. عدّل الإعدادات وشاهد المعاينة.");preview()})
+ .catch(function(e){setStatus("تعذر التحميل: "+e.message+" — تحقق من صلاحية القراءة العامة في Supabase.")});
+}
+$("generateBtn").addEventListener("click",function(){var c=getConfig();if(!safeUrl(c.url)){setStatus("أدخل رابطًا صحيحًا يبدأ بـ https:// أو http://.");$("targetUrl").focus();return}if(!c.title){setStatus("اكتب اسم الصندوق أولًا.");$("boxTitle").focus();return}var link=makeUrl(c);var iframe='<iframe src="'+escAttr(link)+'" title="'+escAttr(c.title)+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" style="position:fixed;left:0;bottom:0;width:380px;height:620px;border:0;background:transparent;z-index:2147483000"></iframe>';var mobile='<style>@media(max-width:480px){#aqx-nexcode-widget{width:100vw!important;height:620px!important;left:0!important;bottom:0!important}}</style>';iframe=iframe.replace("<iframe ","<iframe id=\"aqx-nexcode-widget\" ");$("shareLink").value=link;$("embedCode").value=mobile+iframe;$("outputs").hidden=false;preview();setStatus("تم إنشاء الرابط وكود التضمين. انسخ أحدهما وضعه في موقعك.")});
+document.querySelectorAll("[data-copy]").forEach(function(btn){btn.addEventListener("click",function(){var el=$(btn.getAttribute("data-copy"));if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(el.value).then(function(){setStatus("تم النسخ بنجاح.")}).catch(function(){el.select();document.execCommand("copy");setStatus("تم النسخ.")})}else{el.select();document.execCommand("copy");setStatus("تم النسخ.")}})});
+["targetUrl","boxTitle","boxDescription","boxColor"].forEach(function(id){$(id).addEventListener("input",function(){preview();$("outputs").hidden=true})});
+$("resetBtn").addEventListener("click",function(){if(original.title){$("targetUrl").value=original.url;$("boxTitle").value=original.title;$("boxDescription").value=original.description;$("boxColor").value=original.color;preview();$("outputs").hidden=true;setStatus("تمت استعادة الإعدادات الافتراضية.")}});
+loadAsset();
+})();
+</script>
+</body>
+</html>
