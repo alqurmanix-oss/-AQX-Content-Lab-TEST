@@ -606,11 +606,12 @@ requestAnimationFrame(frame);
   var box = document.getElementById('cbxBox');
   if (!box || !window.supabase || !window.supabase.createClient) return;
 
+  var guestId = getGuestId();
   var db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    global: { headers: { 'x-aqx-guest-id': guestId } }
   });
   var metrics = { copy_count: 0, like_count: 0, dislike_count: 0, rating_average: 0, rating_count: 0 };
-  var guestId = getGuestId();
   var currentVote = null;
   var currentVoteRow = null;
   var busyVote = false;
