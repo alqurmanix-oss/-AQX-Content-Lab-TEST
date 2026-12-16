@@ -1,5 +1,127 @@
-<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&amp;family=Tajawal:wght@400;500;800&amp;display=swap" rel="stylesheet">
 <style>
+.cbx{--em:#0b4a41;--jade:#14806c;--gold:#c59a3d;--shine:#fbeab0;--pink:#e84d8a;--vio:#7c4dff;
+position:relative;max-width:720px;margin:28px auto;padding:3px;border-radius:26px;direction:rtl;text-align:right;font-family:Tajawal,Tahoma,sans-serif;
+background:linear-gradient(120deg,#c59a3d,#fbeab0,#14806c,#7c4dff,#e84d8a,#12b5d6,#c59a3d);background-size:300% 100%;animation:cbx-flow 8s linear infinite;
+box-shadow:0 30px 60px -28px rgba(11,74,65,.55),0 0 40px -10px rgba(124,77,255,.35)}
+.cbx *,.cbx *::before,.cbx *::after{box-sizing:border-box}
+.cbx button,.cbx textarea,.cbx input{font-family:inherit;-webkit-tap-highlight-color:transparent}
+.cbx-in{position:relative;overflow:hidden;padding:16px;border-radius:23px;background:radial-gradient(circle at 100% 0,#d8f7ec,transparent 55%),radial-gradient(circle at 0 100%,#ece4ff,transparent 55%),#fbfffd}
+.cbx-sp{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px rgba(255,200,80,.9);animation:cbx-twinkle 2.2s ease-in-out infinite;pointer-events:none}
+.cbx-sp:nth-child(1){top:12px;left:18%}.cbx-sp:nth-child(2){top:40px;left:6%;animation-delay:-.7s}.cbx-sp:nth-child(3){top:20px;right:32%;animation-delay:-1.3s}
+.cbx-sp:nth-child(4){bottom:16px;left:12%;animation-delay:-.4s}.cbx-sp:nth-child(5){bottom:30px;right:7%;animation-delay:-1.8s}
+.cbx-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.cbx-ttl{display:flex;align-items:center;gap:10px;min-width:0}
+.cbx-logo{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--jade),var(--em));box-shadow:inset 0 0 0 1.5px var(--gold),0 8px 16px -8px var(--em);animation:cbx-bob 3s ease-in-out infinite}
+.cbx-logo svg{width:22px;height:22px}
+.cbx-t{margin:0;font:700 19px/1.4 "El Messiri",Tahoma,serif;background:linear-gradient(90deg,#0b4a41,#7c4dff,#e84d8a,#c59a3d,#0b4a41);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cbx-flow 6s linear infinite}
+.cbx-chip{flex:none;display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:30px;font-size:13px;font-weight:800;color:var(--em);background:linear-gradient(135deg,#e4f6ef,#efe9ff);border:1px solid #c9e6da}
+.cbx-chip b{color:var(--vio)}
+.cbx-code{position:relative;display:block;width:100%;height:250px;padding:14px;border:2px solid transparent;border-radius:16px;resize:vertical;outline:none;direction:ltr;text-align:left;
+font:500 12.5px/1.8 Consolas,Menlo,monospace;color:#0b3b36;white-space:pre;overflow:auto;background:linear-gradient(#f6fcf9,#f6fcf9) padding-box,linear-gradient(120deg,#2fd1a0,#7c4dff,#e84d8a,#f59e0b) border-box}
+.cbx-code:focus{box-shadow:0 0 0 4px rgba(124,77,255,.16)}
+.cbx .cbx-copy{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;min-height:56px;border:0;border-radius:16px;cursor:pointer;
+font-size:18px;font-weight:800;color:var(--shine);background:linear-gradient(135deg,var(--jade),var(--em));box-shadow:inset 0 0 0 1.5px var(--gold),0 12px 20px -10px var(--em);transition:transform .2s;animation:cbx-glow 2.4s ease-in-out infinite}
+.cbx .cbx-copy:hover{transform:translateY(-2px);color:#fff}
+.cbx .cbx-copy:active{transform:scale(.97)}
+.cbx-copy::before{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,244,200,.5),transparent);animation:cbx-sweep 3s ease-in-out infinite}
+.cbx-copy svg{width:22px;height:22px;position:relative}
+.cbx a.cbx-prev{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;min-height:54px;border-radius:16px;font-size:18px;font-weight:800;text-decoration:none;color:#e9fbff;
+background:linear-gradient(120deg,#1a0a55,#4b2fc9,#0e86b8,#4b2fc9,#1a0a55);background-size:300% 100%;animation:cbx-flow 6s linear infinite;box-shadow:inset 0 0 0 1px rgba(125,249,255,.7),0 12px 22px -10px #4b2fc9;transition:transform .2s}
+.cbx a.cbx-prev:hover{transform:translateY(-2px);color:#fff;box-shadow:inset 0 0 0 1.5px #7df9ff,0 0 30px 4px rgba(125,249,255,.5)}
+.cbx a.cbx-prev:active{transform:scale(.97)}
+.cbx-prev::before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;animation:cbx-twinkle 1.8s ease-in-out infinite;
+background-image:radial-gradient(1.5px 1.5px at 10% 30%,#fff,transparent),radial-gradient(1px 1px at 28% 70%,#7df9ff,transparent),radial-gradient(1.5px 1.5px at 52% 25%,#ffe29a,transparent),radial-gradient(1px 1px at 72% 68%,#fff,transparent),radial-gradient(1.5px 1.5px at 90% 35%,#ff7ac6,transparent)}
+.cbx-prev svg{position:relative;width:24px;height:24px;animation:cbx-orbit 3s ease-in-out infinite}
+.cbx-prev span{position:relative}
+.cbx-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.cbx .cbx-b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;padding:6px 2px;border:0;border-radius:14px;cursor:pointer;color:#fff;font-size:12px;font-weight:800;transition:transform .2s,filter .2s}
+.cbx .cbx-b:hover{transform:translateY(-3px);filter:brightness(1.08)}
+.cbx .cbx-b:active{transform:scale(.94)}
+.cbx-b svg{width:21px;height:21px}
+.cbx-b b{font-size:12px;font-weight:800}
+.cbx-b.like{background:linear-gradient(135deg,#2fd1a0,#0f9d77)}
+.cbx-b.dislike{background:linear-gradient(135deg,#ff8a65,#e0452d)}
+.cbx-b.share{background:linear-gradient(135deg,#4facfe,#2a6df4)}
+.cbx-b.rate{background:linear-gradient(135deg,#ffc83d,#f59e0b)}
+.cbx-b.on{outline:3px solid var(--gold);outline-offset:2px}
+.cbx button:focus-visible,.cbx a:focus-visible{outline:3px solid #e0a100;outline-offset:3px}
+
+.cbx-toast{position:fixed;left:50%;top:50%;z-index:100002;display:flex;flex-direction:column;align-items:center;gap:14px;padding:30px 46px;border-radius:30px;direction:rtl;font-family:Tajawal,Tahoma,sans-serif;
+background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 80px -20px rgba(15,157,119,.6),0 0 0 2px rgba(47,209,160,.35);
+transform:translate(-50%,-50%) scale(.5);opacity:0;visibility:hidden;pointer-events:none;transition:all .45s cubic-bezier(.2,1.5,.4,1)}
+.cbx-toast.show{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+.cbx-toast .ring{width:118px;height:118px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#4ff0b0,#0f9d77)}
+.cbx-toast.show .ring{animation:cbx-ripple 1.1s ease-out}
+.cbx-toast svg{width:72px;height:72px}
+.cbx-toast path{stroke-dasharray:60;stroke-dashoffset:60}
+.cbx-toast.show path{animation:cbx-draw .6s .15s ease forwards}
+.cbx-toast span{font:700 27px/1.4 "El Messiri",Tahoma,serif;color:#0b6b52;white-space:nowrap}
+
+.cbx-modal{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100001;display:grid;place-items:center;padding:16px;direction:rtl;font-family:Tajawal,Tahoma,sans-serif;
+background:radial-gradient(circle at 20% 20%,rgba(255,200,230,.6),transparent 55%),radial-gradient(circle at 80% 80%,rgba(160,220,255,.6),transparent 55%),rgba(255,253,246,.6);
+backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility .35s}
+.cbx-modal.show{opacity:1;visibility:visible;pointer-events:auto}
+.cbx-modal *,.cbx-toast *{box-sizing:border-box;font-family:inherit}
+.cbx-win{position:relative;width:min(440px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:hidden auto;padding:26px 22px 22px;border-radius:30px;text-align:center;border:4px solid transparent;
+background:linear-gradient(#fffdf6,#fffdf6) padding-box,linear-gradient(120deg,#c59a3d,#e84d8a,#7c4dff,#12b5d6,#2fd1a0,#c59a3d) border-box;
+box-shadow:0 40px 90px -25px rgba(124,77,255,.55);transform:translateY(40px) scale(.9);transition:transform .6s cubic-bezier(.2,1.4,.4,1)}
+.cbx-modal.show .cbx-win{transform:none}
+.cbx-x{position:absolute;top:12px;left:12px;width:36px;height:36px;border:0;border-radius:50%;cursor:pointer;font-size:19px;color:#fff;background:linear-gradient(135deg,#ff7eb3,#e84d8a)}
+.cbx-win h3{margin:0 0 4px;font:700 23px/1.5 "El Messiri",serif;color:#0b4a41}
+.cbx-avg{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;font-weight:800;color:#8a6414}
+.cbx-avg .big{font-size:30px;color:#e0950a}
+.cbx-stars{display:flex;justify-content:center;gap:4px;direction:ltr;margin:6px 0 10px}
+.cbx-s5{border:0;background:none;cursor:pointer;font-size:40px;line-height:1;color:#dcd3bd;padding:0 2px;transition:transform .2s,color .2s}
+.cbx-s5.on{color:#ffb400;text-shadow:0 0 14px rgba(255,180,0,.8)}
+.cbx-s5:hover{transform:scale(1.3) rotate(-8deg)}
+.cbx-lab{display:block;margin:10px 0 6px;font-size:13px;font-weight:800;color:#5b6f6a;text-align:right}
+.cbx-avs{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.cbx-av{width:52px;height:52px;border-radius:50%;border:3px solid transparent;cursor:pointer;font-size:26px;display:grid;place-items:center;padding:0;transition:transform .2s}
+.cbx-av:hover{transform:scale(1.15)}
+.cbx-av.on{border-color:#c59a3d;box-shadow:0 0 0 3px #fff,0 0 0 6px #7c4dff;transform:scale(1.12)}
+.cbx-av.up{background:linear-gradient(135deg,#e3dcff,#ffe3f0);color:#7c4dff}
+.cbx-av.up svg{width:25px;height:25px}
+.cbx-f{width:100%;padding:12px 14px;border:2px solid #e4dcc3;border-radius:14px;font-size:15px;background:#fff;color:#0b3b36;text-align:right;direction:rtl}
+textarea.cbx-f{min-height:80px;resize:vertical}
+.cbx-f:focus{border-color:#7c4dff;outline:none;box-shadow:0 0 0 4px rgba(124,77,255,.18)}
+.cbx-send{width:100%;margin-top:12px;min-height:52px;border:0;border-radius:16px;cursor:pointer;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(120deg,#7c4dff,#e84d8a,#f59e0b,#7c4dff);background-size:300% 100%;animation:cbx-flow 4s linear infinite}
+.cbx-note{min-height:20px;margin-top:6px;font-size:13px;font-weight:700;color:#d63b3b}
+.cbx-list{margin-top:14px;display:grid;gap:10px;text-align:right}
+.cbx-rev{display:flex;gap:10px;padding:10px 12px;border-radius:18px;background:linear-gradient(135deg,#fff,#f6f1ff);box-shadow:0 8px 18px -12px rgba(124,77,255,.6)}
+.cbx-rev .pic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;overflow:hidden}
+.cbx-rev .pic img{width:100%;height:100%;object-fit:cover}
+.cbx-rev .nm{font-weight:800;color:#0b4a41;font-size:14px}
+.cbx-rev .st{color:#ffb400;font-size:14px;letter-spacing:1px;direction:ltr;text-align:right}
+.cbx-rev p{margin:2px 0 0;font-size:13.5px;line-height:1.7;color:#4c5f5b;word-break:break-word}
+
+@keyframes cbx-flow{0%{background-position:0 50%}100%{background-position:300% 50%}}
+@keyframes cbx-glow{0%,100%{box-shadow:inset 0 0 0 1.5px var(--gold),0 12px 20px -10px var(--em)}50%{box-shadow:inset 0 0 0 2px var(--shine),0 0 26px 3px rgba(47,209,160,.6),0 12px 20px -10px var(--em)}}
+@keyframes cbx-sweep{0%{left:-60%}60%,100%{left:130%}}
+@keyframes cbx-twinkle{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes cbx-orbit{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-3px) rotate(8deg)}}
+@keyframes cbx-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes cbx-ripple{0%{box-shadow:0 0 0 0 rgba(47,209,160,.7)}100%{box-shadow:0 0 0 44px rgba(47,209,160,0)}}
+@keyframes cbx-draw{to{stroke-dashoffset:0}}
+@media (max-width:520px){.cbx-t{font-size:16px}.cbx-chip{padding:5px 9px;font-size:12px}.cbx-row{gap:6px}.cbx .cbx-b{font-size:11px}}
+@media (prefers-reduced-motion:reduce){.cbx,.cbx *,.cbx-modal *,.cbx-toast *{animation:none!important;transition:none!important}}
+</style>
+
+<div class="cbx" id="cbxBox">
+  <div class="cbx-in">
+    <i class="cbx-sp"></i><i class="cbx-sp"></i><i class="cbx-sp"></i><i class="cbx-sp"></i><i class="cbx-sp"></i>
+    <div class="cbx-head">
+      <div class="cbx-ttl">
+        <div class="cbx-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fbeab0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+        </div>
+        <h2 class="cbx-t">كود صندوق التحميل</h2>
+      </div>
+      <div class="cbx-chip">نُسخ <b data-n="copy">0</b> مرة</div>
+    </div>
+
+    <textarea class="cbx-code" id="cbxCode" readonly spellcheck="false" aria-label="الكود">&lt;link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&amp;family=Tajawal:wght@400;500;800&amp;display=swap" rel="stylesheet">
+&lt;style>
 .a3p{--em:#0b4a41;--jade:#14806c;--gold:#c59a3d;--shine:#fbeab0;--ivory:#fffdf6;--pink:#e84d8a;--vio:#7c4dff;position:fixed;z-index:99999;left:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:min(340px,calc(100vw - 32px));direction:rtl;text-align:center;font-family:Tajawal,Tahoma,sans-serif;pointer-events:none}
 .a3p *,.a3p *::before,.a3p *::after{box-sizing:border-box}
 .a3p button,.a3p a{font-family:inherit;pointer-events:auto;-webkit-tap-highlight-color:transparent}
@@ -38,42 +160,42 @@
 @keyframes a3p-pulse{0%{box-shadow:0 0 0 0 rgba(251,234,176,.9)}100%{box-shadow:0 0 0 16px rgba(251,234,176,0)}}
 @media (max-width:480px){.a3p{left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:auto}.a3p .a3p-toggle{width:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.a3p,.a3p *{animation:none!important;transition:none!important}}
-</style>
+&lt;/style>
 
-<div class="a3p" id="a3pBox">
-  <div class="a3p-card" id="a3pPanel" role="dialog" aria-labelledby="a3pTitle">
-    <div class="a3p-inner">
-      <svg class="a3p-seal" viewBox="0 0 100 100" aria-hidden="true">
-        <defs><linearGradient id="a3pGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbeab0"/><stop offset=".5" stop-color="#c59a3d"/><stop offset="1" stop-color="#8d6a22"/></linearGradient></defs>
-        <g class="a3p-star" fill="url(#a3pGold)">
-          <rect x="18" y="18" width="64" height="64" rx="5"/>
-          <rect x="18" y="18" width="64" height="64" rx="5" transform="rotate(45 50 50)"/>
-        </g>
-        <circle cx="50" cy="50" r="28" fill="#0b4a41"/>
-        <path d="M50 35v24m-11-10 11 11 11-11M38 66h24" fill="none" stroke="#fbeab0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <h2 class="a3p-title" id="a3pTitle">قالبك جاهز للتحميل</h2>
-      <p class="a3p-text">هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة، لقد تم توليد هذا النص من مولد النص العربى</p>
-      <a class="a3p-download" href="https://arabic3professional.blogspot.com/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg>
+&lt;div class="a3p" id="a3pBox">
+  &lt;div class="a3p-card" id="a3pPanel" role="dialog" aria-labelledby="a3pTitle">
+    &lt;div class="a3p-inner">
+      &lt;svg class="a3p-seal" viewBox="0 0 100 100" aria-hidden="true">
+        &lt;defs>&lt;linearGradient id="a3pGold" x1="0" y1="0" x2="1" y2="1">&lt;stop offset="0" stop-color="#fbeab0"/>&lt;stop offset=".5" stop-color="#c59a3d"/>&lt;stop offset="1" stop-color="#8d6a22"/>&lt;/linearGradient>&lt;/defs>
+        &lt;g class="a3p-star" fill="url(#a3pGold)">
+          &lt;rect x="18" y="18" width="64" height="64" rx="5"/>
+          &lt;rect x="18" y="18" width="64" height="64" rx="5" transform="rotate(45 50 50)"/>
+        &lt;/g>
+        &lt;circle cx="50" cy="50" r="28" fill="#0b4a41"/>
+        &lt;path d="M50 35v24m-11-10 11 11 11-11M38 66h24" fill="none" stroke="#fbeab0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      &lt;/svg>
+      &lt;h2 class="a3p-title" id="a3pTitle">قالبك جاهز للتحميل&lt;/h2>
+      &lt;p class="a3p-text">هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة، لقد تم توليد هذا النص من مولد النص العربى&lt;/p>
+      &lt;a class="a3p-download" href="https://arabic3professional.blogspot.com/" target="_blank" rel="noopener">
+        &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">&lt;path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/>&lt;/svg>
         تحميل القالب
-      </a>
-      <a class="a3p-preview" href="https://aqx-nexcode.blogspot.com/p/blog-page.html?m=1">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-25 12 12)"/></svg>
-        <span>معاينة</span>
-      </a>
-      <button type="button" class="a3p-close">إغلاق</button>
-    </div>
-  </div>
-  <button type="button" class="a3p-toggle" aria-expanded="false" aria-controls="a3pPanel">
-    <span class="a3p-icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>
-    </span>
+      &lt;/a>
+      &lt;a class="a3p-preview" href="https://aqx-nexcode.blogspot.com/p/blog-page.html?m=1">
+        &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">&lt;circle cx="12" cy="12" r="5"/>&lt;ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-25 12 12)"/>&lt;/svg>
+        &lt;span>معاينة&lt;/span>
+      &lt;/a>
+      &lt;button type="button" class="a3p-close">إغلاق&lt;/button>
+    &lt;/div>
+  &lt;/div>
+  &lt;button type="button" class="a3p-toggle" aria-expanded="false" aria-controls="a3pPanel">
+    &lt;span class="a3p-icon" aria-hidden="true">
+      &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">&lt;path d="m6 15 6-6 6 6"/>&lt;/svg>
+    &lt;/span>
     تحميل القالب
-  </button>
-</div>
+  &lt;/button>
+&lt;/div>
 
-<script>
+&lt;script>
 /*PORTAL_START*/
 window.a3pPortal=function(url){
 var go=function(){location.href=url};
@@ -243,5 +365,229 @@ requestAnimationFrame(frame);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { if (isOpen()) { setOpen(false); toggle.focus(); } }
   });
+})();
+&lt;/script></textarea>
+
+    <button type="button" class="cbx-copy" data-a="copy" aria-label="نسخ الكود">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+      <span style="position:relative">نسخ الكود</span>
+    </button>
+
+    <a class="cbx-prev" id="cbxPrev" href="https://aqx-nexcode.blogspot.com/p/blog-page.html?m=1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-25 12 12)"/></svg>
+      <span>معاينة</span>
+    </a>
+
+    <div class="cbx-row">
+      <button type="button" class="cbx-b like" data-a="like" aria-label="أعجبني">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11v9H4v-9h3zm0 0 4-8c1.7 0 2.5 1.2 2.2 2.8L12.6 9H19a2 2 0 0 1 2 2.4l-1.3 6.5A2 2 0 0 1 17.7 19H7"/></svg>
+        أعجبني <b data-n="like">0</b>
+      </button>
+      <button type="button" class="cbx-b dislike" data-a="dislike" aria-label="لم يعجبني">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform:scaleY(-1)"><path d="M7 11v9H4v-9h3zm0 0 4-8c1.7 0 2.5 1.2 2.2 2.8L12.6 9H19a2 2 0 0 1 2 2.4l-1.3 6.5A2 2 0 0 1 17.7 19H7"/></svg>
+        لم يعجبني <b data-n="dislike">0</b>
+      </button>
+      <button type="button" class="cbx-b share" data-a="share" aria-label="مشاركة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+        مشاركة
+      </button>
+      <button type="button" class="cbx-b rate" data-a="rate" aria-label="التقييمات والمراجعات">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
+        التقييمات <b data-n="avg">0.0</b>
+      </button>
+    </div>
+  </div>
+
+  <div class="cbx-toast" id="cbxToast" role="status" aria-live="polite">
+    <div class="ring"><svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 27l10 10 19-21"/></svg></div>
+    <span id="cbxToastTxt">تم النسخ</span>
+  </div>
+
+  <div class="cbx-modal" id="cbxModal">
+    <div class="cbx-win" role="dialog" aria-labelledby="cbxRT">
+      <button type="button" class="cbx-x" aria-label="إغلاق">✕</button>
+      <h3 id="cbxRT">تقييمات ومراجعات المستخدمين</h3>
+      <div class="cbx-avg"><span class="big" data-n="avg2">0.0</span><span>★★★★★</span><span>(<span data-n="cnt">0</span> مراجعة)</span></div>
+      <div class="cbx-stars" id="cbxStars">
+        <button type="button" class="cbx-s5" data-v="1" aria-label="1">★</button>
+        <button type="button" class="cbx-s5" data-v="2" aria-label="2">★</button>
+        <button type="button" class="cbx-s5" data-v="3" aria-label="3">★</button>
+        <button type="button" class="cbx-s5" data-v="4" aria-label="4">★</button>
+        <button type="button" class="cbx-s5" data-v="5" aria-label="5">★</button>
+      </div>
+      <label class="cbx-lab">اختر صورتك أو ارفع صورة</label>
+      <div class="cbx-avs">
+        <button type="button" class="cbx-av on" data-e="👑" style="background:linear-gradient(135deg,#ffd45e,#f59e0b)">👑</button>
+        <button type="button" class="cbx-av" data-e="🦅" style="background:linear-gradient(135deg,#4facfe,#2a6df4)">🦅</button>
+        <button type="button" class="cbx-av" data-e="🌙" style="background:linear-gradient(135deg,#a855f7,#4c1d95)">🌙</button>
+        <button type="button" class="cbx-av" data-e="🌹" style="background:linear-gradient(135deg,#ff8aa8,#e84d8a)">🌹</button>
+        <button type="button" class="cbx-av" data-e="🦁" style="background:linear-gradient(135deg,#2fd1a0,#0f9d77)">🦁</button>
+        <button type="button" class="cbx-av up" id="cbxUp" aria-label="رفع صورة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        </button>
+        <input type="file" id="cbxFile" accept="image/*" hidden>
+      </div>
+      <label class="cbx-lab" for="cbxName">الاسم</label>
+      <input class="cbx-f" id="cbxName" type="text" maxlength="30" placeholder="اكتب اسمك">
+      <label class="cbx-lab" for="cbxMsg">المراجعة</label>
+      <textarea class="cbx-f" id="cbxMsg" maxlength="300" placeholder="شاركنا رأيك"></textarea>
+      <div class="cbx-note" id="cbxNote"></div>
+      <button type="button" class="cbx-send" id="cbxSend">إرسال التقييم</button>
+      <div class="cbx-list" id="cbxList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var box = document.getElementById('cbxBox');
+  var code = document.getElementById('cbxCode');
+  var toast = document.getElementById('cbxToast');
+  var toastTxt = document.getElementById('cbxToastTxt');
+  var modal = document.getElementById('cbxModal');
+  document.body.appendChild(toast);
+  document.body.appendChild(modal);
+
+  /* تحميل محرك البوابة الفضائية من نفس الكود المعروض */
+  try {
+    var mm = code.value.match(/\/\*PORTAL_START\*\/([\s\S]*?)\/\*PORTAL_END\*\//);
+    if (mm) (0, eval)(mm[1]);
+  } catch (e) {}
+  var prev = document.getElementById('cbxPrev');
+  prev.addEventListener('click', function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return;
+    e.preventDefault();
+    if (window.a3pPortal) window.a3pPortal(prev.href); else location.href = prev.href;
+  });
+
+  var KEY = 'cbx_box_v3';
+  var S = { like: 0, dislike: 0, vote: '', copy: 0, reviews: [] };
+  var rating = 0, avatar = { t: 'emoji', v: '👑', bg: 'linear-gradient(135deg,#ffd45e,#f59e0b)' }, tmr;
+
+  try { var raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function all(sel) { return document.querySelectorAll(sel); }
+  function setN(k, v) { all('[data-n="' + k + '"]').forEach(function (n) { n.textContent = v; }); }
+  function stars(n) { return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); }
+  function btn(a) { return box.querySelector('[data-a="' + a + '"]'); }
+
+  function render() {
+    setN('like', S.like); setN('dislike', S.dislike); setN('copy', S.copy);
+    btn('like').classList.toggle('on', S.vote === 'like');
+    btn('dislike').classList.toggle('on', S.vote === 'dislike');
+    var c = S.reviews.length, sum = 0;
+    S.reviews.forEach(function (r) { sum += r.s; });
+    var avg = c ? (sum / c).toFixed(1) : '0.0';
+    setN('avg', avg); setN('avg2', avg); setN('cnt', c);
+    var list = document.getElementById('cbxList'); list.innerHTML = '';
+    S.reviews.slice().reverse().forEach(function (r) {
+      var d = document.createElement('div'); d.className = 'cbx-rev';
+      var p = document.createElement('div'); p.className = 'pic';
+      if (r.t === 'img') { var im = document.createElement('img'); im.src = r.a; im.alt = ''; p.appendChild(im); }
+      else { p.textContent = r.a; p.style.background = r.bg || '#eee'; }
+      var b = document.createElement('div');
+      var n = document.createElement('div'); n.className = 'nm'; n.textContent = r.n;
+      var st = document.createElement('div'); st.className = 'st'; st.textContent = stars(r.s);
+      var tx = document.createElement('p'); tx.textContent = r.m;
+      b.appendChild(n); b.appendChild(st); b.appendChild(tx);
+      d.appendChild(p); d.appendChild(b); list.appendChild(d);
+    });
+  }
+
+  function showToast(t) {
+    toastTxt.textContent = t;
+    toast.classList.remove('show'); void toast.offsetWidth; toast.classList.add('show');
+    clearTimeout(tmr); tmr = setTimeout(function () { toast.classList.remove('show'); }, 1900);
+  }
+
+  function copyText(t, done) {
+    function fb() {
+      code.focus(); code.select(); code.setSelectionRange(0, t.length + 1);
+      try { document.execCommand('copy'); } catch (e) {}
+      done();
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fb); else fb();
+  }
+
+  btn('copy').addEventListener('click', function () {
+    copyText(code.value, function () { S.copy++; save(); render(); showToast('تم النسخ'); });
+  });
+  code.addEventListener('focus', function () { code.select(); });
+
+  btn('like').addEventListener('click', function () {
+    if (S.vote === 'like') { S.like--; S.vote = ''; }
+    else { if (S.vote === 'dislike') S.dislike--; S.like++; S.vote = 'like'; }
+    save(); render();
+  });
+  btn('dislike').addEventListener('click', function () {
+    if (S.vote === 'dislike') { S.dislike--; S.vote = ''; }
+    else { if (S.vote === 'like') S.like--; S.dislike++; S.vote = 'dislike'; }
+    save(); render();
+  });
+
+  btn('share').addEventListener('click', function () {
+    var data = { title: document.title, text: document.title, url: location.href };
+    if (navigator.share) { navigator.share(data).catch(function () {}); }
+    else { copyText(location.href, function () { showToast('تم نسخ الرابط'); }); }
+  });
+
+  function openModal(o) { modal.classList.toggle('show', o); }
+  btn('rate').addEventListener('click', function () { openModal(true); });
+  modal.querySelector('.cbx-x').addEventListener('click', function () { openModal(false); });
+  modal.addEventListener('click', function (e) { if (e.target === modal) openModal(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') openModal(false); });
+
+  function paint(v) { modal.querySelectorAll('.cbx-s5').forEach(function (s) { s.classList.toggle('on', +s.dataset.v <= v); }); }
+  modal.querySelectorAll('.cbx-s5').forEach(function (s) {
+    s.addEventListener('click', function () { rating = +s.dataset.v; paint(rating); });
+    s.addEventListener('mouseenter', function () { paint(+s.dataset.v); });
+  });
+  document.getElementById('cbxStars').addEventListener('mouseleave', function () { paint(rating); });
+
+  modal.querySelectorAll('.cbx-av[data-e]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      modal.querySelectorAll('.cbx-av').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      avatar = { t: 'emoji', v: b.dataset.e, bg: b.style.background };
+    });
+  });
+
+  var file = document.getElementById('cbxFile');
+  document.getElementById('cbxUp').addEventListener('click', function () { file.click(); });
+  file.addEventListener('change', function () {
+    var f = file.files && file.files[0]; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      var im = new Image();
+      im.onload = function () {
+        var c = document.createElement('canvas'), z = 96; c.width = c.height = z;
+        var m = Math.min(im.width, im.height), x = (im.width - m) / 2, y = (im.height - m) / 2;
+        c.getContext('2d').drawImage(im, x, y, m, m, 0, 0, z, z);
+        avatar = { t: 'img', v: c.toDataURL('image/jpeg', .8) };
+        modal.querySelectorAll('.cbx-av').forEach(function (b) { b.classList.remove('on'); });
+        document.getElementById('cbxUp').classList.add('on');
+      };
+      im.src = rd.result;
+    };
+    rd.readAsDataURL(f);
+  });
+
+  document.getElementById('cbxSend').addEventListener('click', function () {
+    var n = document.getElementById('cbxName').value.trim();
+    var m = document.getElementById('cbxMsg').value.trim();
+    var note = document.getElementById('cbxNote');
+    if (!rating) { note.textContent = 'اختر عدد النجوم أولاً'; return; }
+    if (!n) { note.textContent = 'اكتب اسمك من فضلك'; return; }
+    if (!m) { note.textContent = 'اكتب مراجعتك من فضلك'; return; }
+    note.textContent = '';
+    S.reviews.push({ s: rating, n: n, m: m, t: avatar.t, a: avatar.v, bg: avatar.bg });
+    if (S.reviews.length > 30) S.reviews.shift();
+    save(); render();
+    rating = 0; paint(0);
+    document.getElementById('cbxName').value = ''; document.getElementById('cbxMsg').value = '';
+    showToast('شكراً لتقييمك');
+  });
+
+  render();
 })();
 </script>
