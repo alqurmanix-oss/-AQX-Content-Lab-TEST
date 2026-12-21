@@ -374,11 +374,28 @@ $('#kf').onchange=e=>{K=e.target.value;render()};
 /* مولّد الأسئلة */
 const gen=()=>openModal(`<h2>🎲 مولّد الأسئلة</h2><p>حوّل فكرتك إلى سؤال يثير التفكير ويكشف زاوية غير متوقعة.</p><textarea id="gi" rows="3" maxlength="700" placeholder="صف ما يشغلك، مثال: النوم قبل الامتحان"></textarea><button class="main" data-x="mk">✨ اصنع سؤالي</button><div id="go" aria-live="polite"></div>`);
 const rnd=()=>{const L=state().Q;show(L[Math.random()*L.length|0].id)};
-const DUA=['اللهم انفعنا بما علمتنا وعلمنا ما ينفعنا وزدنا علماً','ربِّ اشرح لي صدري ويسر لي أمري','اللهم افتح لنا أبواب رحمتك ورزقك','اللهم اجعل يومنا هذا بركة ونوراً وتوفيقاً','اللهم إني أسألك علماً نافعاً ورزقاً طيباً وعملاً متقبلاً','اللهم اشرح صدورنا واقضِ حوائجنا وأسعد قلوبنا','ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار'],dua=DUA[Math.random()*DUA.length|0];
+const DUA=['اللهم انفعنا بما علمتنا وعلمنا ما ينفعنا وزدنا علماً','ربِّ اشرح لي صدري ويسر لي أمري','اللهم افتح لنا أبواب رحمتك ورزقك','اللهم اجعل يومنا هذا بركة ونوراً وتوفيقاً','اللهم إني أسألك علماً نافعاً ورزقاً طيباً وعملاً متقبلاً','اللهم اشرح صدورنا واقضِ حوائجنا وأسعد قلوبنا','ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار'];
+let dua=DUA[Math.random()*DUA.length|0];
+let founderContent={welcome:'أهلاً بك في AQX. نؤمن أن سؤالاً صادقاً قد يفتح باب علم للجميع، فاسأل بحرية وشارك ما ينفع.',author:'محمد بسيوني',title:'كلمة المؤسس'};
+async function loadFounderContent(){
+ try{
+  const response=await fetch('https://uwsqbpwukkbcmtedamwc.supabase.co/functions/v1/aqx-founder-content?platform=aqx-ask&lang=ar',{headers:{Accept:'application/json'},cache:'no-store'});
+  if(!response.ok)throw new Error('content_api_unavailable');
+  const data=await response.json();
+  if(!data?.ok)throw new Error('content_api_invalid');
+  if(data.dua?.text)dua=String(data.dua.text);
+  if(data.founder?.welcome)founderContent={welcome:String(data.founder.welcome),author:String(data.founder.author||''),title:String(data.founder.title||'كلمة المؤسس')};
+ }catch(error){console.warn('AQX founder content fallback active:',error);}
+}
+loadFounderContent();
+function showFounderContent(){
+ const f=founderContent;
+ openModal('<h2>🤲 '+esc(f.title)+'</h2><p>'+esc(f.welcome)+'</p><p><b>'+esc(f.author)+'</b></p><div class="ans" style="font-size:1.4rem;text-align:center">'+esc(dua)+'</div>');
+}
 const site=()=>location.href.split('#')[0];
 async function share(url,text){try{if(navigator.share)await navigator.share({title:'AQX ASK',text,url});else{await navigator.clipboard.writeText(text+'\n'+url);toast('تم نسخ الدعوة والرابط')}}catch(e){if(e.name!='AbortError')prompt('انسخ الرابط',url)}}
 function invite(id,a){const q=state().Q.find(x=>x.id==id);if(!q)return;const lead={'تحدي الذكاء':'🧠 تقدر تحلها؟','ملف غموض':'🕵️ محتاجين عقلك يفك اللغز','مختبر الآراء':'⚖️ إنت مع ولا ضد؟','السؤال الجماعي':'🤝 ضيف معلومتك للملف','هل تعرف؟':'👀 أراهنك متعرفش دي'}[q.kind]||'✨ سؤال مستني رأيك';share(site()+'#q/'+id,a?`💬 ${a.name} قال رأيه في «${q.title}». توافقه ولا عندك أقوى؟`:`${lead}\n«${q.title}»\n${q.name} بيسأل، وإجابتك ممكن تكون الأفضل 🏆`)}
-const TOOLS=[['🔊','الصوت',()=>$('#mute').click()],['🤲','دعاء',()=>openModal(`<h2>🤲 كلمة المؤسس</h2><p>أهلاً بك في AQX. نؤمن أن سؤالاً صادقاً قد يفتح باب علم للجميع، فاسأل بحرية وشارك ما ينفع.</p><p><b>محمد بسيوني</b></p><div class="ans" style="font-size:1.4rem;text-align:center">${dua}</div>`)],['✨','اسأل',()=>ask()],['🎲','المولّد',gen],['🧭','سؤال عشوائي',rnd],['🔥','تحدي اليوم',()=>show(today.id)],['📲','شارك المنصة',()=>share(site(),'🌍 تعال اسأل العالم! سؤالك ممكن يبقى اكتشاف للكل')],['🔍','بحث',()=>{close();$('#find').scrollIntoView({block:'center'});$('#find').focus()}],['🎨','ألوان',()=>document.body.classList.toggle('sun')],['🏠','AQX الرئيسية',()=>location.href='https://www.alqurmanix.com']];
+const TOOLS=[['🔊','الصوت',()=>$('#mute').click()],['🤲','دعاء',showFounderContent],['✨','اسأل',()=>ask()],['🎲','المولّد',gen],['🧭','سؤال عشوائي',rnd],['🔥','تحدي اليوم',()=>show(today.id)],['📲','شارك المنصة',()=>share(site(),'🌍 تعال اسأل العالم! سؤالك ممكن يبقى اكتشاف للكل')],['🔍','بحث',()=>{close();$('#find').scrollIntoView({block:'center'});$('#find').focus()}],['🎨','ألوان',()=>document.body.classList.toggle('sun')],['🏠','AQX الرئيسية',()=>location.href='https://www.alqurmanix.com']];
 $('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-label="${t[1]}" title="${t[1]}">${t[0]}</button>`).join('');
 $('#fab').onclick=()=>{$('#dial').classList.toggle('open');say('أدواتك يا جميل')};
 $('#back').onclick=()=>{say('راجعين');if($('#modal').classList.contains('open')){trail.pop();const p=trail.pop();p?show(p):close()}else if(history.length>1)history.back();else location.href='https://www.alqurmanix.com'};
