@@ -138,7 +138,9 @@ alter table aqx_events enable row level security;
 create policy r on aqx_events for select using(true);
 create policy w on aqx_events for insert with check(type in('q','a','v','ok','rep','hit'));
 ثم ضع الرابط ومفتاح anon هنا (ولا تضع مفتاح service_role أبداً) */
-const SB_URL='',SB_KEY='';
+const SB_URL='https://uwsqbpwukkbcmtedamwc.supabase.co/functions/v1/ask-world-engine';
+const $=s=>document.querySelector(s),store={get(k,d){try{return JSON.parse(localStorage[k])??d}catch{return d}},set(k,v){try{localStorage[k]=JSON.stringify(v)}catch{}}};
+const guestToken=(()=>{try{let t=localStorage.getItem('aqx_ask_guest_v1');if(!t){const b=new Uint8Array(24);crypto.getRandomValues(b);t=Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('aqx_ask_guest_v1',t)}return t}catch{return Array.from(crypto.getRandomValues(new Uint8Array(24)),x=>x.toString(16).padStart(2,'0')).join('')}})();
 const $=s=>document.querySelector(s),store={get(k,d){try{return JSON.parse(localStorage[k])??d}catch{return d}},set(k,v){try{localStorage[k]=JSON.stringify(v)}catch{}}};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -166,10 +168,11 @@ const tabQuestions=[
 {id:'aqx-tab-'+(i+1)+'-a',title:g[2],cat:g[1],kind:g[0]},
 {id:'aqx-tab-'+(i+1)+'-b',title:g[3],cat:g[1],kind:g[0]}
 ].map(q=>({...q,av:0,name:'AQX',desc:'سؤال من AQX. فكّر بعمق وشارك تفسيرك أو دليلك مع الجميع.',t:0})));
-let ev=store.get('aqx_ev',[]),sort='new',current='';
-const head={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
-async function load(){if(!SB_URL)return;try{const r=await fetch(SB_URL+'/rest/v1/aqx_events?select=*&order=created_at.desc&limit=1000',{headers:head});if(!r.ok)throw 0;ev=(await r.json()).reverse();render();if(current)show(current,true)}catch{toast('تعذر تحميل الأسئلة، حدّث الصفحة')}}
-async function add(type,data){const e={id:uid(),type,data};if(SB_URL){try{const r=await fetch(SB_URL+'/rest/v1/aqx_events',{method:'POST',headers:head,body:JSON.stringify(e)});if(!r.ok)throw 0}catch{toast('لم يتم النشر، حاول مرة أخرى');return}}ev.push(e);if(!SB_URL)store.set('aqx_ev',ev);return e}
+let ev=[],sort='new',current='';
+const actorReady=crypto.subtle.digest('SHA-256',new TextEncoder().encode(guestToken)).then(buf=>{me.u=Array.from(new Uint8Array(buf),x=>x.toString(16).padStart(2,'0')).join('');store.set('aqx_me',me);return me.u});
+async function askApi(payload){const r=await fetch(SB_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({...payload,guest_token:guestToken})});let data={};try{data=await r.json()}catch{}if(!r.ok||data.ok===false)throw new Error(data.error||('HTTP '+r.status));return data}
+async function load(){try{await actorReady;const all=[];let offset=0,batch;do{const result=await askApi({action:'list_events',offset,limit:1000});batch=Array.isArray(result.events)?result.events:[];all.push(...batch);offset+=batch.length}while(batch.length===1000&&offset<1000000);ev=all;render();if(current)show(current,true)}catch(err){toast('تعذر تحميل الأسئلة من الخادم: '+(err.message||'تحقق من الاتصال'))}}
+async function add(type,data){try{await actorReady;const result=await askApi({action:'append_event',event_type:type,data});if(!result.event)throw new Error('لم يرجع المحرك العملية المحفوظة');ev.push(result.event);return result.event}catch(err){toast('لم يتم الحفظ: '+(err.message||'حاول مرة أخرى'));return}}
 function state(){const Q=[today,...seed,...tabQuestions],A=[],V={},R={},OK={};for(const {type,data:x} of ev){if(type=='q')Q.push(x);if(type=='a')A.push(x);if(type=='v')(V[x.to]??={})[x.u]=x.n;if(type=='rep')(R[x.to]??=new Set).add(x.u);if(type=='ok'&&Q.find(q=>q.id==x.q)?.u===x.u)OK[x.q]=x.a}
 const ok=x=>!(R[x.id]?.size>=3),n=(id,k)=>Object.values(V[id]||{}).filter(v=>v==k).length;return{Q:Q.filter(ok),A:A.filter(ok),n,OK,V}}
 const av=x=>/^data:image\/jpeg;base64,[\w+/=]+$/.test(x)?`<img class="av" src="${x}" alt="">`:`<span class="av" style="background:hsl(${(+x||0)*47},90%,82%)">${AV[+x]||'🙂'}</span>`;
@@ -218,7 +221,7 @@ if(a=='rep'){if(await add('rep',{to:id,u:me.u})){toast('وصل البلاغ، ي
 if(a=='ok'){await add('ok',{q:current,a:id,u:me.u});say('اختيار رائع');show(current,true)}
 if(a=='pub'||a=='ans'){const title=$(a=='pub'?'#ti':'#txt').value.trim();if(!who_ok())return;if(title.length<(a=='pub'?8:2))return toast('اكتب نصاً أوضح');if(Date.now()-(store.get('aqx_last',0))<20000)return toast('انتظر ثواني قبل النشر مرة أخرى');
 b.disabled=true;const base={id:uid(),u:me.u,name:me.name,av:me.av,t:Date.now()};const done=await add(a=='pub'?'q':'a',a=='pub'?{...base,title,desc:$('#ds').value.trim(),cat:$('#qc').value}:{...base,q:current,text:title});b.disabled=false;if(!done)return;store.set('aqx_last',Date.now());say('يا سلام، اتنشرت');render();show(a=='pub'?base.id:current)}});
-document.addEventListener('change',e=>{if(e.target.id!='up')return;const f=e.target.files[0];if(!f)return;if(f.size>2097152||!f.type.startsWith('image/'))return toast('اختر صورة حتى 2 ميجابايت');const i=new Image;i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;const m=Math.min(i.width,i.height);c.getContext('2d').drawImage(i,(i.width-m)/2,(i.height-m)/2,m,m,0,0,96,96);me.av=c.toDataURL('image/jpeg',.8);$('#mine').innerHTML=av(me.av);document.querySelectorAll('.avs .sel').forEach(x=>x.classList.remove('sel'));URL.revokeObjectURL(i.src)};i.src=URL.createObjectURL(f)});
+document.addEventListener('change',e=>{if(e.target.id!='up')return;const f=e.target.files[0];if(!f)return;if(f.size>2097152||!f.type.startsWith('image/'))return toast('اختر صورة حتى 2 ميجابايت');const i=new Image;i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;const m=Math.min(i.width,i.height);c.getContext('2d').drawImage(i,(i.width-m)/2,(i.height-m)/2,m,m,0,0,96,96);me.av=c.toDataURL('image/jpeg',.55);$('#mine').innerHTML=av(me.av);document.querySelectorAll('.avs .sel').forEach(x=>x.classList.remove('sel'));URL.revokeObjectURL(i.src)};i.src=URL.createObjectURL(f)});
 $('#menu').onclick=()=>{const m=$('#menu');m.classList.add('go');setTimeout(()=>m.classList.remove('go'),900);$('#side').classList.toggle('open');say('أهلاً يا روحي')};
 $('#top').onclick=()=>{const t=$('#top');t.classList.remove('flip');void t.offsetWidth;t.classList.add('flip');cloud();say('يلا نطير');scrollTo({top:0,behavior:'smooth'})};
 $('#mute').onclick=()=>{mute=!mute;store.set('aqx_mute',mute);$('#mute').textContent=mute?'🔇':'🔊';speechSynthesis?.cancel()};$('#mute').textContent=mute?'🔇':'🔊';
