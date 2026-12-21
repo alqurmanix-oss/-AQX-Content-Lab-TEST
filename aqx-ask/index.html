@@ -375,7 +375,6 @@ $('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-lab
   const seen=new Set();
   const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const date=s=>{if(!s)return "مقال معرفي";const d=new Date(s);return Number.isNaN(+d)?"مقال معرفي":d.toLocaleDateString("ar-EG",{year:"numeric",month:"short",day:"numeric"})};
-  const platform=p=>({blogger:"Blogger",wordpress:"WordPress",website:"موقع مستقل",custom:"منصة مستقلة"}[String(p||"").toLowerCase()]||"مصدر معرفي");
   function card(a){
     const url=a.url||a.source_url||"#",key=url.split("#")[0].replace(/\/$/,"");
     if(seen.has(key))return "";seen.add(key);
@@ -407,14 +406,14 @@ $('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-lab
   function token(storage,key){try{let v=storage.getItem(key);if(!v){v=crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2);storage.setItem(key,v)}return v}catch(_){return String(Date.now())+Math.random().toString(36).slice(2)}}
   const visitorId=token(localStorage,"aqx_kh_visitor_v1"),sessionId=token(sessionStorage,"aqx_kh_session_v1");
   async function sendAction(payload){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({...payload,visitor_id:visitorId})});if(!r.ok)throw new Error("Action failed");return await r.json()}
-  if(!sessionStorage.getItem("aqx_kh_visit_sent")){sendAction({action:"section_visit",session_id:sessionId}).then(()=>{sessionStorage.setItem("aqx_kh_visit_sent","1");visits.textContent=(Number(visits.textContent.replace(/[^0-9]/g,""))+1).toLocaleString("ar-EG")}).catch(()=>{});}
+  const startLoading=()=>load();
+  if(!sessionStorage.getItem("aqx_kh_visit_sent")){sendAction({action:"section_visit",session_id:sessionId}).then(()=>{sessionStorage.setItem("aqx_kh_visit_sent","1");startLoading()}).catch(()=>startLoading());}else startLoading();
   list.addEventListener("click",async event=>{
     const reactionButton=event.target.closest("[data-kh-react]");
     if(reactionButton){const id=reactionButton.dataset.page,kind=reactionButton.dataset.khReact;if(!id)return;reactionButton.disabled=true;try{const result=await sendAction({action:"reaction",page_id:id,reaction:kind});const card=reactionButton.closest(".kh-card");card.querySelector('[data-kh-count="like"]').textContent=Number(result.likes)||0;card.querySelector('[data-kh-count="dislike"]').textContent=Number(result.dislikes)||0;card.querySelectorAll("[data-kh-react]").forEach(b=>b.dataset.active=String(b.dataset.khReact===kind));}catch(_){state.textContent="تعذر حفظ تقييمك الآن. حاول مرة أخرى."}finally{reactionButton.disabled=false}return;}
     const shareButton=event.target.closest("[data-kh-share]");
-    if(shareButton){const id=shareButton.dataset.khShare,url=shareButton.dataset.url,title=shareButton.dataset.title;shareButton.disabled=true;try{if(navigator.share){await navigator.share({title,text:title,url});}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(title+"\\n"+url);}else{const copied=window.prompt("انسخ رابط المقال",url);if(copied===null)throw new DOMException("Cancelled","AbortError");}const result=await sendAction({action:"share",page_id:id});shareButton.querySelector('[data-kh-count="share"]').textContent=Number(result.shares)||0;}catch(error){if(error?.name!=="AbortError")state.textContent="تعذرت المشاركة أو تسجيلها الآن."}finally{shareButton.disabled=false}}
+    if(shareButton){const id=shareButton.dataset.khShare,url=shareButton.dataset.url,title=shareButton.dataset.title;shareButton.disabled=true;try{if(navigator.share){await navigator.share({title,text:title,url});}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(title+"\n"+url);}else{const copied=window.prompt("انسخ رابط المقال",url);if(copied===null)throw new DOMException("Cancelled","AbortError");}const result=await sendAction({action:"share",page_id:id});shareButton.querySelector('[data-kh-count="share"]').textContent=Number(result.shares)||0;}catch(error){if(error?.name!=="AbortError")state.textContent="تعذرت المشاركة أو تسجيلها الآن."}finally{shareButton.disabled=false}}
   });
-  load();
 })();
 </script>
 </body></html>
