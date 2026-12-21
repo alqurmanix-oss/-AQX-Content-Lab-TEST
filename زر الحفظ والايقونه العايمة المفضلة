@@ -1,0 +1,35 @@
+
+<!-- AQX Favorites - Floating Icon -->
+<script
+  async
+  src="https://favorites.alqurmanix.com/guest/floating-widget.js?v=21"
+></script>
+<!-- End AQX Favorites -->
+
+
+
+
+<script>
+(function () {
+  const frame = document.createElement('iframe');
+  const page = new URL('https://favorites.alqurmanix.com/guest/embed.html');
+
+  page.searchParams.set('mode', 'save');
+  page.searchParams.set('url', location.href);
+  page.searchParams.set('title', document.title);
+
+  frame.src = page.href;
+  frame.width = '180';
+  frame.height = '70';
+  frame.title = 'AQX Favorites - Save';
+  frame.loading = 'lazy';
+  frame.style.cssText =
+    'width:180px;height:70px;border:0;overflow:hidden;background:transparent;';
+  frame.setAttribute('allow', 'storage-access');
+
+  document.currentScript.parentNode.insertBefore(
+    frame,
+    document.currentScript
+  );
+})();
+</script>
