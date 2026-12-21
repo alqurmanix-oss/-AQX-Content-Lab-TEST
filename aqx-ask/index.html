@@ -190,6 +190,9 @@ appendBiceaModalAd($('#popup .box'));
 function close(){$('#modal').classList.remove('open');current='';if(location.hash)history.replaceState(0,'',location.pathname+location.search)}
 function show(id,keep){const S=state(),q=S.Q.find(x=>x.id==id);if(!q)return;const draft=keep?$('#txt')?.value:'';current=id;history.replaceState(0,'','#q/'+id);
 const A=S.A.filter(a=>a.q==id).sort((a,b)=>(S.OK[id]==b.id)-(S.OK[id]==a.id)||S.n(b.id,1)-S.n(a.id,1));
+const dbQuestions=ev.filter(event=>event.type==='q'&&(!event.data?.moderation||event.data.moderation==='approved')).map(event=>event.data).filter(item=>item&&item.id!==id&&item.title);
+for(let i=dbQuestions.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[dbQuestions[i],dbQuestions[j]]=[dbQuestions[j],dbQuestions[i]]}
+const nextQuestions=dbQuestions.slice(0,3);
 openModal(`${who(q)}<h2>${esc(q.title)}</h2><p>${esc(q.desc)}</p><div class="row">${votes(S,id)}<button data-a="share" data-id="${esc(id)}">📲 مشاركة</button><button data-a="rep" data-id="${esc(id)}">🚩</button></div>
 ${A.map((a,i)=>`<div class="ans ${S.OK[id]==a.id?'ok':''}">${S.OK[id]==a.id?'<b>✅ الإجابة المعتمدة</b>':!i&&S.n(a.id,1)>1?'<b>🏆 إجابة مفيدة</b>':''}${who(a)}<p>${esc(a.text)}</p><div class="row">${votes(S,a.id)}<button data-a="rep" data-id="${esc(a.id)}">🚩</button>${q.u===myActorHash?`<button data-a="ok" data-id="${esc(a.id)}">✅ اعتمدها</button>`:''}</div></div>`).join('')||'<p>لا إجابات بعد، إجابتك ستكون الأولى.</p>'}
 <hr style="margin:18px 0">${idForm()}<textarea id="txt" rows="3" maxlength="1500" placeholder="اكتب إجابتك">${esc(draft)}</textarea><button class="main" data-a="ans">🚀 أرسل إجابتك</button>`)}
@@ -282,8 +285,35 @@ render();load().then(()=>{const id=location.hash.split('#q/')[1];if(id)show(id)}
 <button class="fx" id="back" aria-label="رجوع"><svg viewBox="0 0 32 32" fill="none" stroke="#5b2bd9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 7l9 9-9 9M27 16H13c-5 0-8 3-8 8"/></svg></button>
 <script>
 const KINDS=['سؤال','هل تعرف؟','تحدي الذكاء','السؤال الجماعي','مختبر الآراء','ملف غموض','تجربة تفاعلية','مشروع جماعي'],LABS=['لم يُتحقق منها','موثقة بمصدر','تجربة شخصية','رأي شخصي','تفسير أو فرضية'],ST=['مع','ضد','وجهة نظر مختلفة'];
-/* مقالاتك: بدّل العناوين والروابط */
-const ART=[['علوم','🔭','أسرار السماء','رحلة قصيرة في ألوان الكون'],['تقنية','💻','أول خطوة في البرمجة','خريطة بسيطة للمبتدئ'],['حياة','🌱','قوة العادات','كيف تصنع الأيام الصغيرة فرقاً'],['متنوع','🗺️','أماكن لا تعرفها','حكايات من خارج الخريطة'],['متنوع','🧠','فن التفكير','اسأل أفضل لتفهم أعمق']].map((a,i)=>({cat:a[0],ic:a[1],t:a[2],d:a[3],url:'https://example.com/article-'+(i+1)}));
+const QA_LIBRARY_API='https://xzwbfnkwvxqgwctlfyvw.supabase.co/functions/v1/aqx-ask-library';
+async function loadRelatedTreasures(question,questionId){
+ const host=$('#aqx-related-treasures');if(!host)return;
+ try{
+  const response=await fetch(QA_LIBRARY_API+'?offset=0&limit=20',{headers:{Accept:'application/json'},cache:'no-store'});
+  if(!response.ok)throw new Error('library_http_'+response.status);
+  const payload=await response.json();if(!Array.isArray(payload.items))throw new Error('invalid_library_response');
+  const normalize=value=>String(value||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[^\u0600-\u06ff\w\s]/g,' ').replace(/\s+/g,' ').trim();
+  const stop=new Set(['من','في','عن','على','الى','إلى','ما','هو','هي','كيف','لماذا','هل','وما','هذا','هذه','مع','بين','كان','كانت','الذي','التي','الان','اليوم']);
+  const terms=value=>normalize(value).split(' ').filter(x=>x.length>2&&!stop.has(x));
+  const qTerms=new Set(terms((question.title||'')+' '+(question.desc||'')));
+  const cat=normalize(question.cat);
+  const items=payload.items.map(item=>{
+   const itemCat=normalize(item.category||'');
+   const titleTerms=terms((item.title||'')+' '+(item.description||'')+' '+(item.excerpt||''));
+   const overlap=titleTerms.filter(x=>qTerms.has(x)).length;
+   const categoryScore=cat&&itemCat&&(itemCat===cat||itemCat.includes(cat)||cat.includes(itemCat))?12:0;
+   return {...item,_score:categoryScore+overlap};
+  }).filter(item=>/^https:\/\//i.test(item.url||item.source_url||''))
+    .sort((a,b)=>b._score-a._score||new Date(b.published_at||0)-new Date(a.published_at||0))
+    .slice(0,3);
+  if(current!==questionId||!$('#aqx-related-treasures'))return;
+  host.innerHTML=items.length?items.map(item=>{
+   const url=item.url||item.source_url,title=item.title||'مقال معرفي',description=(item.excerpt||item.description||'').slice(0,260);
+   const hits=store.get('aqx_hit',{});
+   return `<div class="ans art"><i>📚</i><div><b>${esc(title)}</b><br>${esc(description)}<br><small>✦ ${esc(item.category||'سؤال وجواب')} · 👁️ ${+hits[url]||0} · ${esc(item.source_name||'مصدر معرفي')}</small> <a class="btn main" data-art="${esc(url)}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">افتح الكنز</a></div></div>`;
+  }).join(''):'<div class="ans art">لا توجد روابط مفهرسة إضافية في هذا التصنيف حاليًا.</div>';
+ }catch(error){if(current===questionId&&$('#aqx-related-treasures'))$('#aqx-related-treasures').innerHTML='<div class="ans art">تعذر جلب الكنوز الآن. حاول فتح السؤال مرة أخرى.</div>'}
+}
 const opt=a=>a.map(x=>`<option>${x}</option>`).join(''),safe=u=>/^https:\/\/\S+$/.test(u||''),img=u=>/^data:image\/jpeg;base64,[\w+/=]+$/.test(u||'');
 let pic='',lt='',K='',trail=[];
 function media(o){let h=img(o.img)?`<img src="${o.img}" alt="">`:'';const u=o.link;if(safe(u)){const y=u.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);h+=y?`<iframe height="240" allowfullscreen src="https://www.youtube-nocookie.com/embed/${y[1]}"></iframe>`:/\.(mp4|webm)(\?|$)/i.test(u)?`<video controls src="${esc(u)}"></video>`:/\.(png|jpe?g|gif|webp)(\?|$)/i.test(u)?`<img src="${esc(u)}" alt="">`:'';h+=`<a class="btn" target="_blank" rel="noopener nofollow" href="${esc(u)}">🔗 ${esc(o.lt||u.slice(0,50))}</a>`}return`<div class="media">${h}</div>`}
@@ -299,7 +329,7 @@ el.querySelector('.row').insertAdjacentHTML('beforeend',`<button data-x="rp">↩
 el.insertAdjacentHTML('beforeend',S.A.filter(r=>r.q==aid).map(r=>`<div class="sub">${who(r)}<p>${esc(r.text)}</p></div>`).join('')+`<div class="sub" hidden><input maxlength="500" placeholder="ردك"><button data-x="sr" data-id="${esc(aid)}">أرسل</button></div>`)});
 $('#txt').insertAdjacentHTML('afterend',`<select id="lb" aria-label="نوع الإجابة">${opt(LABS)}</select>${q.kind=='مختبر الآراء'?`<select id="st" aria-label="موقفك">${opt(ST)}</select>`:''}${extra()}<br>`);
 const hits=store.get('aqx_hit',{});
-b.insertAdjacentHTML('beforeend',`<h3>📚 كنوز مرتبطة</h3>`+[...ART].sort((x,y)=>(y.cat==q.cat)-(x.cat==q.cat)).slice(0,3).map(a=>`<div class="ans art"><i>${a.ic}</i><div><b>${a.t}</b><br>${a.d}<br><small>👁️ ${+hits[a.url]||0}</small> <a class="btn main" data-art="${a.url}" href="${a.url}" target="_blank" rel="noopener">افتح الكنز</a></div></div>`).join('')+`<h3>🌀 بوابتك التالية</h3><div class="row">${S.Q.filter(x=>x.id!=id).sort((x,y)=>(y.cat==q.cat)-(x.cat==q.cat)).slice(0,3).map(x=>`<button data-a="open" data-id="${esc(x.id)}">${esc(x.title)}</button>`).join('')}</div>`)};
+b.insertAdjacentHTML('beforeend',`<h3>📚 كنوز مرتبطة</h3><div id="aqx-related-treasures"><div class="ans art">⏳ جارٍ جلب الكنوز من قاعدة الروابط والزحف…</div></div><h3>🌀 بوابتك التالية</h3><div class="row" id="aqx-next-questions">${nextQuestions.map(x=>`<button data-a="open" data-id="${esc(x.id)}">${esc(x.title)}</button>`).join('')||'<p>لا توجد أسئلة منشورة أخرى حاليًا.</p>'}</div>`);loadRelatedTreasures(q,id)};
 const _render=render;render=()=>{_render();const S=state();document.querySelectorAll('#list .card').forEach(c=>{const opener=c.querySelector('[data-a=open]');const q=opener&&S.Q.find(x=>x.id==opener.dataset.id);if(!q){c.remove();return}const k=q.kind||'سؤال';if(K&&k!=K)c.remove();else c.querySelector('h3').insertAdjacentHTML('beforebegin',`<div class="tag">✦ ${esc(k)}</div>`)});window.aqxInterleaveAds?.($('#list'),'.card',5,'aqx-questions')};
 $('.bar').insertAdjacentHTML('afterend',`<div class="bar"><button data-x="new">🙋 اسأل</button><button data-x="ans">✍️ أجب</button><button data-x="talk">🗣️ ناقش</button><button data-x="rnd">🧭 اكتشف</button><select id="kf" aria-label="التحديات والمساحات"><option value="">🏆 التحديات والمساحات</option>${opt(KINDS)}</select></div>`);
 $('#kf').onchange=e=>{K=e.target.value;render()};
