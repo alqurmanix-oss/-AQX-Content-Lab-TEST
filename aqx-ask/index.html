@@ -311,4 +311,94 @@ const stars=()=>{const L=get('stars');M('<h2>🌌 سماء أحلامي</h2><div
 TOOLS.length=0;TOOLS.push(sound,duaT,['⏳','كبسولة الزمن',capsule],['🎡','عجلة الفضول',wheel],['🧘','دقيقة صفاء',calm],['🏅','جواز المعرفة',rank],['⚡','تحدي البرق',quiz],['📓','دفتر أفكاري',notes],['🎴','بطاقتي الفنية',poster],['🌌','سماء أحلامي',stars]);
 $('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-label="${t[1]}" title="${t[1]}">${t[0]}</button>`).join('');
 </script>
+
+<style>
+#aqx-knowledge{margin:52px auto 34px;max-width:920px;position:relative}
+#aqx-knowledge .kh-head{position:relative;overflow:hidden;text-align:center;padding:34px 22px;border-radius:34px 34px 12px 34px;background:linear-gradient(125deg,#24104f,#5b2bd9 52%,#a33ab8);color:#fff;box-shadow:0 22px 55px #43208a38}
+#aqx-knowledge .kh-head:before,#aqx-knowledge .kh-head:after{content:"";position:absolute;border:1px solid #ffffff38;border-radius:50%;width:230px;height:230px;top:-145px;right:-70px}
+#aqx-knowledge .kh-head:after{width:170px;height:170px;top:auto;right:auto;bottom:-120px;left:-45px}
+#aqx-knowledge .kh-kicker{font-size:.82rem;letter-spacing:2px;color:#ffe3a1;font-weight:900}
+#aqx-knowledge .kh-head h2{font-size:clamp(2rem,7vw,3.2rem);margin:4px 0;color:#fff}
+#aqx-knowledge .kh-head p{max-width:620px;margin:auto;color:#f3eaff}
+#aqx-knowledge .kh-stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+#aqx-knowledge .kh-stat{padding:6px 14px;border:1px solid #ffffff45;background:#ffffff16;border-radius:30px;font-size:.88rem}
+#aqx-knowledge .kh-list{display:grid;grid-template-columns:1fr;gap:18px;margin:24px auto}
+#aqx-knowledge .kh-card{display:grid;grid-template-columns:180px minmax(0,1fr);gap:18px;align-items:stretch;padding:12px;border:1px solid #ffffffd9;border-radius:28px 28px 28px 8px;background:linear-gradient(135deg,#ffffffed,#f7f2ffed);box-shadow:0 14px 34px #4020781c;transition:transform .25s,box-shadow .25s;overflow:hidden}
+#aqx-knowledge .kh-card:hover{transform:translateY(-3px);box-shadow:0 20px 42px #4020782c}
+#aqx-knowledge .kh-cover{min-height:155px;border-radius:20px 20px 20px 6px;overflow:hidden;background:linear-gradient(135deg,#d9ccff,#fce2ef,#d8faff);display:grid;place-items:center}
+#aqx-knowledge .kh-cover img{width:100%;height:100%;min-height:155px;object-fit:cover;display:block}
+#aqx-knowledge .kh-placeholder{font-size:3rem;opacity:.75}
+#aqx-knowledge .kh-content{padding:8px 4px 8px 8px;min-width:0}
+#aqx-knowledge .kh-meta{display:flex;gap:7px;flex-wrap:wrap;align-items:center;color:#765e9c;font-size:.82rem;font-weight:700}
+#aqx-knowledge .kh-pill{padding:3px 10px;border-radius:30px;background:#eee7ff;color:#5b2bd9}
+#aqx-knowledge .kh-card h3{font-size:1.25rem;line-height:1.55;margin:9px 0;color:#29134f}
+#aqx-knowledge .kh-excerpt{color:#665a78;line-height:1.85;font-size:.96rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#aqx-knowledge .kh-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:13px}
+#aqx-knowledge .kh-source{font-size:.8rem;color:#887b9b;overflow-wrap:anywhere}
+#aqx-knowledge .kh-read{display:inline-flex;align-items:center;gap:7px;padding:9px 17px;border-radius:30px;color:#fff;background:linear-gradient(110deg,#5b2bd9,#9b3bb5);text-decoration:none;font-weight:900;box-shadow:0 7px 18px #5b2bd933}
+#aqx-knowledge .kh-read:hover{filter:brightness(1.08)}
+#aqx-knowledge .kh-state{text-align:center;padding:22px 15px;color:#76658e}
+#aqx-knowledge .kh-spinner{width:28px;height:28px;border:3px solid #ded3f7;border-top-color:#5b2bd9;border-radius:50%;margin:0 auto 9px;animation:khspin .8s linear infinite}
+@keyframes khspin{to{transform:rotate(360deg)}}
+#aqx-knowledge .kh-end{margin:30px 0 8px;text-align:center;padding:30px 18px;border-radius:12px 34px 34px;background:linear-gradient(135deg,#fff8df,#fff,#f0eaff);border:1px solid #e6d7ff;box-shadow:0 12px 32px #5b2bd91a}
+#aqx-knowledge .kh-end .kh-star{font-size:2rem;color:#d39a22}
+#aqx-knowledge .kh-end h3{color:#4b278b;font-size:1.4rem;margin:4px}
+#aqx-knowledge .kh-empty{padding:28px;text-align:center;border:1px dashed #c9b8ed;border-radius:24px;background:#ffffffa8}
+@media(max-width:620px){#aqx-knowledge{margin:38px 0 25px}#aqx-knowledge .kh-head{padding:28px 15px}#aqx-knowledge .kh-card{grid-template-columns:1fr;gap:8px;padding:10px}#aqx-knowledge .kh-cover{min-height:175px;max-height:210px}#aqx-knowledge .kh-cover img{min-height:175px}#aqx-knowledge .kh-content{padding:8px}#aqx-knowledge .kh-card h3{font-size:1.12rem}}
+@media(prefers-reduced-motion:reduce){#aqx-knowledge .kh-spinner{animation:none}}
+</style>
+<script>
+(()=> {
+  const API="https://xzwbfnkwvxqgwctlfyvw.supabase.co/functions/v1/aqx-ask-library";
+  const host=document.querySelector(".ad");
+  if(!host||document.getElementById("aqx-knowledge"))return;
+  host.insertAdjacentHTML("afterend",`
+  <section id="aqx-knowledge" aria-labelledby="kh-title">
+    <div class="kh-head">
+      <div class="kh-kicker">AQX KNOWLEDGE GALLERY</div>
+      <h2 id="kh-title">رِواق المعرفة</h2>
+      <p>مساحة تتلاقى فيها الأسئلة والإجابات من مصادر متعددة، لتفتح أمامك أبواباً جديدة للفهم والاكتشاف.</p>
+      <div class="kh-stats"><span class="kh-stat">✦ مصادر متعددة</span><span class="kh-stat" id="kh-count">جاري اكتشاف المقالات…</span><span class="kh-stat">⌁ قراءة حرة</span></div>
+    </div>
+    <div class="kh-list" id="kh-list" aria-live="polite"></div>
+    <div class="kh-state" id="kh-state"><div class="kh-spinner"></div>نجهّز لك أولى صفحات المعرفة…</div>
+    <div id="kh-sentinel" aria-hidden="true"></div>
+  </section>`);
+  const list=document.getElementById("kh-list"),state=document.getElementById("kh-state"),sentinel=document.getElementById("kh-sentinel"),count=document.getElementById("kh-count");
+  let offset=0,total=0,busy=false,ended=false,failed=false;
+  const seen=new Set();
+  const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const date=s=>{if(!s)return "مقال معرفي";const d=new Date(s);return Number.isNaN(+d)?"مقال معرفي":d.toLocaleDateString("ar-EG",{year:"numeric",month:"short",day:"numeric"})};
+  const platform=p=>({blogger:"Blogger",wordpress:"WordPress",website:"موقع مستقل",custom:"منصة مستقلة"}[String(p||"").toLowerCase()]||"مصدر معرفي");
+  function card(a){
+    const url=a.url||a.source_url||"#",key=url.split("#")[0].replace(/\/$/,"");
+    if(seen.has(key))return "";seen.add(key);
+    const excerpt=(a.excerpt||a.description||"").trim().slice(0,560);
+    const image=a.image&&/^https:\/\//i.test(a.image)?'<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+safe(a.image)+'" alt="'+safe(a.title)+'">':'<span class="kh-placeholder">✧</span>';
+    return '<article class="kh-card"><div class="kh-cover">'+image+'</div><div class="kh-content"><div class="kh-meta"><span class="kh-pill">سؤال وجواب</span><span>'+safe(platform(a.platform))+'</span><span>◷ '+(Number(a.reading_minutes)||1)+' دقائق</span></div><h3>'+safe(a.title)+'</h3><p class="kh-excerpt">'+safe(excerpt)+'</p><div class="kh-foot"><span class="kh-source">المصدر: '+safe(a.source_name||"مصدر خارجي")+' · '+safe(date(a.published_at))+'</span><a class="kh-read" href="'+safe(url)+'" target="_blank" rel="noopener noreferrer">اقرأ المقال الأصلي <span aria-hidden="true">←</span></a></div></div></article>';
+  }
+  function finish(){
+    ended=true;state.innerHTML='<div class="kh-end"><div class="kh-star">✦ ✧ ✦</div><h3>وصلت إلى نهاية هذا الرِواق</h3><p>انتهت المقالات المتاحة حالياً من قسم سؤال وجواب. عُد قريباً؛ فكلما أضاف محرك الزحف محتوى جديداً، اتسعت مساحة المعرفة.</p><div class="kh-kicker" style="color:#8c6a24;margin-top:10px">AQX · KNOWLEDGE NEVER ENDS</div></div>';
+    if(observer)observer.disconnect();
+  }
+  async function load(){
+    if(busy||ended)return;busy=true;state.innerHTML='<div class="kh-spinner"></div>نبحث عن صفحات معرفية جديدة…';
+    try{
+      const res=await fetch(API+"?offset="+offset+"&limit=12",{method:"GET",headers:{Accept:"application/json"},cache:"no-store"});
+      if(!res.ok)throw new Error("HTTP "+res.status);
+      const data=await res.json();if(!Array.isArray(data.items))throw new Error("Invalid response");
+      total=Number(data.total)||0;count.textContent=total+" مقالات في الرِواق";
+      const html=data.items.map(card).join("");if(html)list.insertAdjacentHTML("beforeend",html);
+      offset=Number(data.next_offset??(offset+data.items.length));
+      if(!data.has_more){if(!seen.size)list.innerHTML='<div class="kh-empty"><div style="font-size:2.5rem">📚</div><h3>الرِواق يستعد لاستقبال المعرفة</h3><p>لا توجد مقالات منشورة في هذا القسم حتى الآن.</p></div>';finish();}
+      else state.innerHTML='<span>✦ اسحب لاكتشاف المزيد</span>';
+    }catch(e){failed=true;state.innerHTML='<div class="kh-empty"><b>تعذر تحميل الرِواق الآن</b><p>تحقق من الاتصال ثم أعد المحاولة.</p><button type="button" id="kh-retry" class="main">إعادة المحاولة</button></div>';document.getElementById("kh-retry")?.addEventListener("click",()=>{failed=false;load()},{once:true});}
+    finally{busy=false;}
+  }
+  let observer=null;
+  if("IntersectionObserver" in window){observer=new IntersectionObserver(entries=>{if(entries.some(x=>x.isIntersecting)&&!failed)load()},{rootMargin:"700px 0px"});observer.observe(sentinel);}
+  else window.addEventListener("scroll",()=>{if(!ended&&!busy&&window.innerHeight+window.scrollY>=document.body.offsetHeight-900)load()},{passive:true});
+  load();
+})();
+</script>
 </body></html>
