@@ -308,9 +308,10 @@ async function loadRelatedTreasures(question,questionId){
     .slice(0,3);
   if(current!==questionId||!$('#aqx-related-treasures'))return;
   host.innerHTML=items.length?items.map(item=>{
-   const url=item.url||item.source_url,title=item.title||'مقال معرفي',description=(item.excerpt||item.description||'').slice(0,260);
-   const hits=store.get('aqx_hit',{});
-   return `<div class="ans art"><i>📚</i><div><b>${esc(title)}</b><br>${esc(description)}<br><small>✦ ${esc(item.category||'سؤال وجواب')} · 👁️ ${+hits[url]||0} · ${esc(item.source_name||'مصدر معرفي')}</small> <a class="btn main" data-art="${esc(url)}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">افتح الكنز</a></div></div>`;
+   const url=item.url||item.source_url,title=item.title||'مقال معرفي';
+   const thumbnail=[item.thumbnail_url,item.image_url,item.cover_image,item.img,item.image].find(value=>/^https:\/\//i.test(value||''));
+   const picture=thumbnail?`<img src="${esc(thumbnail)}" alt="" loading="lazy" referrerpolicy="no-referrer" style="width:88px;height:76px;object-fit:cover;border-radius:14px;flex:0 0 88px">`:'<span aria-hidden="true" style="width:88px;height:76px;display:grid;place-items:center;border-radius:14px;background:#f1eaff;font-size:30px;flex:0 0 88px">📚</span>';
+   return `<div class="ans art" style="display:flex;align-items:center;gap:13px;padding:12px"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="افتح الكنز: ${esc(title)}" style="display:flex;align-items:center;gap:13px;flex:1;min-width:0;color:inherit;text-decoration:none">${picture}<b style="flex:1;min-width:0;line-height:1.5">${esc(title)}</b></a><a class="btn main" data-art="${esc(url)}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" style="white-space:nowrap">افتح الكنز</a></div>`;
   }).join(''):'<div class="ans art">لا توجد روابط مفهرسة إضافية في هذا التصنيف حاليًا.</div>';
  }catch(error){if(current===questionId&&$('#aqx-related-treasures'))$('#aqx-related-treasures').innerHTML='<div class="ans art">تعذر جلب الكنوز الآن. حاول فتح السؤال مرة أخرى.</div>'}
 }
