@@ -86,7 +86,7 @@ footer{text-align:center;padding:25px 0 90px}
 <footer>© AQX CURIOSITY — مجتمع معرفة حي</footer></main>
 <aside id="side" aria-label="القائمة"><button data-a="side" aria-label="إغلاق">✕</button><div class="logo">AQX</div>
 <b id="clock"></b><div id="date"></div><div id="country">🌍</div>
-<nav><a class="btn" target="_blank" href="https://example.com/privacy-a81">🔐 سياسة الخصوصية</a><a class="btn" target="_blank" href="https://example.com/terms-b42">📜 شروط الاستخدام</a><a class="btn" target="_blank" href="https://example.com/report-c93">🚩 الإبلاغ عن مشكلة</a><a class="btn" target="_blank" href="https://example.com/contact-d17">💌 تواصل معنا</a><a class="btn" target="_blank" href="https://example.com/rate-e65">⭐ قيّم AQX ASK</a><a class="btn" target="_blank" href="https://example.com/voices-f28">💬 أصداء مجتمعنا</a></nav></aside>
+<nav><a class="btn main" href="https://www.alqurmanix.com">🏠 AQX الرئيسية</a><a class="btn" target="_blank" href="https://example.com/privacy-a81">🔐 سياسة الخصوصية</a><a class="btn" target="_blank" href="https://example.com/terms-b42">📜 شروط الاستخدام</a><a class="btn" target="_blank" href="https://example.com/report-c93">🚩 الإبلاغ عن مشكلة</a><a class="btn" target="_blank" href="https://example.com/contact-d17">💌 تواصل معنا</a><a class="btn" target="_blank" href="https://example.com/rate-e65">⭐ قيّم AQX ASK</a><a class="btn" target="_blank" href="https://example.com/voices-f28">💬 أصداء مجتمعنا</a></nav></aside>
 <div class="modal" id="modal"><div class="box" role="dialog" aria-modal="true"><button data-a="close" aria-label="إغلاق">✕</button><div id="body"></div></div></div>
 <div class="modal" id="popup"><div class="box" style="text-align:center"><h1 style="font-size:3rem">👑 أعلن لدينا</h1><p>مساحة فاخرة تراها كل عين فضولية</p><br><a class="btn main" target="_blank" rel="noopener" href="https://example.com/advertise-x7k2">تواصل للإعلان</a><div class="prog"><i></i></div></div></div>
 <button id="top" aria-label="للأعلى"><svg viewBox="0 0 48 48" fill="none" stroke="#5b2bd9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5C33 13 34 23 31 32H17C14 23 15 13 24 5Z" fill="#ffd1e6"/><circle cx="24" cy="19" r="4" fill="#fff"/><path d="M17 26l-7 11 8-4M31 26l7 11-8-4M24 37v7"/></svg></button>
@@ -96,7 +96,7 @@ footer{text-align:center;padding:25px 0 90px}
 create table aqx_events(id text primary key,type text not null,data jsonb not null check(pg_column_size(data)<60000),created_at timestamptz default now());
 alter table aqx_events enable row level security;
 create policy r on aqx_events for select using(true);
-create policy w on aqx_events for insert with check(type in('q','a','v','ok','rep'));
+create policy w on aqx_events for insert with check(type in('q','a','v','ok','rep','hit'));
 ثم ضع الرابط ومفتاح anon هنا (ولا تضع مفتاح service_role أبداً) */
 const SB_URL='',SB_KEY='';
 const $=s=>document.querySelector(s),store={get(k,d){try{return JSON.parse(localStorage[k])??d}catch{return d}},set(k,v){try{localStorage[k]=JSON.stringify(v)}catch{}}};
@@ -169,4 +169,64 @@ setInterval(()=>{const n=new Date;$('#clock').textContent=n.toLocaleTimeString('
 fetch('https://ipwho.is/').then(r=>r.json()).then(j=>{const c=j.country_code;if(!/^[A-Z]{2}$/.test(c))return;$('#country').innerHTML=`<img src="https://flagcdn.com/w80/${c.toLowerCase()}.png" alt="" width="60"><br>${esc(new Intl.DisplayNames('ar',{type:'region'}).of(c))}`}).catch(()=>$('#country').textContent='🌍 زائر من العالم');
 setTimeout(()=>{$('#popup').classList.add('open');setTimeout(()=>$('#popup').classList.remove('open'),15000)},6000);
 render();load().then(()=>{const id=location.hash.split('#q/')[1];if(id)show(id)});
-</script></body></html>
+</script><style>
+.fx{position:fixed;z-index:25}#back{left:16px;bottom:92px;width:58px;height:58px;padding:12px;border-radius:12px 50% 50% 50%}
+#fab{right:16px;bottom:72px;width:66px;height:66px;border-radius:50%;padding:0;font:700 1.1rem 'Reem Kufi';animation:flow 3s infinite alternate,bob 3s infinite}
+@keyframes bob{50%{translate:0 -8px}}
+#dial{right:16px;bottom:148px;display:none;grid-template-columns:repeat(2,58px);gap:10px}#dial.open{display:grid;animation:pop .4s}
+#dial button{width:58px;height:58px;padding:0;border-radius:50%;font-size:1.5rem}
+.media img,.media video,.media iframe{max-width:100%;width:100%;max-height:300px;object-fit:cover;border:0;border-radius:18px;margin:8px 0}
+.sub{margin:8px 20px 0 0;border-right:3px solid #b79cff;padding-right:10px}
+.art{display:flex;gap:12px;align-items:center}.art i{font-size:2.4rem;font-style:normal;padding:10px;border-radius:18px;background:linear-gradient(135deg,#e9e4ff,#ffe1ee)}
+body.sun{--v:#c2410c;--r:#db2777;--t:#7c3aed}
+</style>
+<button class="fx main" id="fab" aria-label="أدوات AQX">AQX</button><div class="fx" id="dial"></div>
+<button class="fx" id="back" aria-label="رجوع"><svg viewBox="0 0 32 32" fill="none" stroke="#5b2bd9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 7l9 9-9 9M27 16H13c-5 0-8 3-8 8"/></svg></button>
+<script>
+const KINDS=['سؤال','هل تعرف؟','تحدي الذكاء','السؤال الجماعي','مختبر الآراء','ملف غموض','تجربة تفاعلية','مشروع جماعي'],LABS=['لم يُتحقق منها','موثقة بمصدر','تجربة شخصية','رأي شخصي','تفسير أو فرضية'],ST=['مع','ضد','وجهة نظر مختلفة'];
+/* مقالاتك: بدّل العناوين والروابط */
+const ART=[['علوم','🔭','أسرار السماء','رحلة قصيرة في ألوان الكون'],['تقنية','💻','أول خطوة في البرمجة','خريطة بسيطة للمبتدئ'],['حياة','🌱','قوة العادات','كيف تصنع الأيام الصغيرة فرقاً'],['متنوع','🗺️','أماكن لا تعرفها','حكايات من خارج الخريطة'],['متنوع','🧠','فن التفكير','اسأل أفضل لتفهم أعمق']].map((a,i)=>({cat:a[0],ic:a[1],t:a[2],d:a[3],url:'https://example.com/article-'+(i+1)}));
+const opt=a=>a.map(x=>`<option>${x}</option>`).join(''),safe=u=>/^https:\/\/\S+$/.test(u||''),img=u=>/^data:image\/jpeg;base64,[\w+/=]+$/.test(u||'');
+let pic='',lt='',K='',trail=[];
+function media(o){let h=img(o.img)?`<img src="${o.img}" alt="">`:'';const u=o.link;if(safe(u)){const y=u.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);h+=y?`<iframe height="240" allowfullscreen src="https://www.youtube-nocookie.com/embed/${y[1]}"></iframe>`:/\.(mp4|webm)(\?|$)/i.test(u)?`<video controls src="${esc(u)}"></video>`:/\.(png|jpe?g|gif|webp)(\?|$)/i.test(u)?`<img src="${esc(u)}" alt="">`:'';h+=`<a class="btn" target="_blank" rel="noopener nofollow" href="${esc(u)}">🔗 ${esc(o.lt||u.slice(0,50))}</a>`}return`<div class="media">${h}</div>`}
+const extra=()=>`<input class="lk" type="url" dir="ltr" placeholder="https:// رابط صورة أو فيديو أو مصدر"><div class="pv"></div><label class="btn">🖼️ أرفق صورة<input type="file" class="mi" accept="image/*" hidden></label>`;
+const _add=add;add=async(t,x)=>{if(t=='q'||t=='a'){x={...x,img:pic,link:$('#body .lk')?.value.trim()||'',lt};if(t=='q')x.kind=$('#kd').value;else{x.lab=$('#lb')?.value;x.st=$('#st')?.value}}const r=await _add(t,x);if(r)pic=lt='';return r};
+const _ask=ask;ask=t=>{pic=lt='';_ask(t);$('#qc').insertAdjacentHTML('afterend',`<select id="kd" aria-label="نوع المساحة">${opt(KINDS)}</select><small>في ملف الغموض: كل سطر في الوصف دليل يُكشف وحده.</small>${extra()}`)};
+const _show=show;show=(id,keep)=>{const open=$('#modal').classList.contains('open');_show(id,keep);const S=state(),q=S.Q.find(x=>x.id==id);if(!q)return;if(!open)trail=[];if(trail.at(-1)!=id){trail.push(id);if(!SB_URL){const h=store.get('aqx_hit',{});h[id]=(h[id]||0)+1;store.set('aqx_hit',h)}}if(!keep)pic=lt='';
+const b=$('#body'),h=b.querySelector('h2'),p=h.nextElementSibling;h.insertAdjacentHTML('afterend',`<span class="tag">${esc(q.kind||'سؤال')}</span>${media(q)}`);
+if(q.kind=='ملف غموض')p.innerHTML=String(q.desc).split('\n').map((l,i)=>`<details><summary>🕵️ الدليل ${i+1}</summary>${esc(l)}</details>`).join('');
+if(q.kind=='مختبر الآراء')h.insertAdjacentHTML('afterend','<b>'+ST.map(s=>`${s}: ${S.A.filter(a=>a.q==id&&a.st==s).length}`).join(' | ')+'</b><br>');
+b.querySelectorAll('.ans').forEach(el=>{const aid=el.querySelector('[data-a=rep]').dataset.id,a=S.A.find(x=>x.id==aid);el.querySelector('p').insertAdjacentHTML('afterend',`<small class="tag">${esc(a.lab||LABS[0])}${q.kind=='مختبر الآراء'?' | '+esc(a.st||''):''}</small>${media(a)}`);
+el.querySelector('.row').insertAdjacentHTML('beforeend',`<button data-x="rp">↩️ رد</button><button data-x="sa">📲</button>`);
+el.insertAdjacentHTML('beforeend',S.A.filter(r=>r.q==aid).map(r=>`<div class="sub">${who(r)}<p>${esc(r.text)}</p></div>`).join('')+`<div class="sub" hidden><input maxlength="500" placeholder="ردك"><button data-x="sr" data-id="${esc(aid)}">أرسل</button></div>`)});
+$('#txt').insertAdjacentHTML('afterend',`<select id="lb" aria-label="نوع الإجابة">${opt(LABS)}</select>${q.kind=='مختبر الآراء'?`<select id="st" aria-label="موقفك">${opt(ST)}</select>`:''}${extra()}<br>`);
+const hits=store.get('aqx_hit',{});
+b.insertAdjacentHTML('beforeend',`<h3>📚 كنوز مرتبطة</h3>`+[...ART].sort((x,y)=>(y.cat==q.cat)-(x.cat==q.cat)).slice(0,3).map(a=>`<div class="ans art"><i>${a.ic}</i><div><b>${a.t}</b><br>${a.d}<br><small>👁️ ${+hits[a.url]||0}</small> <a class="btn main" data-art="${a.url}" href="${a.url}" target="_blank" rel="noopener">افتح الكنز</a></div></div>`).join('')+`<h3>🌀 بوابتك التالية</h3><div class="row">${S.Q.filter(x=>x.id!=id).sort((x,y)=>(y.cat==q.cat)-(x.cat==q.cat)).slice(0,3).map(x=>`<button data-a="open" data-id="${esc(x.id)}">${esc(x.title)}</button>`).join('')}</div>`)};
+const _render=render;render=()=>{_render();const S=state();document.querySelectorAll('.card').forEach(c=>{const q=S.Q.find(x=>x.id==c.querySelector('[data-a=open]').dataset.id),k=q.kind||'سؤال';if(K&&k!=K)c.remove();else c.querySelector('h3').insertAdjacentHTML('beforebegin',`<div class="tag">✦ ${esc(k)}</div>`)})};
+$('.bar').insertAdjacentHTML('afterend',`<div class="bar"><button data-x="new">🙋 اسأل</button><button data-x="ans">✍️ أجب</button><button data-x="talk">🗣️ ناقش</button><button data-x="rnd">🧭 اكتشف</button><select id="kf" aria-label="التحديات والمساحات"><option value="">🏆 التحديات والمساحات</option>${opt(KINDS)}</select></div>`);
+$('#kf').onchange=e=>{K=e.target.value;render()};
+/* مولّد من وصف المستخدم (قوالب ذكية بدون خادم) */
+const gen=()=>openModal(`<h2>🎲 مولّد الأسئلة</h2><textarea id="gi" rows="3" placeholder="صف ما يشغلك، مثال: النوم قبل الامتحان"></textarea><button class="main" data-x="mk">اصنع أسئلتي</button><div id="go"></div>`);
+const rnd=()=>{const L=state().Q;show(L[Math.random()*L.length|0].id)};
+const DUA=['اللهم انفعنا بما علمتنا وعلمنا ما ينفعنا وزدنا علماً','ربِّ اشرح لي صدري ويسر لي أمري','اللهم افتح لنا أبواب رحمتك ورزقك','اللهم اجعل يومنا هذا بركة ونوراً وتوفيقاً','اللهم إني أسألك علماً نافعاً ورزقاً طيباً وعملاً متقبلاً','اللهم اشرح صدورنا واقضِ حوائجنا وأسعد قلوبنا','ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار'],dua=DUA[Math.random()*DUA.length|0];
+const site=()=>location.href.split('#')[0];
+async function share(url,text){try{if(navigator.share)await navigator.share({title:'AQX ASK',text,url});else{await navigator.clipboard.writeText(text+'\n'+url);toast('تم نسخ الدعوة والرابط')}}catch(e){if(e.name!='AbortError')prompt('انسخ الرابط',url)}}
+function invite(id,a){const q=state().Q.find(x=>x.id==id);if(!q)return;const lead={'تحدي الذكاء':'🧠 تقدر تحلها؟','ملف غموض':'🕵️ محتاجين عقلك يفك اللغز','مختبر الآراء':'⚖️ إنت مع ولا ضد؟','السؤال الجماعي':'🤝 ضيف معلومتك للملف','هل تعرف؟':'👀 أراهنك متعرفش دي'}[q.kind]||'✨ سؤال مستني رأيك';share(site()+'#q/'+id,a?`💬 ${a.name} قال رأيه في «${q.title}». توافقه ولا عندك أقوى؟`:`${lead}\n«${q.title}»\n${q.name} بيسأل، وإجابتك ممكن تكون الأفضل 🏆`)}
+const TOOLS=[['🔊','الصوت',()=>$('#mute').click()],['🤲','دعاء',()=>openModal(`<h2>🤲 كلمة المؤسس</h2><p>أهلاً بك في AQX. نؤمن أن سؤالاً صادقاً قد يفتح باب علم للجميع، فاسأل بحرية وشارك ما ينفع.</p><p><b>محمد بسيوني</b></p><div class="ans" style="font-size:1.4rem;text-align:center">${dua}</div>`)],['✨','اسأل',()=>ask()],['🎲','المولّد',gen],['🧭','سؤال عشوائي',rnd],['🔥','تحدي اليوم',()=>show(today.id)],['📲','شارك المنصة',()=>share(site(),'🌍 تعال اسأل العالم! سؤالك ممكن يبقى اكتشاف للكل')],['🔍','بحث',()=>{close();$('#find').scrollIntoView({block:'center'});$('#find').focus()}],['🎨','ألوان',()=>document.body.classList.toggle('sun')],['🏠','AQX الرئيسية',()=>location.href='https://www.alqurmanix.com']];
+$('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-label="${t[1]}" title="${t[1]}">${t[0]}</button>`).join('');
+$('#fab').onclick=()=>{$('#dial').classList.toggle('open');say('أدواتك يا جميل')};
+$('#back').onclick=()=>{say('راجعين');if($('#modal').classList.contains('open')){trail.pop();const p=trail.pop();p?show(p):close()}else if(history.length>1)history.back();else location.href='https://www.alqurmanix.com'};
+document.addEventListener('click',async e=>{const art=e.target.closest('[data-art]');if(art){const h=store.get('aqx_hit',{});h[art.dataset.art]=(h[art.dataset.art]||0)+1;store.set('aqx_hit',h)}
+const g=e.target.closest('[data-a=gen],[data-a=share]');if(g){e.stopPropagation();return g.dataset.a=='gen'?gen():invite(g.dataset.id)}
+const b=e.target.closest('[data-x]');if(!e.target.closest('#fab'))$('#dial').classList.remove('open');if(!b)return;const x=b.dataset.x;say('تمام يا قمر');
+if(x=='t')TOOLS[b.dataset.i][2]();if(x=='new')ask();if(x=='rnd')rnd();if(x=='ans')$('[data-s=none]').click();if(x=='talk')$('[data-s=hot]').click();if(x=='ans'||x=='talk')$('#list').scrollIntoView();
+if(x=='mk'){const t=$('#gi').value.trim().replace(/[؟?.]+$/,'').slice(0,70);if(!t)return toast('اكتب وصفاً أولاً');$('#go').innerHTML=[`ما الذي لا يعرفه أغلب الناس عن ${t}؟`,`لو اختفى ${t} من العالم غداً، ماذا سيتغير؟`,`ما تجربتك مع ${t}، وما الذي تنصح به غيرك؟`,`${t}: هل نفعه أكبر من ضرره؟ ولماذا؟`].map(q=>`<button class="ans" data-x="use">${esc(q)}</button>`).join('')}
+if(x=='use')ask(b.textContent);
+if(x=='rp')b.closest('.ans').querySelector('.sub[hidden]')?.removeAttribute('hidden');
+if(x=='sa'){const aid=b.closest('.ans').querySelector('[data-a=rep]').dataset.id;invite(current,state().A.find(a=>a.id==aid))}
+if(x=='sr'){const t=b.previousElementSibling.value.trim();me.name=$('#nm').value.trim().slice(0,24);if(!me.name||t.length<2)return toast('اكتب اسمك المستعار (أسفل النافذة) والرد');store.set('aqx_me',me);if(await _add('a',{id:uid(),u:me.u,name:me.name,av:me.av,t:Date.now(),q:b.dataset.id,text:t}))show(current,true)}},true);
+document.addEventListener('change',e=>{const f=e.target.files?.[0];if(!e.target.matches('.mi')||!f)return;const i=new Image;i.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,480/Math.max(i.width,i.height));c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',.6);if(d.length>45000)return toast('الصورة كبيرة، جرّب أصغر أو ضع رابطها');pic=d;toast('الصورة جاهزة ✅')};i.src=URL.createObjectURL(f)});
+document.addEventListener('change',async e=>{if(!e.target.matches('.lk'))return;const u=e.target.value.trim(),v=$('#body .pv');lt='';if(!safe(u))return v.textContent='ابدأ الرابط بـ https://';v.textContent='⏳ جارٍ جلب العنوان';try{const j=await(await fetch('https://api.microlink.io/?url='+encodeURIComponent(u))).json();lt=String(j.data?.title||'').slice(0,120)}catch{}v.innerHTML=media({link:u,lt})});
+render();if(current)show(current);
+</script>
+</body></html>
