@@ -223,7 +223,38 @@ $('#top').onclick=()=>{const t=$('#top');t.classList.remove('flip');void t.offse
 $('#mute').onclick=()=>{mute=!mute;store.set('aqx_mute',mute);$('#mute').textContent=mute?'🔇':'🔊';speechSynthesis?.cancel()};$('#mute').textContent=mute?'🔇':'🔊';
 addEventListener('scroll',()=>$('#top').style.display=scrollY>300?'block':'none');
 addEventListener('keydown',e=>{if(e.key=='Escape'){close();$('#side').classList.remove('open')}});
-$('#cat').innerHTML='<option value="">كل التصنيفات</option>'+CATS.map(c=>`<option>${c}</option>`).join('');$('#find').oninput=$('#cat').onchange=render;
+$('#cat').innerHTML='<option value="">كل التصنيفات</option>'+CATS.map(c=>`<option>${c}</option>`).join('');$('#cat').onchange=render;
+const searchStyle=document.createElement('style');
+searchStyle.textContent='#aqx-search-suggestions{display:none;position:relative;z-index:30;margin:-8px 0 16px;background:#fff;border:1px solid #e6defb;border-radius:16px;box-shadow:0 12px 32px #33205b18;overflow:hidden;direction:rtl}#aqx-search-suggestions.open{display:block}#aqx-search-suggestions .aqx-search-head{padding:10px 14px;color:#7656a8;font-size:12px;background:#faf7ff}#aqx-search-suggestions button{display:block;width:100%;text-align:right;border:0;border-top:1px solid #f0ebf8;background:#fff;padding:12px 14px;color:#29213b;cursor:pointer}#aqx-search-suggestions button:active{background:#f5efff}#aqx-search-suggestions small{display:block;color:#887e99;margin-top:4px}#aqx-search-suggestions .aqx-search-empty{padding:14px;color:#81758e;font-size:13px}';
+document.head.appendChild(searchStyle);
+const searchPanel=document.createElement('div');searchPanel.id='aqx-search-suggestions';searchPanel.setAttribute('role','listbox');searchPanel.setAttribute('aria-label','اقتراحات البحث');
+$('#list').before(searchPanel);
+let searchTimer=0,searchRequest=0;
+function closeSearchSuggestions(){searchPanel.classList.remove('open');searchPanel.innerHTML=''}
+function searchFromDatabase(value){
+ const query=value.trim(),request=++searchRequest;
+ clearTimeout(searchTimer);
+ if(!query){closeSearchSuggestions();return}
+ searchTimer=setTimeout(async()=>{
+  searchPanel.innerHTML='<div class="aqx-search-empty">🔎 بنبحث في أسئلة قاعدة البيانات…</div>';searchPanel.classList.add('open');
+  try{
+   const result=await engine('search_events',{query});
+   if(request!==searchRequest||$('#find').value.trim()!==query)return;
+   const rows=result.results||[];
+   searchPanel.innerHTML='<div class="aqx-search-head">✨ اقتراحات من قاعدة البيانات ('+rows.length+')</div>'+
+    (rows.length?rows.map(x=>'<button type="button" role="option" data-search-id="'+esc(x.id)+'">'+esc(x.title)+'<small>🏷 '+esc(x.cat||'متنوع')+'</small></button>').join(''):'<div class="aqx-search-empty">لا توجد نتائج مطابقة حتى الآن.</div>');
+   searchPanel.classList.add('open');
+  }catch(err){
+   if(request!==searchRequest)return;
+   searchPanel.innerHTML='<div class="aqx-search-empty">تعذر جلب الاقتراحات الآن. جرّب مرة أخرى.</div>';searchPanel.classList.add('open');
+  }
+ },180);
+}
+$('#find').oninput=()=>{render();searchFromDatabase($('#find').value)};
+$('#find').onfocus=()=>{if($('#find').value.trim())searchFromDatabase($('#find').value)};
+searchPanel.addEventListener('click',e=>{const item=e.target.closest('[data-search-id]');if(!item)return;const id=item.dataset.searchId;closeSearchSuggestions();$('#find').blur();show(id)});
+document.addEventListener('click',e=>{if(!e.target.closest('#aqx-search-suggestions')&&e.target!==$('#find'))closeSearchSuggestions()});
+$('#find').addEventListener('keydown',e=>{if(e.key==='Escape')closeSearchSuggestions()});
 $('#dq').textContent=today.title;
 document.addEventListener('pointermove',e=>{const c=e.target.closest('.card');document.querySelectorAll('.card').forEach(x=>{if(x!=c)x.style.transform=''});if(c){const r=c.getBoundingClientRect();c.style.transform=`perspective(800px) rotateY(${(e.clientX-r.left)/r.width*10-5}deg) rotateX(${5-(e.clientY-r.top)/r.height*10}deg)`}});
 /* الأسئلة تدور حول الكوكب */
