@@ -248,6 +248,8 @@ const seg=document.createElement('div');seg.className='seg';seg.append(...docume
 function chip(sel){if(sel.dataset.c)return;sel.dataset.c=1;const d=document.createElement('div');d.className='chips';[...sel.options].forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.text;b.value=o.value;b.onclick=()=>{sel.value=o.value;mark();sel.dispatchEvent(new Event('change'))};d.append(b)});const mark=()=>[...d.children].forEach(b=>b.classList.toggle('on',b.value==sel.value));sel.mark=mark;mark();sel.after(d)}
 chip($('#cat'));new MutationObserver(()=>document.querySelectorAll('#body select').forEach(chip)).observe($('#body'),{childList:true,subtree:true});
 $('#list').insertAdjacentHTML('beforebegin','<div id="zones"></div><section id="stage"></section>');
+/* ترتيب العرض: عوالم الاكتشاف أولاً، ثم أدوات تصفية الأسئلة، ثم قائمة الأسئلة */
+$('#stage').after($('.bar'));
 $('#zones').innerHTML=Z.map((z,i)=>`<button data-z="${i}"><b>${z[1]}</b>${z[2]}</button>`).join('');
 let tm;
 function zone(i){clearInterval(tm);K=Z[i][0];render();document.querySelectorAll('[data-z]').forEach(b=>b.classList.toggle('on',b.dataset.z==i));const st=$('#stage');st.className='z'+i;if(!i)return st.innerHTML='';
