@@ -9,7 +9,7 @@
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="اسأل العالم | AQX ASK"><meta property="og:description" content="سؤالك قد يكون بداية اكتشاف للجميع"><meta property="og:url" content="https://USERNAME.github.io/aqx-ask/">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#5b2bd9">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%235b2bd9'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='%23ffd76a'>؟</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%235b2bd9'/><text x='50' y='59' font-size='25' font-weight='900' text-anchor='middle' fill='%23ffffff'>AQX</text><text x='50' y='80' font-size='13' font-weight='700' text-anchor='middle' fill='%23ffd76a'>ASK</text></svg>">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AQX ASK — اسأل العالم","alternateName":"AQX CURIOSITY","inLanguage":"ar","url":"https://USERNAME.github.io/aqx-ask/"}</script>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -47,7 +47,7 @@ input,select,textarea{width:100%;border:2px solid #d9ccff;border-radius:18px;pad
 #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:24px}
 .card{border-radius:34px 34px 34px 8px;padding:3px;background:linear-gradient(135deg,var(--v),#fff,var(--r),#fff,var(--t));background-size:300%;animation:flow 5s linear infinite alternate;box-shadow:0 18px 40px #5b2bd933;transition:transform .15s}
 .card>div{background:#fffffff2;border-radius:31px 31px 31px 6px;padding:20px;height:100%}
-.who{display:flex;gap:9px;align-items:center;font-weight:700;font-size:.9rem}
+.who{display:flex;gap:9px;align-items:center;font-weight:700;font-size:.9rem}.aqx-avatar{width:42px;height:42px;border-radius:50%;display:inline-grid;place-items:center;flex:none;background:linear-gradient(135deg,#24104f,#5b2bd9 55%,#00b8c4);color:#fff;font:900 12px Tajawal,sans-serif;letter-spacing:-.5px;border:2px solid #fff;box-shadow:0 0 0 3px #b79cff,0 5px 14px #5b2bd955}
 .av{width:42px;height:42px;border-radius:50%;object-fit:cover;display:inline-grid;place-items:center;font-size:23px;flex:none;box-shadow:0 0 0 3px #fff,0 0 0 5px #b79cff}
 .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.row button{padding:6px 12px;font-size:.9rem}
 .tag{color:var(--v);font-size:.85rem;font-weight:700}
@@ -106,7 +106,7 @@ const me=store.get('aqx_me',{u:uid(),name:'',av:0});store.set('aqx_me',me);
 const AV=['🦊','🐼','🦁','🐱','🦉','🐬','🦄','🐝','🌸','🚀','🌙','⭐','🍀','🔥','💎','🎨'],CATS=['علوم','تقنية','حياة','دين وفكر','صحة','مال وأعمال','فنون','متنوع'];
 const DAY=['لو نُسخت كل ذكرياتك إلى جسد آخر ثم فَنِي جسدك، فهل بقيت أنت؟ وما الدليل؟','لماذا يوجد شيء بدلاً من لا شيء؟','كيف تثبت أن اللون الأحمر الذي تراه هو نفسه الذي يراه غيرك؟','هل الرياضيات اكتشفناها أم اخترعناها؟ وما الذي يحسم الأمر؟','إذا كان كل قرار له سبب سابق، فأين تقع حريتك؟','لماذا نتذكر الماضي ولا نتذكر المستقبل، وأغلب قوانين الفيزياء لا تفرق بينهما؟','هل يمكن لعقل أن يفهم نفسه فهماً كاملاً؟'];
 const d=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),today={id:'day'+d,title:DAY[d%DAY.length],desc:'تحدي اليوم: اكتب أقوى حجة عندك.',cat:'دين وفكر',name:'AQX',av:11,t:Date.now()};
-const seed=[['s1','لماذا تبدو السماء زرقاء بالنهار وحمراء وقت الغروب؟','علوم',4],['s2','ما العادة الصغيرة التي غيرت حياتك فعلاً؟','حياة',8],['s3','لو بدأت تعلم البرمجة من الصفر اليوم، من أين تبدأ؟','تقنية',9]].map(s=>({id:s[0],title:s[1],cat:s[2],av:s[3],name:'سؤال تجريبي',desc:'',t:0}));
+const seed=[['s1','إذا كان الضوء يحتاج زمناً ليصل إلينا، فهل نرى الكون كما هو الآن أم كما كان في الماضي؟','علوم'],['s2','لو استبدلنا كل ذرة في جسدك تدريجياً بذرة أخرى، فهل تظل الشخص نفسه؟ وأين تقع هويتك؟','فلسفة'],['s3','إذا كان كل ما نعرفه عن العالم يصل إلى وعينا عبر الحواس، فكيف نثبت أن الواقع خارج وعينا موجود كما نتصوره؟','فكر'],['s4','هل يمكن أن تكون نظرية علمية صحيحة تماماً، ومع ذلك يستحيل علينا إثباتها أو اختبارها؟ وضّح بمثال.','علوم'],['s5','إذا عاد الزمن إلى نقطة البداية بكل تفاصيلها وقوانينها، فهل يمكن أن تختار اختياراً مختلفاً؟ ولماذا؟','فلسفة']].map(s=>({id:s[0],title:s[1],cat:s[2],av:0,name:'AQX',desc:'سؤال من AQX لفتح باب التفكير والنقاش. شارك حجتك، لا تكتفِ بالإجابة السريعة.',t:0,kind:'سؤال'}));
 let ev=store.get('aqx_ev',[]),sort='new',current='';
 const head={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
 async function load(){if(!SB_URL)return;try{const r=await fetch(SB_URL+'/rest/v1/aqx_events?select=*&order=created_at.desc&limit=1000',{headers:head});if(!r.ok)throw 0;ev=(await r.json()).reverse();render();if(current)show(current,true)}catch{toast('تعذر تحميل الأسئلة، حدّث الصفحة')}}
@@ -114,7 +114,7 @@ async function add(type,data){const e={id:uid(),type,data};if(SB_URL){try{const 
 function state(){const Q=[today,...seed],A=[],V={},R={},OK={};for(const {type,data:x} of ev){if(type=='q')Q.push(x);if(type=='a')A.push(x);if(type=='v')(V[x.to]??={})[x.u]=x.n;if(type=='rep')(R[x.to]??=new Set).add(x.u);if(type=='ok'&&Q.find(q=>q.id==x.q)?.u===x.u)OK[x.q]=x.a}
 const ok=x=>!(R[x.id]?.size>=3),n=(id,k)=>Object.values(V[id]||{}).filter(v=>v==k).length;return{Q:Q.filter(ok),A:A.filter(ok),n,OK,V}}
 const av=x=>/^data:image\/jpeg;base64,[\w+/=]+$/.test(x)?`<img class="av" src="${x}" alt="">`:`<span class="av" style="background:hsl(${(+x||0)*47},90%,82%)">${AV[+x]||'🙂'}</span>`;
-const who=x=>`<div class="who">${av(x.av)}${esc(x.name)}</div>`;
+const who=x=>`<div class="who">${x.name==="AQX"?'<span class="aqx-avatar" aria-label="AQX">AQX</span>':av(x.av)}${esc(x.name)}</div>`;
 const votes=(S,id)=>`<button data-a="v" data-id="${esc(id)}" data-n="1">👍 ${S.n(id,1)}</button><button data-a="v" data-id="${esc(id)}" data-n="-1">👎 ${S.n(id,-1)}</button>`;
 function render(){const S=state(),f=$('#find').value,c=$('#cat').value,cnt=q=>S.A.filter(a=>a.q==q.id).length,score=q=>cnt(q)*2+S.n(q.id,1)-S.n(q.id,-1);
 let L=S.Q.filter(q=>q.id!=today.id&&(!c||q.cat==c)&&(q.title+q.desc).includes(f)&&(sort!='none'||!cnt(q)));
