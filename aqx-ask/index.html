@@ -132,15 +132,11 @@ function _0x4e94(_0x457039,_0x4cacb5){_0x457039=_0x457039-(0xaa7+0x35a*0x2+0x556
 <button id="top" aria-label="للأعلى"><svg viewBox="0 0 48 48" fill="none" stroke="#5b2bd9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5C33 13 34 23 31 32H17C14 23 15 13 24 5Z" fill="#ffd1e6"/><circle cx="24" cy="19" r="4" fill="#fff"/><path d="M17 26l-7 11 8-4M31 26l7 11-8-4M24 37v7"/></svg></button>
 <button id="mute" aria-label="الصوت">🔊</button><div id="toast" role="status"></div>
 <script>
-/* للنشر المشترك بين كل الزوار: أنشئ مشروع Supabase ونفّذ:
-create table aqx_events(id text primary key,type text not null,data jsonb not null check(pg_column_size(data)<60000),created_at timestamptz default now());
-alter table aqx_events enable row level security;
-create policy r on aqx_events for select using(true);
-create policy w on aqx_events for insert with check(type in('q','a','v','ok','rep','hit'));
-ثم ضع الرابط ومفتاح anon هنا (ولا تضع مفتاح service_role أبداً) */
-const SB_URL='',SB_KEY='';
+/* AQX | ربط اسأل العالم بالمحرك المستقل. لا تستخدم service_role داخل المتصفح. */
+const SB_URL='https://uwsqbpwukkbcmtedamwc.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV3c3FicHd1a2tiY210ZWRhbXdjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4NTE4MzgsImV4cCI6MjExMzQyNzgzOH0.lUOuap6lx9zby9pvzOXdvdUQSnhubtTAbBVcwZUUTdo',SB_FN='https://uwsqbpwukkbcmtedamwc.supabase.co/functions/v1/ask-world-engine';
 const $=s=>document.querySelector(s),store={get(k,d){try{return JSON.parse(localStorage[k])??d}catch{return d}},set(k,v){try{localStorage[k]=JSON.stringify(v)}catch{}}};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const guestToken=store.get('aqx_guest_token',uid()+uid()+uid());store.set('aqx_guest_token',guestToken);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const me=store.get('aqx_me',{u:uid(),name:'',av:0});store.set('aqx_me',me);
 const AV=['🦊','🐼','🦁','🐱','🦉','🐬','🦄','🐝','🌸','🚀','🌙','⭐','🍀','🔥','💎','🎨'],CATS=['علوم','تقنية','حياة','دين وفكر','صحة','مال وأعمال','فنون','متنوع'];
@@ -168,9 +164,10 @@ const tabQuestions=[
 ].map(q=>({...q,av:0,name:'AQX',desc:'سؤال من AQX. فكّر بعمق وشارك تفسيرك أو دليلك مع الجميع.',t:0})));
 let ev=store.get('aqx_ev',[]),sort='new',current='';
 const head={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
-async function load(){if(!SB_URL)return;try{const r=await fetch(SB_URL+'/rest/v1/aqx_events?select=*&order=created_at.desc&limit=1000',{headers:head});if(!r.ok)throw 0;ev=(await r.json()).reverse();render();if(current)show(current,true)}catch{toast('تعذر تحميل الأسئلة، حدّث الصفحة')}}
-async function add(type,data){const e={id:uid(),type,data};if(SB_URL){try{const r=await fetch(SB_URL+'/rest/v1/aqx_events',{method:'POST',headers:head,body:JSON.stringify(e)});if(!r.ok)throw 0}catch{toast('لم يتم النشر، حاول مرة أخرى');return}}ev.push(e);if(!SB_URL)store.set('aqx_ev',ev);return e}
-function state(){const Q=[today,...seed,...tabQuestions],A=[],V={},R={},OK={};for(const {type,data:x} of ev){if(type=='q')Q.push(x);if(type=='a')A.push(x);if(type=='v')(V[x.to]??={})[x.u]=x.n;if(type=='rep')(R[x.to]??=new Set).add(x.u);if(type=='ok'&&Q.find(q=>q.id==x.q)?.u===x.u)OK[x.q]=x.a}
+async function engine(action,extra={}){const r=await fetch(SB_FN,{method:'POST',headers:head,body:JSON.stringify({action,guest_token:guestToken,...extra})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||'engine_request_failed');return j}
+async function load(){try{const j=await engine('list_events',{offset:0,limit:1000});ev=(j.events||[]).map(x=>({id:x.id,type:x.type,data:x.data}));render();if(current)show(current,true)}catch{toast('تعذر تحميل الأسئلة، حدّث الصفحة')}}
+async function add(type,data){try{const j=await engine('append_event',{event_type:type,data});const e={id:j.event.id,type:j.event.type,data:j.event.data};ev.push(e);return e}catch(err){toast('لم يتم الحفظ: '+(err.message||'حاول مرة أخرى'));return null}}
+function state(){const Q=[today,...seed,...tabQuestions],A=[],V={},R={},OK={};for(const {type,data:x} of ev){if(type=='q'){const i=Q.findIndex(q=>q.id===x.id);if(i>=0)Q[i]=x;else Q.push(x)}if(type=='a')A.push(x);if(type=='v')(V[x.to]??={})[x.u]=x.n;if(type=='rep')(R[x.to]??=new Set).add(x.u);if(type=='ok'&&Q.find(q=>q.id==x.q)?.u===x.u)OK[x.q]=x.a}
 const ok=x=>!(R[x.id]?.size>=3),n=(id,k)=>Object.values(V[id]||{}).filter(v=>v==k).length;return{Q:Q.filter(ok),A:A.filter(ok),n,OK,V}}
 const av=x=>/^data:image\/jpeg;base64,[\w+/=]+$/.test(x)?`<img class="av" src="${x}" alt="">`:`<span class="av" style="background:hsl(${(+x||0)*47},90%,82%)">${AV[+x]||'🙂'}</span>`;
 const who=x=>`<div class="who">${x.name==="AQX"?'<span class="aqx-avatar" aria-label="AQX">AQX</span>':av(x.av)}${esc(x.name)}</div>`;
