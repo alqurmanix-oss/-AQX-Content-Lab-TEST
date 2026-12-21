@@ -336,8 +336,8 @@ b.insertAdjacentHTML('beforeend',`<h3>📚 كنوز مرتبطة</h3><div id="aq
 const _render=render;render=()=>{_render();const S=state();document.querySelectorAll('#list .card').forEach(c=>{const opener=c.querySelector('[data-a=open]');const q=opener&&S.Q.find(x=>x.id==opener.dataset.id);if(!q){c.remove();return}const k=q.kind||'سؤال';if(K&&k!=K)c.remove();else c.querySelector('h3').insertAdjacentHTML('beforebegin',`<div class="tag">✦ ${esc(k)}</div>`)});window.aqxInterleaveAds?.($('#list'),'.card',5,'aqx-questions')};
 $('.bar').insertAdjacentHTML('afterend',`<div class="bar"><button data-x="new">🙋 اسأل</button><button data-x="ans">✍️ أجب</button><button data-x="talk">🗣️ ناقش</button><button data-x="rnd">🧭 اكتشف</button><select id="kf" aria-label="التحديات والمساحات"><option value="">🏆 التحديات والمساحات</option>${opt(KINDS)}</select></div>`);
 $('#kf').onchange=e=>{K=e.target.value;render()};
-/* مولّد من وصف المستخدم (قوالب ذكية بدون خادم) */
-const gen=()=>openModal(`<h2>🎲 مولّد الأسئلة</h2><textarea id="gi" rows="3" placeholder="صف ما يشغلك، مثال: النوم قبل الامتحان"></textarea><button class="main" data-x="mk">اصنع أسئلتي</button><div id="go"></div>`);
+/* مولّد سؤال واحد بالذكاء الاصطناعي */
+const gen=()=>openModal(`<h2>🎲 مولّد الأسئلة الذكي</h2><p>اكتب وصفًا، وسيحوّله الذكاء الاصطناعي إلى سؤال واحد صعب ومحير.</p><textarea id="gi" rows="4" maxlength="700" placeholder="اكتب وصف الفكرة أو الظاهرة التي تريد سؤالًا عميقًا عنها…"></textarea><button class="main" data-x="mk">✨ ولّد سؤالًا واحدًا</button><div id="go" aria-live="polite"></div>`);
 const rnd=()=>{const L=state().Q;show(L[Math.random()*L.length|0].id)};
 const DUA=['اللهم انفعنا بما علمتنا وعلمنا ما ينفعنا وزدنا علماً','ربِّ اشرح لي صدري ويسر لي أمري','اللهم افتح لنا أبواب رحمتك ورزقك','اللهم اجعل يومنا هذا بركة ونوراً وتوفيقاً','اللهم إني أسألك علماً نافعاً ورزقاً طيباً وعملاً متقبلاً','اللهم اشرح صدورنا واقضِ حوائجنا وأسعد قلوبنا','ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار'],dua=DUA[Math.random()*DUA.length|0];
 const site=()=>location.href.split('#')[0];
@@ -351,8 +351,26 @@ document.addEventListener('click',async e=>{const art=e.target.closest('[data-ar
 const g=e.target.closest('[data-a=gen],[data-a=share]');if(g){e.stopPropagation();return g.dataset.a=='gen'?gen():invite(g.dataset.id)}
 const b=e.target.closest('[data-x]');if(!e.target.closest('#fab'))$('#dial').classList.remove('open');if(!b)return;const x=b.dataset.x;say('تمام يا قمر');
 if(x=='t')TOOLS[b.dataset.i][2]();if(x=='new')ask();if(x=='rnd')rnd();if(x=='ans')$('[data-s=none]').click();if(x=='talk')$('[data-s=hot]').click();if(x=='ans'||x=='talk')$('#list').scrollIntoView();
-if(x=='mk'){const t=$('#gi').value.trim().replace(/[؟?.]+$/,'').slice(0,70);if(!t)return toast('اكتب وصفاً أولاً');$('#go').innerHTML=[`ما الذي لا يعرفه أغلب الناس عن ${t}؟`,`لو اختفى ${t} من العالم غداً، ماذا سيتغير؟`,`ما تجربتك مع ${t}، وما الذي تنصح به غيرك؟`,`${t}: هل نفعه أكبر من ضرره؟ ولماذا؟`].map(q=>`<button class="ans" data-x="use">${esc(q)}</button>`).join('')}
-if(x=='use')ask(b.textContent);
+if(x=='mk'){
+  const description=$('#gi').value.trim();
+  if(description.length<8)return toast('اكتب وصفًا أوضح قليلًا');
+  b.disabled=true;b.textContent='⏳ الذكاء الاصطناعي يفكر في سؤالك…';
+  $('#go').innerHTML='<div class="ans">نحلل الوصف ونبحث عن زاوية عميقة وغير متوقعة…</div>';
+  try{
+    const result=await engine('generate_question',{description});
+    const question=String(result.question||'').trim();
+    if(!question)throw new Error('ai_question_quality_failed');
+    $('#go').innerHTML='<div class="ans" style="border:2px solid #b79cff;background:linear-gradient(135deg,#fff,#f4edff)"><b>🧠 سؤالك الصعب</b><p id="gq" data-question="'+esc(question)+'" style="font-size:1.12rem;font-weight:800;margin-top:8px">'+esc(question)+'</p><div class="row" style="justify-content:center;margin-top:14px"><button type="button" data-x="gcopy">📋 نسخ السؤال</button><button type="button" data-x="gshare">📲 مشاركة أندرويد</button><button type="button" data-x="gdown">⬇️ تنزيل</button><button type="button" class="main" data-x="use">استخدم السؤال</button></div></div>';
+  }catch(err){
+    const messages={ai_not_configured:'مفتاح الذكاء الاصطناعي غير مضبوط في أسرار Supabase.',ai_rate_limited:'وصلنا إلى حد الاستخدام المجاني حاليًا. حاول لاحقًا.',rate_limited:'استخدمت عدد محاولات التوليد المسموح مؤقتًا. حاول بعد قليل.',ai_provider_error:'خدمة الذكاء الاصطناعي رفضت الطلب. حاول لاحقًا.',ai_request_failed:'تعذر الاتصال بخدمة الذكاء الاصطناعي.',ai_question_quality_failed:'لم ينتج سؤالًا بالجودة المطلوبة. جرّب وصفًا أدق.'};
+    toast(messages[err.message]||'تعذر توليد السؤال الآن.');
+    $('#go').innerHTML='<div class="ans">لم يتم إنشاء سؤال. يمكنك تعديل الوصف والمحاولة مجددًا.</div>';
+  }finally{b.disabled=false;b.textContent='✨ ولّد سؤالًا واحدًا';}
+}
+if(x=='use'){const question=$('#gq')?.dataset.question||b.textContent.trim();if(question)ask(question)}
+if(x=='gcopy'){const question=$('#gq')?.dataset.question||'';if(question){try{await navigator.clipboard.writeText(question);toast('تم نسخ السؤال ✅')}catch{prompt('انسخ السؤال',question)}}}
+if(x=='gshare'){const question=$('#gq')?.dataset.question||'';if(question){try{if(navigator.share)await navigator.share({title:'سؤال صعب من اسأل العالم',text:question,url:site()});else{await navigator.clipboard.writeText(question+'\n'+site());toast('تم نسخ السؤال والرابط للمشاركة')}}catch(err){if(err?.name!=='AbortError')toast('تعذرت المشاركة الآن')}}}
+if(x=='gdown'){const question=$('#gq')?.dataset.question||'';if(question){const blob=new Blob(['سؤال من مولّد اسأل العالم\n\n'+question+'\n'],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='AQX-ASK-question.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('تم تجهيز تنزيل السؤال ✅')}}
 if(x=='rp')b.closest('.ans').querySelector('.sub[hidden]')?.removeAttribute('hidden');
 if(x=='sa'){const aid=b.closest('.ans').querySelector('[data-a=rep]').dataset.id;invite(current,state().A.find(a=>a.id==aid))}
 if(x=='sr'){const t=b.previousElementSibling.value.trim();me.name=$('#nm').value.trim().slice(0,24);if(!me.name||t.length<2)return toast('اكتب اسمك المستعار (أسفل النافذة) والرد');store.set('aqx_me',me);if(await _add('a',{id:uid(),u:me.u,name:me.name,av:me.av,t:Date.now(),q:b.dataset.id,text:t}))show(current,true)}},true);
