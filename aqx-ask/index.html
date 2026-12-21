@@ -180,7 +180,15 @@ let L=S.Q.filter(q=>q.id!=today.id&&(!c||q.cat==c)&&(q.title+q.desc).includes(f)
 L.sort((a,b)=>(score(b)>=8)-(score(a)>=8)||(sort=='hot'?score(b)-score(a):b.t-a.t));
 $('#list').innerHTML=L.map(q=>`<article class="card"><div>${who(q)}<span class="tag">${score(q)>=8?'📌 مثبت، ':''}${esc(q.cat)}</span><h3>${esc(q.title)}</h3><div class="row">${votes(S,q.id)}<button data-a="share" data-id="${esc(q.id)}">📲 مشاركة</button><button class="main" data-a="open" data-id="${esc(q.id)}">💬 أجب (${cnt(q)})</button></div></div></article>`).join('')||'<p>لا توجد أسئلة هنا بعد. كن أول من يسأل ✨</p>'}
 const idForm=()=>`<input id="nm" maxlength="24" placeholder="اسمك المستعار" value="${esc(me.name)}"><div class="avs">${AV.map((_,i)=>`<button data-a="av" data-n="${i}" aria-label="صورة ${i+1}" class="av ${me.av===i?'sel':''}" style="background:hsl(${i*47},90%,82%)">${AV[i]}</button>`).join('')}<label class="btn">＋ رفع صورة<input type="file" id="up" accept="image/*" hidden></label><span id="mine">${String(me.av).startsWith('data:')?av(me.av):''}</span></div>`;
-function openModal(h){$('#body').innerHTML=h;$('#modal').classList.add('open')}
+function appendBiceaModalAd(box){
+ if(!box||box.querySelector('.aqx-bicea-modal-ad'))return;
+ const wrap=document.createElement('div');wrap.className='aqx-bicea-modal-ad';wrap.style.cssText='width:100%;min-height:250px;margin:22px auto 4px;display:flex;justify-content:center;align-items:center;overflow:hidden;direction:ltr';
+ const config=document.createElement('script');config.text="atOptions = { 'key' : 'f58a7c9dcb0bff77ad7aa431c5fadd9c', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };";
+ const ad=document.createElement('script');ad.setAttribute('data-cfasync','false');ad.src='https://bicea.org/22/f58a7c9dcb0bff77ad7aa431c5fadd9c';
+ wrap.append(config,ad);box.appendChild(wrap);
+}
+function openModal(h){$('#body').innerHTML=h;appendBiceaModalAd($('#body'));$('#modal').classList.add('open')}
+appendBiceaModalAd($('#popup .box'));
 function close(){$('#modal').classList.remove('open');current='';if(location.hash)history.replaceState(0,'',location.pathname+location.search)}
 function show(id,keep){const S=state(),q=S.Q.find(x=>x.id==id);if(!q)return;const draft=keep?$('#txt')?.value:'';current=id;history.replaceState(0,'','#q/'+id);
 const A=S.A.filter(a=>a.q==id).sort((a,b)=>(S.OK[id]==b.id)-(S.OK[id]==a.id)||S.n(b.id,1)-S.n(a.id,1));
