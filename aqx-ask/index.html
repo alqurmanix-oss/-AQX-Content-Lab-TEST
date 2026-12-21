@@ -388,9 +388,11 @@ async function loadFounderContent(){
  }catch(error){console.warn('AQX founder content fallback active:',error);}
 }
 loadFounderContent();
-function showFounderContent(){
+async function showFounderContent(){
+ openModal('<h2>🤲 الدعاء</h2><div class="ans" style="text-align:center">جارٍ جلب دعاء جديد من مكتبة AQX…</div>');
+ await loadFounderContent();
  const f=founderContent;
- openModal('<h2>🤲 '+esc(f.title)+'</h2><p>'+esc(f.welcome)+'</p><p><b>'+esc(f.author)+'</b></p><div class="ans" style="font-size:1.4rem;text-align:center">'+esc(dua)+'</div>');
+ openModal('<h2>🤲 '+esc('الدعاء')+'</h2><p>'+esc(f.welcome)+'</p><p><b>'+esc(f.author)+'</b></p><div class="ans" style="font-size:1.4rem;text-align:center">'+esc(dua)+'</div>');
 }
 const site=()=>location.href.split('#')[0];
 async function share(url,text){try{if(navigator.share)await navigator.share({title:'AQX ASK',text,url});else{await navigator.clipboard.writeText(text+'\n'+url);toast('تم نسخ الدعوة والرابط')}}catch(e){if(e.name!='AbortError')prompt('انسخ الرابط',url)}}
