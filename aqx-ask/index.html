@@ -113,6 +113,7 @@ const seed=[
 ['s4','هل يمكن أن تكون نظرية علمية صحيحة تماماً، ومع ذلك يستحيل علينا إثباتها أو اختبارها؟ وضّح بمثال.','علوم'],
 ['s5','إذا عاد الزمن إلى نقطة البداية بكل تفاصيلها وقوانينها، فهل يمكن أن تختار اختياراً مختلفاً؟ ولماذا؟','فلسفة']
 ].map(s=>({id:s[0],title:s[1],cat:s[2],av:0,name:'AQX',desc:'سؤال من AQX لفتح باب التفكير والنقاش. شارك حجتك، لا تكتفِ بالإجابة السريعة.',t:0,kind:'سؤال'}));
+
 const tabQuestions=[
 ['هل تعرف؟','علوم','إذا كانت أسماك القرش أقدم من الأشجار، فما الذي يخبرنا به ذلك عن ترتيب ظهور الكائنات على الأرض؟','كيف تستطيع بعض الكائنات أن تعيد بناء أجزاء من جسمها، وما الحدود الحقيقية لهذه القدرة؟'],
 ['تحدي الذكاء','ألغاز','لديك 8 كرات متطابقة ظاهرياً، واحدة أثقل قليلاً، وميزان كفتين؛ كيف تحددها بوزنتين فقط؟','ثلاثة مفاتيح خارج غرفة وثلاثة مصابيح داخلها، ويسمح لك بدخول الغرفة مرة واحدة؛ كيف تعرف كل مفتاح لأي مصباح؟'],
@@ -129,7 +130,7 @@ let ev=store.get('aqx_ev',[]),sort='new',current='';
 const head={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
 async function load(){if(!SB_URL)return;try{const r=await fetch(SB_URL+'/rest/v1/aqx_events?select=*&order=created_at.desc&limit=1000',{headers:head});if(!r.ok)throw 0;ev=(await r.json()).reverse();render();if(current)show(current,true)}catch{toast('تعذر تحميل الأسئلة، حدّث الصفحة')}}
 async function add(type,data){const e={id:uid(),type,data};if(SB_URL){try{const r=await fetch(SB_URL+'/rest/v1/aqx_events',{method:'POST',headers:head,body:JSON.stringify(e)});if(!r.ok)throw 0}catch{toast('لم يتم النشر، حاول مرة أخرى');return}}ev.push(e);if(!SB_URL)store.set('aqx_ev',ev);return e}
-function state(){const Q=[today,...seed],A=[],V={},R={},OK={};for(const {type,data:x} of ev){if(type=='q')Q.push(x);if(type=='a')A.push(x);if(type=='v')(V[x.to]??={})[x.u]=x.n;if(type=='rep')(R[x.to]??=new Set).add(x.u);if(type=='ok'&&Q.find(q=>q.id==x.q)?.u===x.u)OK[x.q]=x.a}
+function state(){const Q=[today,...seed,...tabQuestions],A=[],V={},R={},OK={};for(const {type,data:x} of ev){if(type=='q')Q.push(x);if(type=='a')A.push(x);if(type=='v')(V[x.to]??={})[x.u]=x.n;if(type=='rep')(R[x.to]??=new Set).add(x.u);if(type=='ok'&&Q.find(q=>q.id==x.q)?.u===x.u)OK[x.q]=x.a}
 const ok=x=>!(R[x.id]?.size>=3),n=(id,k)=>Object.values(V[id]||{}).filter(v=>v==k).length;return{Q:Q.filter(ok),A:A.filter(ok),n,OK,V}}
 const av=x=>/^data:image\/jpeg;base64,[\w+/=]+$/.test(x)?`<img class="av" src="${x}" alt="">`:`<span class="av" style="background:hsl(${(+x||0)*47},90%,82%)">${AV[+x]||'🙂'}</span>`;
 const who=x=>`<div class="who">${x.name==="AQX"?'<span class="aqx-avatar" aria-label="AQX">AQX</span>':av(x.av)}${esc(x.name)}</div>`;
