@@ -106,7 +106,25 @@ const me=store.get('aqx_me',{u:uid(),name:'',av:0});store.set('aqx_me',me);
 const AV=['🦊','🐼','🦁','🐱','🦉','🐬','🦄','🐝','🌸','🚀','🌙','⭐','🍀','🔥','💎','🎨'],CATS=['علوم','تقنية','حياة','دين وفكر','صحة','مال وأعمال','فنون','متنوع'];
 const DAY=['لو نُسخت كل ذكرياتك إلى جسد آخر ثم فَنِي جسدك، فهل بقيت أنت؟ وما الدليل؟','لماذا يوجد شيء بدلاً من لا شيء؟','كيف تثبت أن اللون الأحمر الذي تراه هو نفسه الذي يراه غيرك؟','هل الرياضيات اكتشفناها أم اخترعناها؟ وما الذي يحسم الأمر؟','إذا كان كل قرار له سبب سابق، فأين تقع حريتك؟','لماذا نتذكر الماضي ولا نتذكر المستقبل، وأغلب قوانين الفيزياء لا تفرق بينهما؟','هل يمكن لعقل أن يفهم نفسه فهماً كاملاً؟'];
 const d=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),today={id:'day'+d,title:DAY[d%DAY.length],desc:'تحدي اليوم: اكتب أقوى حجة عندك.',cat:'دين وفكر',name:'AQX',av:11,t:Date.now()};
-const seed=[['s1','إذا كان الضوء يحتاج زمناً ليصل إلينا، فهل نرى الكون كما هو الآن أم كما كان في الماضي؟','علوم'],['s2','لو استبدلنا كل ذرة في جسدك تدريجياً بذرة أخرى، فهل تظل الشخص نفسه؟ وأين تقع هويتك؟','فلسفة'],['s3','إذا كان كل ما نعرفه عن العالم يصل إلى وعينا عبر الحواس، فكيف نثبت أن الواقع خارج وعينا موجود كما نتصوره؟','فكر'],['s4','هل يمكن أن تكون نظرية علمية صحيحة تماماً، ومع ذلك يستحيل علينا إثباتها أو اختبارها؟ وضّح بمثال.','علوم'],['s5','إذا عاد الزمن إلى نقطة البداية بكل تفاصيلها وقوانينها، فهل يمكن أن تختار اختياراً مختلفاً؟ ولماذا؟','فلسفة']].map(s=>({id:s[0],title:s[1],cat:s[2],av:0,name:'AQX',desc:'سؤال من AQX لفتح باب التفكير والنقاش. شارك حجتك، لا تكتفِ بالإجابة السريعة.',t:0,kind:'سؤال'}));
+const seed=[
+['s1','إذا كان الضوء يحتاج زمناً ليصل إلينا، فهل نرى الكون كما هو الآن أم كما كان في الماضي؟','علوم'],
+['s2','لو استبدلنا كل ذرة في جسدك تدريجياً بذرة أخرى، فهل تظل الشخص نفسه؟ وأين تقع هويتك؟','فلسفة'],
+['s3','إذا كان كل ما نعرفه عن العالم يصل إلى وعينا عبر الحواس، فكيف نثبت أن الواقع خارج وعينا موجود كما نتصوره؟','فكر'],
+['s4','هل يمكن أن تكون نظرية علمية صحيحة تماماً، ومع ذلك يستحيل علينا إثباتها أو اختبارها؟ وضّح بمثال.','علوم'],
+['s5','إذا عاد الزمن إلى نقطة البداية بكل تفاصيلها وقوانينها، فهل يمكن أن تختار اختياراً مختلفاً؟ ولماذا؟','فلسفة']
+].map(s=>({id:s[0],title:s[1],cat:s[2],av:0,name:'AQX',desc:'سؤال من AQX لفتح باب التفكير والنقاش. شارك حجتك، لا تكتفِ بالإجابة السريعة.',t:0,kind:'سؤال'}));
+const tabQuestions=[
+['هل تعرف؟','علوم','إذا كانت أسماك القرش أقدم من الأشجار، فما الذي يخبرنا به ذلك عن ترتيب ظهور الكائنات على الأرض؟','كيف تستطيع بعض الكائنات أن تعيد بناء أجزاء من جسمها، وما الحدود الحقيقية لهذه القدرة؟'],
+['تحدي الذكاء','ألغاز','لديك 8 كرات متطابقة ظاهرياً، واحدة أثقل قليلاً، وميزان كفتين؛ كيف تحددها بوزنتين فقط؟','ثلاثة مفاتيح خارج غرفة وثلاثة مصابيح داخلها، ويسمح لك بدخول الغرفة مرة واحدة؛ كيف تعرف كل مفتاح لأي مصباح؟'],
+['السؤال الجماعي','مجتمع','ما المعلومة التي لو جمعنا لها تجارب أشخاص من بلدان مختلفة قد نكتشف نمطاً لم يلاحظه أحد؟','كيف يمكن أن نصمم اختباراً عادلاً يقارن بين طرق التعلّم المختلفة دون أن نظلم أصحاب أي طريقة؟'],
+['مختبر الآراء','فلسفة','هل ينبغي أن تكون الحقيقة دائماً أهم من راحة الإنسان النفسية؟ ناقش حالة قد يتصادم فيها الاثنان.','إذا كان الذكاء الاصطناعي يتخذ قراراً أدق من الإنسان، فهل يمنحه ذلك حق اتخاذ القرار بدلاً منه؟'],
+['ملف غموض','منطق','وُجدت رسالة مكتوبة قبل وقوع حدث بدقائق، لكنها تصف تفاصيل لم يكن أحد يعرفها؛ ما التفسيرات الممكنة وكيف تختبرها؟','اختفى شيء من غرفة مغلقة، وكل الموجودين يملكون دليلاً يثبت وجودهم في مكان آخر؛ ما أول فرضية يجب فحصها؟'],
+['تجربة تفاعلية','علوم','هل يؤثر توقّعك للنتيجة في قياسك لها؟ صمّم تجربة بسيطة تفصل بين التوقع والنتيجة الفعلية.','كيف تختبر إن كان تذكّر قائمة كلمات يتحسن عند ربطها بصور أم عند تكرارها بصوت مرتفع؟'],
+['مشروع جماعي','ابتكار','ما المشكلة اليومية التي تبدو صغيرة لكل فرد، لكنها تتحول إلى مشكلة كبيرة إذا جمعنا تجارب ألف شخص؟','كيف نبني موسوعة مفتوحة للأخطاء الشائعة في الحياة والعمل، بحيث يضيف كل شخص تجربة موثقة ويتحقق الآخرون منها؟']
+].flatMap((g,i)=>[
+{id:'aqx-tab-'+(i+1)+'-a',title:g[2],cat:g[1],kind:g[0]},
+{id:'aqx-tab-'+(i+1)+'-b',title:g[3],cat:g[1],kind:g[0]}
+].map(q=>({...q,av:0,name:'AQX',desc:'سؤال من AQX. فكّر بعمق وشارك تفسيرك أو دليلك مع الجميع.',t:0})));
 let ev=store.get('aqx_ev',[]),sort='new',current='';
 const head={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
 async function load(){if(!SB_URL)return;try{const r=await fetch(SB_URL+'/rest/v1/aqx_events?select=*&order=created_at.desc&limit=1000',{headers:head});if(!r.ok)throw 0;ev=(await r.json()).reverse();render();if(current)show(current,true)}catch{toast('تعذر تحميل الأسئلة، حدّث الصفحة')}}
@@ -116,7 +134,7 @@ const ok=x=>!(R[x.id]?.size>=3),n=(id,k)=>Object.values(V[id]||{}).filter(v=>v==
 const av=x=>/^data:image\/jpeg;base64,[\w+/=]+$/.test(x)?`<img class="av" src="${x}" alt="">`:`<span class="av" style="background:hsl(${(+x||0)*47},90%,82%)">${AV[+x]||'🙂'}</span>`;
 const who=x=>`<div class="who">${x.name==="AQX"?'<span class="aqx-avatar" aria-label="AQX">AQX</span>':av(x.av)}${esc(x.name)}</div>`;
 const votes=(S,id)=>`<button data-a="v" data-id="${esc(id)}" data-n="1">👍 ${S.n(id,1)}</button><button data-a="v" data-id="${esc(id)}" data-n="-1">👎 ${S.n(id,-1)}</button>`;
-function render(){const S=state(),f=$('#find').value,c=$('#cat').value,cnt=q=>S.A.filter(a=>a.q==q.id).length,score=q=>cnt(q)*2+S.n(q.id,1)-S.n(q.id,-1);
+function render(){const S=state(),f=$('#find').value,c=$('#cat').value,cnt=q=>S.A.filter(a=>a.q==q.id).length,score=q=>cnt(q)*2+S.n(q.id,1)-S.n(q.id,-1);const cats=[...new Set(S.Q.map(q=>q.cat).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar'));const opts='<option value="">كل التصنيفات</option>'+cats.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');if($('#cat').innerHTML!==opts)$('#cat').innerHTML=opts;$('#cat').value=c;
 let L=S.Q.filter(q=>q.id!=today.id&&(!c||q.cat==c)&&(q.title+q.desc).includes(f)&&(sort!='none'||!cnt(q)));
 L.sort((a,b)=>(score(b)>=8)-(score(a)>=8)||(sort=='hot'?score(b)-score(a):b.t-a.t));
 $('#list').innerHTML=L.map(q=>`<article class="card"><div>${who(q)}<span class="tag">${score(q)>=8?'📌 مثبت، ':''}${esc(q.cat)}</span><h3>${esc(q.title)}</h3><div class="row">${votes(S,q.id)}<button data-a="share" data-id="${esc(q.id)}">📲 مشاركة</button><button class="main" data-a="open" data-id="${esc(q.id)}">💬 أجب (${cnt(q)})</button></div></div></article>`).join('')||'<p>لا توجد أسئلة هنا بعد. كن أول من يسأل ✨</p>'}
@@ -178,6 +196,7 @@ render();load().then(()=>{const id=location.hash.split('#q/')[1];if(id)show(id)}
 .media img,.media video,.media iframe{max-width:100%;width:100%;max-height:300px;object-fit:cover;border:0;border-radius:18px;margin:8px 0}
 .sub{margin:8px 20px 0 0;border-right:3px solid #b79cff;padding-right:10px}
 .art{display:flex;gap:12px;align-items:center}.art i{font-size:2.4rem;font-style:normal;padding:10px;border-radius:18px;background:linear-gradient(135deg,#e9e4ff,#ffe1ee)}
+.aqx-category-dock{max-width:620px;margin:0 auto 22px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border:1px solid #ffffffd9;border-radius:24px;background:linear-gradient(115deg,#ffffffed,#f2edffed);box-shadow:0 12px 32px #5b2bd922;backdrop-filter:blur(12px)}.aqx-category-dock>span{font-weight:900;color:#4b278f}.aqx-select-wrap{position:relative;flex:1;min-width:190px}.aqx-select-wrap>span{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:1.25rem;color:#6b42c5;pointer-events:none}.aqx-select-wrap select#cat{display:block!important;appearance:none;width:100%;margin:0;padding:12px 42px 12px 42px;border:1px solid #d9cafa;border-radius:16px;background:linear-gradient(135deg,#fff,#f7f2ff);color:#39216c;font-weight:800;box-shadow:inset 0 1px 0 #fff,0 5px 14px #5b2bd914;cursor:pointer}.aqx-select-wrap:after{content:'⌄';position:absolute;left:15px;top:50%;transform:translateY(-58%);color:#6b42c5;font-size:1.25rem;pointer-events:none}#zones button{border:1px solid #ffffffaa;box-shadow:0 8px 22px #5b2bd91c}#zones button.on{background:linear-gradient(135deg,#5b2bd9,#9b48d5);color:#fff}@media(max-width:520px){.aqx-category-dock{align-items:stretch;gap:7px}.aqx-select-wrap{min-width:100%}} 
 body.sun{--v:#c2410c;--r:#db2777;--t:#7c3aed}
 </style>
 <button class="fx main" id="fab" aria-label="أدوات AQX">AQX</button><div class="fx" id="dial"></div>
@@ -246,11 +265,14 @@ const pick=a=>a[Math.random()*a.length|0],on=(q,f)=>{const e=$(q);if(e)e.onclick
 $('#kf').parentNode.remove();
 const seg=document.createElement('div');seg.className='seg';seg.append(...document.querySelectorAll('[data-s]'));$('.bar').append(seg);
 function chip(sel){if(sel.dataset.c)return;sel.dataset.c=1;const d=document.createElement('div');d.className='chips';[...sel.options].forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.text;b.value=o.value;b.onclick=()=>{sel.value=o.value;mark();sel.dispatchEvent(new Event('change'))};d.append(b)});const mark=()=>[...d.children].forEach(b=>b.classList.toggle('on',b.value==sel.value));sel.mark=mark;mark();sel.after(d)}
-chip($('#cat'));new MutationObserver(()=>document.querySelectorAll('#body select').forEach(chip)).observe($('#body'),{childList:true,subtree:true});
+new MutationObserver(()=>document.querySelectorAll('#body select').forEach(chip)).observe($('#body'),{childList:true,subtree:true});
 $('#list').insertAdjacentHTML('beforebegin','<div id="zones"></div><section id="stage"></section>');
 /* ترتيب العرض: عوالم الاكتشاف أولاً، ثم أدوات تصفية الأسئلة، ثم قائمة الأسئلة */
 $('#stage').after($('.bar'));
 $('#zones').innerHTML=Z.map((z,i)=>`<button data-z="${i}"><b>${z[1]}</b>${z[2]}</button>`).join('');
+/* قائمة تصنيفات مستقلة أسفل تبويبات المساحات، تتحدث تلقائياً مع أي تصنيف جديد */
+const catDock=document.createElement('div');catDock.className='aqx-category-dock';catDock.innerHTML='<span>✦ تصفّح حسب التصنيف</span><div class="aqx-select-wrap"><span>⌕</span></div>';
+catDock.querySelector('.aqx-select-wrap').appendChild($('#cat'));$('#zones').after(catDock);
 let tm;
 function zone(i){clearInterval(tm);K=Z[i][0];render();document.querySelectorAll('[data-z]').forEach(b=>b.classList.toggle('on',b.dataset.z==i));const st=$('#stage');st.className='z'+i;if(!i)return st.innerHTML='';
 const S=state(),head=`<h2>${Z[i][1]} ${Z[i][2]}</h2>`,go=`<br><button class="main" id="zq">انشر في هذه المنطقة</button>`;let h='';
