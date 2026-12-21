@@ -151,7 +151,7 @@ const G=[['لماذا','كيف','ماذا لو عرف العلماء سر'],['ي
 function ask(t=''){openModal(`<h2>اطرح سؤالك على العالم</h2>${idForm()}<input id="ti" maxlength="140" placeholder="عنوان السؤال" value="${esc(t)}"><textarea id="ds" maxlength="800" rows="3" placeholder="وصف السؤال"></textarea><select id="qc">${CATS.map(c=>`<option>${c}</option>`).join('')}</select><button class="main" data-a="pub">✨ انشر السؤال</button>`)}
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t.h);t.h=setTimeout(()=>t.style.display='none',2500)}
 let mute=store.get('aqx_mute',false),actx;
-function say(t){if(mute||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('ar'));u.voice=v.find(v=>/salma|hoda|zariyah|laila|female/i.test(v.name))||v[0]||null;u.lang='ar-EG';u.pitch=1.5;u.rate=1.05;speechSynthesis.speak(u)}
+function say(t){if(mute||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('ar'));u.voice=v.find(v=>/salma|hoda|zariyah|laila|female/i.test(v.name))||v[0]||null;u.lang='en-GB';u.pitch=1.5;u.rate=1.05;speechSynthesis.speak(u)}
 function cloud(){if(mute)return;try{actx??=new AudioContext;const s=actx.sampleRate,b=actx.createBuffer(1,s,s),x=b.getChannelData(0);x.forEach((_,i)=>x[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/s));const n=actx.createBufferSource(),f=actx.createBiquadFilter();n.buffer=b;f.type='lowpass';f.frequency.setValueAtTime(200,actx.currentTime);f.frequency.exponentialRampToValueAtTime(2500,actx.currentTime+.8);n.connect(f).connect(actx.destination);n.start()}catch{}}
 const who_ok=()=>{me.name=$('#nm').value.trim().slice(0,24);if(!me.name){toast('اكتب اسمك المستعار أولاً');return false}store.set('aqx_me',me);return true};
 document.addEventListener('click',async e=>{const side=$('#side');if(side.classList.contains('open')&&!e.target.closest('#side,#menu'))side.classList.remove('open');
@@ -184,7 +184,7 @@ const moons=seed.concat({id:today.id,title:'🔥 سؤال اليوم'}).map(q=>{
 let ang=0,hold=false;$('#sky').onpointerenter=()=>hold=true;$('#sky').onpointerleave=()=>hold=false;
 (function orbit(){if(!hold&&!matchMedia('(prefers-reduced-motion:reduce)').matches)ang+=.004;const w=$('#sky').clientWidth/2-78;moons.forEach((m,i)=>{const a=ang+i*Math.PI/2,z=Math.sin(a);m.style.transform=`translate(${Math.cos(a)*w}px,${z*145}px) scale(${.9+z*.15})`;m.style.zIndex=z>0?3:0});requestAnimationFrame(orbit)})();
 document.querySelector('.planet').style.zIndex=1;
-setInterval(()=>{const n=new Date;$('#clock').textContent=n.toLocaleTimeString('ar-EG');$('#date').textContent=n.toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'})},1000);
+setInterval(()=>{const n=new Date;$('#clock').textContent=n.toLocaleTimeString('en-GB');$('#date').textContent=n.toLocaleDateString('en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'})},1000);
 fetch('https://ipwho.is/').then(r=>r.json()).then(j=>{const c=j.country_code;if(!/^[A-Z]{2}$/.test(c))return;$('#country').innerHTML=`<img src="https://flagcdn.com/w80/${c.toLowerCase()}.png" alt="" width="60"><br>${esc(new Intl.DisplayNames('ar',{type:'region'}).of(c))}`}).catch(()=>$('#country').textContent='🌍 زائر من العالم');
 setTimeout(()=>{$('#popup').classList.add('open');setTimeout(()=>$('#popup').classList.remove('open'),15000)},6000);
 render();load().then(()=>{const id=location.hash.split('#q/')[1];if(id)show(id)});
@@ -300,7 +300,7 @@ invite=(id,a)=>{const S=state(),q=S.Q.find(x=>x.id==id);if(!q)return;const n=S.A
 /* عشر أدوات مستقلة */
 const save=(k,v)=>store.set('aqx_'+k,v),get=k=>store.get('aqx_'+k,[]),M=h=>openModal(`<div style="text-align:center">${h}</div>`);
 const sound=TOOLS[0],duaT=TOOLS[1];
-const capsule=()=>{const L=get('cap');M('<h2>⏳ كبسولة الزمن</h2>'+L.map(c=>`<div class="ans">${Date.now()>=c.t?esc(c.x):'🔒 تُفتح '+new Date(c.t).toLocaleDateString('ar-EG')}</div>`).join('')+'<textarea id="g" placeholder="رسالة لنفسك"></textarea><button data-d="1">يوم</button> <button data-d="7">أسبوع</button> <button data-d="30">شهر</button>');document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const x=$('#g').value.trim();if(!x)return;save('cap',[...L,{x,t:Date.now()+b.dataset.d*864e5}]);capsule()})};
+const capsule=()=>{const L=get('cap');M('<h2>⏳ كبسولة الزمن</h2>'+L.map(c=>`<div class="ans">${Date.now()>=c.t?esc(c.x):'🔒 تُفتح '+new Date(c.t).toLocaleDateString('en-GB')}</div>`).join('')+'<textarea id="g" placeholder="رسالة لنفسك"></textarea><button data-d="1">يوم</button> <button data-d="7">أسبوع</button> <button data-d="30">شهر</button>');document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const x=$('#g').value.trim();if(!x)return;save('cap',[...L,{x,t:Date.now()+b.dataset.d*864e5}]);capsule()})};
 const wheel=()=>{M('<h2>🎡 عجلة الفضول</h2><div class="big" id="w" style="transition:rotate 2s cubic-bezier(.1,.8,.2,1)">🎡</div><h3 id="r">لف العجلة وخد مهمتك</h3><button class="main" id="sp">لف</button>');let d=0;on('#sp',()=>{d+=1440;$('#w').style.rotate=d+'deg';setTimeout(()=>{if($('#r'))say2('#r',pick(['اسأل شخصاً كبيراً عن درس تعلمه','اقرأ عن بلد لا تعرفه','علّم أحداً معلومة اليوم','اكتب ثلاثة أشياء تشكر عليها','جرّب تشرح فكرة صعبة بجملة']))},2000)})};
 const calm=()=>M('<h2>🧘 دقيقة صفاء</h2><p>شهيق مع اتساع الدائرة وزفير مع انكماشها</p><div class="orb"></div><p>فكّر: ما الشيء الذي أدهشك هذا الأسبوع؟</p>');
 const rank=()=>{const n=ev.filter(e=>(e.type=='q'||e.type=='a')&&e.data.u==me.u).length,r=['🌱 مستكشف','🔎 باحث','🧠 مفكر','👑 حكيم'],l=Math.min(3,n/5|0);M(`<h2>🏅 جواز المعرفة</h2><div class="big">${r[l].split(' ')[0]}</div><h3>${r[l]}</h3><p>مساهماتك: ${n}</p><div class="chips">${r.map((x,i)=>`<button class="${i<=l?'on':''}">${x}</button>`).join('')}</div>`)};
@@ -344,9 +344,9 @@ $('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-lab
 #aqx-knowledge .kh-end .kh-star{font-size:2rem;color:#d39a22}
 #aqx-knowledge .kh-end h3{color:#4b278b;font-size:1.4rem;margin:4px}
 #aqx-knowledge .kh-empty{padding:28px;text-align:center;border:1px dashed #c9b8ed;border-radius:24px;background:#ffffffa8}
-@media(max-width:620px){#aqx-knowledge{margin:38px 0 25px}#aqx-knowledge .kh-head{padding:28px 15px}#aqx-knowledge .kh-card{grid-template-columns:1fr;gap:8px;padding:10px}#aqx-knowledge .kh-cover{min-height:175px;max-height:210px}#aqx-knowledge .kh-cover img{min-height:175px}#aqx-knowledge .kh-content{padding:8px}#aqx-knowledge .kh-card h3{font-size:1.12rem}}
-#aqx-knowledge .kh-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #eee7f8}
-#aqx-knowledge .kh-action{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid #e7def7;border-radius:24px;background:#fff;color:#5b4380;font-weight:800;font-size:.88rem;box-shadow:0 3px 10px #5b2bd910;cursor:pointer}
+@media(max-width:620px){#aqx-knowledge{margin:38px 0 25px}#aqx-knowledge .kh-head{padding:28px 15px}#aqx-knowledge .kh-card{grid-template-columns:1fr;gap:8px;padding:10px}#aqx-knowledge .kh-cover{min-height:175px;max-height:210px}#aqx-knowledge .kh-cover img{min-height:175px}#aqx-knowledge .kh-content{padding:8px}#aqx-knowledge .kh-card h3{font-size:1.12rem}#aqx-knowledge .kh-actions{gap:5px}#aqx-knowledge .kh-action{font-size:.7rem;padding:6px 4px;gap:3px}}
+#aqx-knowledge .kh-actions{display:flex;gap:6px;flex-wrap:nowrap;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid #eee7f8;width:100%}
+#aqx-knowledge .kh-action{display:inline-flex;flex:1 1 0;min-width:0;justify-content:center;align-items:center;gap:4px;padding:6px 7px;border:1px solid #e7def7;border-radius:20px;background:#fff;color:#5b4380;font-weight:800;font-size:.78rem;white-space:nowrap;box-shadow:0 3px 10px #5b2bd910;cursor:pointer}
 #aqx-knowledge .kh-action:active{transform:scale(.96)}
 #aqx-knowledge .kh-action[data-active="true"]{background:#f0eaff;border-color:#9d7be5;color:#4d21b5}
 #aqx-knowledge .kh-action:disabled{opacity:.55;cursor:wait}
@@ -374,7 +374,7 @@ $('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-lab
   let offset=0,total=0,busy=false,ended=false,failed=false;
   const seen=new Set();
   const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const date=s=>{if(!s)return "مقال معرفي";const d=new Date(s);return Number.isNaN(+d)?"مقال معرفي":d.toLocaleDateString("ar-EG",{year:"numeric",month:"short",day:"numeric"})};
+  const date=s=>{if(!s)return "مقال معرفي";const d=new Date(s);return Number.isNaN(+d)?"مقال معرفي":d.toLocaleDateString("en-GB",{year:"numeric",month:"short",day:"numeric"})};
   function card(a){
     const url=a.url||a.source_url||"#",key=url.split("#")[0].replace(/\/$/,"");
     if(seen.has(key))return "";seen.add(key);
@@ -392,7 +392,7 @@ $('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-lab
       const res=await fetch(API+"?offset="+offset+"&limit=12",{method:"GET",headers:{Accept:"application/json"},cache:"no-store"});
       if(!res.ok)throw new Error("HTTP "+res.status);
       const data=await res.json();if(!Array.isArray(data.items))throw new Error("Invalid response");
-      total=Number(data.total)||0;count.textContent=total+" مقالات في الرِواق";visits.textContent=(Number(data.total_visits)||0).toLocaleString("ar-EG");
+      total=Number(data.total)||0;count.textContent=total+" مقالات في الرِواق";visits.textContent=(Number(data.total_visits)||0).toLocaleString("en-GB");
       const html=data.items.map(card).join("");if(html)list.insertAdjacentHTML("beforeend",html);
       offset=Number(data.next_offset??(offset+data.items.length));
       if(!data.has_more){if(!seen.size)list.innerHTML='<div class="kh-empty"><div style="font-size:2.5rem">📚</div><h3>الرِواق يستعد لاستقبال المعرفة</h3><p>لا توجد مقالات منشورة في هذا القسم حتى الآن.</p></div>';finish();}
