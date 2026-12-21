@@ -86,10 +86,34 @@ footer{text-align:center;padding:25px 0 90px}
 .aqx-fav-dialog p{margin:0 0 12px;color:#6c5b78;font-size:.9rem}
 .aqx-fav-close{position:absolute;top:8px;left:10px;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:#f6e9c6;color:#634d20;font-size:20px}
 .aqx-fav-frame{display:block;width:180px;height:70px;margin:8px auto 0;border:0;overflow:hidden;background:transparent}
+
+/* Premium cosmic question mark */
+.sky{height:430px;max-width:900px;overflow:visible;isolation:isolate}
+.planet{width:190px;height:190px;border:1px solid #fff9;background:radial-gradient(circle at 34% 25%,#fff 0%,#d8faff 5%,#7cecff 13%,#6244e9 43%,#241052 73%,#100823 100%);box-shadow:0 0 22px #8befffcc,0 0 65px #8756ffbb,0 0 125px #e04bff66,inset -22px -25px 42px #09041f99,inset 9px 9px 25px #ffffffaa;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;animation:planetFloat 5s ease-in-out infinite}
+.planet:before{content:"";position:absolute;inset:-13px;border-radius:50%;border:2px solid #e9d8ffb8;box-shadow:0 0 22px #c49aff;transform:rotateX(68deg) rotate(-18deg)}
+.planet:after{content:"";position:absolute;inset:8px;border-radius:50%;border:1px solid #ffffff66;pointer-events:none}
+.planet-glyph{font:900 7.8rem/1 'Reem Kufi',sans-serif;color:#fff;text-shadow:0 0 10px #fff,0 0 24px #8ff7ff,0 0 45px #ff8df4;filter:drop-shadow(0 5px 8px #14082d)}
+.planet-crown{position:absolute;top:15px;right:35px;color:#fff1a8;font-size:1.3rem;text-shadow:0 0 14px #ffdf76}
+.planet-caption{font:800 .65rem Tajawal,sans-serif;letter-spacing:2px;color:#f7eaff;text-shadow:0 0 10px #fff;margin-top:-3px}
+.cosmic-aura{position:absolute;left:50%;top:50%;width:300px;height:300px;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#9b62ff22 0 32%,#40eaff18 48%,transparent 72%);filter:blur(8px);animation:auraPulse 4s ease-in-out infinite}
+.orbit-ring{position:absolute;left:50%;top:50%;border:1px solid #cbb4ff88;border-radius:50%;pointer-events:none;z-index:2;box-shadow:0 0 12px #a77cff55}
+.orbit-one{width:390px;height:150px;translate:-50% -50%;transform:rotate(-18deg);border-color:#9cefff88}
+.orbit-two{width:470px;height:205px;translate:-50% -50%;transform:rotate(24deg);border-style:dashed;border-color:#f5b7ff77;animation:ringSpin 28s linear infinite}
+.cosmic-spark{position:absolute;color:#fff;font-size:1.5rem;text-shadow:0 0 16px #fff,0 0 26px #a56cff;z-index:5;animation:sparkPulse 2.4s ease-in-out infinite alternate}
+.spark-one{top:15%;left:23%}.spark-two{top:22%;right:22%;animation-delay:.7s}.spark-three{bottom:17%;left:30%;font-size:2rem;animation-delay:1.2s}
+.moon{width:clamp(112px,20vw,158px);min-height:54px;margin:-28px 0 0 -79px;padding:9px 11px;border:1px solid #fff;background:linear-gradient(145deg,#fffffffa,#f0eaffef 55%,#e2fbffef);color:#30205d;font-weight:900;font-size:clamp(.68rem,1.7vw,.82rem);line-height:1.35;border-radius:17px 17px 17px 5px;box-shadow:0 8px 28px #28105b44,0 0 0 3px #ffffff38;backdrop-filter:blur(9px);transition:box-shadow .3s,border-color .3s;z-index:4}
+.moon:hover{border-color:#fff0a8;box-shadow:0 12px 34px #6b35b877,0 0 0 3px #f7d77c88}
+@keyframes planetFloat{50%{translate:0 -7px}}
+@keyframes auraPulse{50%{scale:1.13;opacity:.7}}
+@keyframes ringSpin{to{rotate:360deg}}
+@keyframes sparkPulse{to{opacity:.35;transform:scale(.7) rotate(35deg)}}
+@media(max-width:560px){.sky{height:390px}.planet{width:154px;height:154px}.planet-glyph{font-size:6.3rem}.orbit-one{width:300px;height:125px}.orbit-two{width:350px;height:165px}.moon{width:112px;margin-left:-56px;padding:7px 8px}}
+@media(prefers-reduced-motion:reduce){.planet,.cosmic-aura,.orbit-two,.cosmic-spark{animation:none}}
+
 </style></head><body>
 <header><button class="rings" id="menu" aria-label="القائمة"><i></i><i></i><i></i></button><div class="logo">AQX ASK</div></header>
 <div class="hero"><h1>اسأل العالم</h1><p><b>سؤالك قد يكون بداية اكتشاف للجميع.</b><br>اسأل بحرية، شارك معرفتك، واكتشف إجابات لم تكن تتوقعها.</p>
-<div class="sky" id="sky"><div class="planet">؟</div></div>
+<div class="sky" id="sky" aria-label="أسئلة تدور حول علامة الاستفهام"><div class="cosmic-aura"></div><div class="orbit-ring orbit-one"></div><div class="orbit-ring orbit-two"></div><div class="planet"><span class="planet-crown">✦</span><span class="planet-glyph">؟</span><span class="planet-caption">اسأل · اكتشف · أدهش</span></div><div class="cosmic-spark spark-one">✧</div><div class="cosmic-spark spark-two">✦</div><div class="cosmic-spark spark-three">·</div></div>
 <div class="row" style="justify-content:center"><button class="main" data-a="new">✨ اطرح سؤالك</button><button data-a="gen">🎲 مولّد الأسئلة</button><button type="button" class="aqx-fav-cta" data-aqx-save-page>✦ احفظ في مكتبتي المختارة</button></div></div>
 <main>
 <section class="day"><h2>🔥 سؤال اليوم المستحيل</h2><h3 id="dq"></h3><button data-a="open" data-id="" id="dbtn">أقبل التحدي</button></section>
@@ -165,8 +189,8 @@ const tabQuestions=[
 let ev=store.get('aqx_ev',[]),sort='new',current='';
 const head={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
 async function engine(action,extra={}){const r=await fetch(SB_FN,{method:'POST',headers:head,body:JSON.stringify({action,guest_token:guestToken,...extra})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||'engine_request_failed');return j}
-async function load(){try{const j=await engine('list_events',{offset:0,limit:1000});ev=(j.events||[]).map(x=>({id:x.id,type:x.type,data:x.data}));const key=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const daily=await engine('daily_question',{day_key:key});if(daily.question){today={...daily.question.data,id:daily.question.id};const existing=ev.find(x=>x.id===daily.question.id);if(existing)existing.data=today;else ev.push({id:daily.question.id,type:'q',data:today});$('#dq').textContent=today.title;$('#dbtn').dataset.id=today.id;}else{$('#dq').textContent='لا توجد أسئلة متاحة حاليًا';$('#dbtn').dataset.id='';}render();if(current)show(current,true)}catch{toast('تعذر تحميل الأسئلة، حدّث الصفحة')}}
-async function add(type,data){try{const payload={...data,id:data.id||uid()};const j=await engine('append_event',{event_type:type,data:payload});const e={id:j.event.id,type:j.event.type,data:j.event.data};ev.push(e);return e}catch(err){const msg=err.message==='content_rejected'?'المحتوى غير مسموح به وفق قواعد السلامة. عدّل النص وحاول مرة أخرى.':(err.message||'حاول مرة أخرى');toast('لم يتم النشر: '+msg);return null}}
+async function load(){try{const j=await engine('list_events',{offset:0,limit:1000});ev=(j.events||[]).map(x=>({id:x.id,type:x.type,data:x.data}));const key=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const daily=await engine('daily_question',{day_key:key});if(daily.question){today={...daily.question.data,id:daily.question.id};const existing=ev.find(x=>x.id===daily.question.id);if(existing)existing.data=today;else ev.push({id:daily.question.id,type:'q',data:today});$('#dq').textContent=today.title;$('#dbtn').dataset.id=today.id;}else{$('#dq').textContent='لا توجد أسئلة متاحة حاليًا';$('#dbtn').dataset.id='';}render();refreshOrbitQuestions();if(current)show(current,true)}catch{toast('تعذر تحميل الأسئلة، حدّث الصفحة')}}
+async function add(type,data){try{const payload={...data,id:data.id||uid()};const j=await engine('append_event',{event_type:type,data:payload});const e={id:j.event.id,type:j.event.type,data:j.event.data};ev.push(e);if(type==='q')refreshOrbitQuestions();return e}catch(err){const msg=err.message==='content_rejected'?'المحتوى غير مسموح به وفق قواعد السلامة. عدّل النص وحاول مرة أخرى.':(err.message||'حاول مرة أخرى');toast('لم يتم النشر: '+msg);return null}}
 function state(){const Q=[today,...seed,...tabQuestions],A=[],V={},R={},OK={};for(const {type,data:x} of ev){if((type=='q'||type=='a')&&x.moderation&&x.moderation!=='approved')continue;if(type=='q'){const i=Q.findIndex(q=>q.id===x.id);if(i>=0)Q[i]=x;else Q.push(x)}if(type=='a')A.push(x);if(type=='v')(V[x.to]??={})[x.u]=x.n;if(type=='rep')(R[x.to]??=new Set).add(x.u);if(type=='ok'&&Q.find(q=>q.id==x.q)?.u===x.u)OK[x.q]=x.a}
 const n=(id,k)=>Object.values(V[id]||{}).filter(v=>v==k).length;return{Q,A,n,OK,V}}
 const getCategories=()=>[...new Set([...CATS,...state().Q.map(q=>String(q.cat||'').trim()).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,'ar'));
@@ -260,11 +284,22 @@ document.addEventListener('click',e=>{if(!e.target.closest('#aqx-search-suggesti
 $('#find').addEventListener('keydown',e=>{if(e.key==='Escape')closeSearchSuggestions()});
 $('#dq').textContent=today.title;
 document.addEventListener('pointermove',e=>{const c=e.target.closest('.card');document.querySelectorAll('.card').forEach(x=>{if(x!=c)x.style.transform=''});if(c){const r=c.getBoundingClientRect();c.style.transform=`perspective(800px) rotateY(${(e.clientX-r.left)/r.width*10-5}deg) rotateX(${5-(e.clientY-r.top)/r.height*10}deg)`}});
-/* الأسئلة تدور حول الكوكب */
-const moons=seed.concat({id:today.id,title:'🔥 سؤال اليوم'}).map(q=>{const b=document.createElement('button');b.className='moon';b.dataset.a='open';b.dataset.id=q.id;b.textContent=q.title.slice(0,42);$('#sky').append(b);return b});
-let ang=0,hold=false;$('#sky').onpointerenter=()=>hold=true;$('#sky').onpointerleave=()=>hold=false;
-(function orbit(){if(!hold&&!matchMedia('(prefers-reduced-motion:reduce)').matches)ang+=.004;const w=$('#sky').clientWidth/2-78;moons.forEach((m,i)=>{const a=ang+i*Math.PI/2,z=Math.sin(a);m.style.transform=`translate(${Math.cos(a)*w}px,${z*145}px) scale(${.9+z*.15})`;m.style.zIndex=z>0?3:0});requestAnimationFrame(orbit)})();
-document.querySelector('.planet').style.zIndex=1;
+/* مدار الأسئلة: أسئلة المنصة + أسئلة الزوار المنشورة */
+let moons=[],ang=0,hold=false,orbitPool=[],orbitRefreshTimer=null;
+const shuffleOrbit=list=>{const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function refreshOrbitQuestions(){
+ const approvedVisitors=ev.filter(e=>e.type==='q'&&e.data&&(!e.data.moderation||e.data.moderation==='approved')).map(e=>e.data);
+ const all=[today,...seed,...tabQuestions,...approvedVisitors].filter(q=>q&&q.id&&q.title);
+ const unique=[...new Map(all.map(q=>[q.id,q])).values()];
+ orbitPool=shuffleOrbit(unique);
+ const chosen=orbitPool.slice(0,Math.min(8,orbitPool.length));
+ $('#sky').querySelectorAll('.moon').forEach(x=>x.remove());
+ moons=chosen.map((q,i)=>{const b=document.createElement('button');b.className='moon';b.dataset.a='open';b.dataset.id=q.id;b.title=q.title;b.textContent=q.title.length>54?q.title.slice(0,52)+'…':q.title;b.setAttribute('aria-label','افتح السؤال: '+q.title);$('#sky').append(b);return b});
+}
+refreshOrbitQuestions();
+orbitRefreshTimer=setInterval(refreshOrbitQuestions,8500);
+$('#sky').onpointerenter=()=>hold=true;$('#sky').onpointerleave=()=>hold=false;
+(function orbit(){if(!hold&&!matchMedia('(prefers-reduced-motion:reduce)').matches)ang+=.0035;const w=Math.max(70,$('#sky').clientWidth/2-92);moons.forEach((m,i)=>{const a=ang+i*(Math.PI*2/Math.max(1,moons.length)),z=Math.sin(a);m.style.transform=`translate(${Math.cos(a)*w}px,${z*142}px) scale(${.86+z*.18})`;m.style.zIndex=z>0?3:0; m.style.opacity=.72+((z+1)/2)*.28});requestAnimationFrame(orbit)})();
 setInterval(()=>{const n=new Date;$('#clock').textContent=n.toLocaleTimeString('en-GB');$('#date').textContent=n.toLocaleDateString('en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'})},1000);
 fetch('https://ipwho.is/').then(r=>r.json()).then(j=>{const c=j.country_code;if(!/^[A-Z]{2}$/.test(c))return;$('#country').innerHTML=`<img src="https://flagcdn.com/w80/${c.toLowerCase()}.png" alt="" width="60"><br>${esc(new Intl.DisplayNames('ar',{type:'region'}).of(c))}`}).catch(()=>$('#country').textContent='🌍 زائر من العالم');
 setTimeout(()=>{$('#popup').classList.add('open');setTimeout(()=>$('#popup').classList.remove('open'),15000)},6000);
