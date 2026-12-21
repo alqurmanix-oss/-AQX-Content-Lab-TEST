@@ -398,6 +398,20 @@ async function share(url,text){try{if(navigator.share)await navigator.share({tit
 function invite(id,a){const q=state().Q.find(x=>x.id==id);if(!q)return;const lead={'تحدي الذكاء':'🧠 تقدر تحلها؟','ملف غموض':'🕵️ محتاجين عقلك يفك اللغز','مختبر الآراء':'⚖️ إنت مع ولا ضد؟','السؤال الجماعي':'🤝 ضيف معلومتك للملف','هل تعرف؟':'👀 أراهنك متعرفش دي'}[q.kind]||'✨ سؤال مستني رأيك';share(site()+'#q/'+id,a?`💬 ${a.name} قال رأيه في «${q.title}». توافقه ولا عندك أقوى؟`:`${lead}\n«${q.title}»\n${q.name} بيسأل، وإجابتك ممكن تكون الأفضل 🏆`)}
 const TOOLS=[['🔊','الصوت',()=>$('#mute').click()],['🤲','دعاء',showFounderContent],['✨','اسأل',()=>ask()],['🎲','المولّد',gen],['🧭','سؤال عشوائي',rnd],['🔥','تحدي اليوم',()=>show(today.id)],['📲','شارك المنصة',()=>share(site(),'🌍 تعال اسأل العالم! سؤالك ممكن يبقى اكتشاف للكل')],['🔍','بحث',()=>{close();$('#find').scrollIntoView({block:'center'});$('#find').focus()}],['🎨','ألوان',()=>document.body.classList.toggle('sun')],['🏠','AQX الرئيسية',()=>location.href='https://www.alqurmanix.com']];
 $('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-label="${t[1]}" title="${t[1]}">${t[0]}</button>`).join('');
+/* كبسولة عائمة تظهر تلقائياً عند حلول موعد الرسالة */
+const aqxCapsuleButton=document.createElement('button');
+aqxCapsuleButton.id='aqx-time-capsule-float';aqxCapsuleButton.type='button';
+aqxCapsuleButton.setAttribute('aria-label','كبسولة زمن جاهزة للفتح');
+aqxCapsuleButton.innerHTML='<span class="aqx-cap-orbit"></span><span class="aqx-cap-icon">⏳</span><span class="aqx-cap-dot"></span>';
+aqxCapsuleButton.title='وصلتك رسالة من الماضي';document.body.appendChild(aqxCapsuleButton);
+function aqxCheckCapsules(){const due=get('cap').filter(x=>Number(x.t)<=Date.now()&&!x.opened);aqxCapsuleButton.classList.toggle('is-visible',due.length>0);aqxCapsuleButton.dataset.count=String(due.length);aqxCapsuleButton.setAttribute('aria-label',due.length+' كبسولة زمن جاهزة للفتح')}
+aqxCapsuleButton.addEventListener('click',()=>{
+ const L=get('cap'),due=L.filter(x=>Number(x.t)<=Date.now()&&!x.opened);if(!due.length){aqxCheckCapsules();return}
+ M('<div class="aqx-cap-reveal"><div class="aqx-cap-burst">✦</div><div class="aqx-cap-open-icon">⏳</div><div class="aqx-cap-eyebrow">وصلتك رسالة من الماضي</div><h2>لحظة انتظرتها… وصلت</h2>'+due.map(x=>'<article class="aqx-cap-letter"><small>كُتبت في '+new Date(x.created||x.t).toLocaleDateString('ar-EG')+'</small><p>'+esc(x.x)+'</p></article>').join('')+'<button class="main" id="aqx-cap-close">احتفظ بهذه اللحظة ❤️</button></div>');
+ save('cap',L.map(x=>due.includes(x)?{...x,opened:true}:x));aqxCapsuleButton.classList.remove('is-visible');
+ on('#aqx-cap-close',()=>{document.querySelector('.modal')?.classList.remove('open');aqxCheckCapsules()});
+});
+aqxCheckCapsules();setInterval(aqxCheckCapsules,15000);
 $('#fab').onclick=()=>{$('#dial').classList.toggle('open');say('أدواتك يا جميل')};
 $('#back').onclick=()=>{say('راجعين');if($('#modal').classList.contains('open')){trail.pop();const p=trail.pop();p?show(p):close()}else if(history.length>1)history.back();else location.href='https://www.alqurmanix.com'};
 document.addEventListener('click',async e=>{const art=e.target.closest('[data-art]');if(art){const h=store.get('aqx_hit',{});h[art.dataset.art]=(h[art.dataset.art]||0)+1;store.set('aqx_hit',h)}
@@ -482,7 +496,7 @@ invite=(id,a)=>{const S=state(),q=S.Q.find(x=>x.id==id);if(!q)return;const n=S.A
 /* عشر أدوات مستقلة */
 const save=(k,v)=>store.set('aqx_'+k,v),get=k=>store.get('aqx_'+k,[]),M=h=>openModal(`<div style="text-align:center">${h}</div>`);
 const sound=TOOLS[0],duaT=TOOLS[1];
-const capsule=()=>{const L=get('cap');M('<h2>⏳ كبسولة الزمن</h2>'+L.map(c=>`<div class="ans">${Date.now()>=c.t?esc(c.x):'🔒 تُفتح '+new Date(c.t).toLocaleDateString('en-GB')}</div>`).join('')+'<textarea id="g" placeholder="رسالة لنفسك"></textarea><button data-d="1">يوم</button> <button data-d="7">أسبوع</button> <button data-d="30">شهر</button>');document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const x=$('#g').value.trim();if(!x)return;save('cap',[...L,{x,t:Date.now()+b.dataset.d*864e5}]);capsule()})};
+const capsule=()=>{const L=get('cap'),now=Date.now();M('<div class="aqx-cap-modal"><div class="big">⏳</div><h2>كبسولة الزمن</h2><p>رسائل تركتها لنفسك… تنتظر لحظتها.</p>'+L.map(c=>`<div class="ans">${now>=c.t?'<b>✨ حان وقت فتحها</b><br>'+esc(c.x):'🔒 رسالة محفوظة — تُفتح '+new Date(c.t).toLocaleDateString('ar-EG')}</div>`).join('')+'<textarea id="g" placeholder="اكتب رسالة إلى نفسك في المستقبل"></textarea><div class="aqx-cap-dates"><button data-d="1">بعد يوم</button><button data-d="7">بعد أسبوع</button><button data-d="30">بعد شهر</button></div></div>');document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const x=$('#g').value.trim();if(!x)return;save('cap',[...L,{x,t:Date.now()+Number(b.dataset.d)*864e5,created:Date.now(),opened:false}]);capsule();aqxCheckCapsules()})};
 const wheel=()=>{M('<h2>🎡 عجلة الفضول</h2><div class="big" id="w" style="transition:rotate 2s cubic-bezier(.1,.8,.2,1)">🎡</div><h3 id="r">لف العجلة وخد مهمتك</h3><button class="main" id="sp">لف</button>');let d=0;on('#sp',()=>{d+=1440;$('#w').style.rotate=d+'deg';setTimeout(()=>{if($('#r'))say2('#r',pick(['اسأل شخصاً كبيراً عن درس تعلمه','اقرأ عن بلد لا تعرفه','علّم أحداً معلومة اليوم','اكتب ثلاثة أشياء تشكر عليها','جرّب تشرح فكرة صعبة بجملة']))},2000)})};
 const calm=()=>M('<h2>🧘 دقيقة صفاء</h2><p>شهيق مع اتساع الدائرة وزفير مع انكماشها</p><div class="orb"></div><p>فكّر: ما الشيء الذي أدهشك هذا الأسبوع؟</p>');
 const rank=()=>{const n=ev.filter(e=>(e.type=='q'||e.type=='a')&&e.data.u==me.u).length,r=['🌱 مستكشف','🔎 باحث','🧠 مفكر','👑 حكيم'],l=Math.min(3,n/5|0);M(`<h2>🏅 جواز المعرفة</h2><div class="big">${r[l].split(' ')[0]}</div><h3>${r[l]}</h3><p>مساهماتك: ${n}</p><div class="chips">${r.map((x,i)=>`<button class="${i<=l?'on':''}">${x}</button>`).join('')}</div>`)};
@@ -662,4 +676,27 @@ $('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-lab
   <div class="aqx-finale-copy">© AQX ASK — المعرفة تبدأ بسؤال.</div>
 </footer>
 
+<style id="aqx-time-capsule-style">
+#aqx-time-capsule-float{position:fixed;left:17px;top:43%;z-index:75;width:66px;height:66px;padding:0;border:1px solid #fff8;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#fff9d9,#e9c56d 38%,#8a55d6 72%,#38206f);box-shadow:0 0 0 5px #fff5,0 0 22px 8px #b98affaa,0 0 48px 12px #f2c76d66;opacity:0;visibility:hidden;pointer-events:none;transform:translateX(-24px) scale(.65);transition:opacity .5s,visibility .5s,transform .65s cubic-bezier(.2,1.5,.4,1)}
+#aqx-time-capsule-float.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(0) scale(1);animation:aqxCapFloat 3.2s ease-in-out infinite,aqxCapGlow 1.8s ease-in-out infinite}
+#aqx-time-capsule-float:before{content:"";position:absolute;inset:-9px;border:1px solid #d9b7ff;border-radius:50%;box-shadow:0 0 16px #b98aff;animation:aqxCapOrbit 5s linear infinite}
+#aqx-time-capsule-float .aqx-cap-icon{font-size:2rem;filter:drop-shadow(0 0 8px #fff);position:relative;z-index:2}
+#aqx-time-capsule-float .aqx-cap-dot{position:absolute;right:0;top:0;width:14px;height:14px;border-radius:50%;background:#ff4f93;border:2px solid white;box-shadow:0 0 12px #ff4f93}
+#aqx-time-capsule-float .aqx-cap-orbit{position:absolute;inset:8px;border:1px dashed #fff;border-radius:50%;animation:aqxCapOrbit 8s linear infinite reverse}
+@keyframes aqxCapFloat{0%,100%{margin-top:-8px}50%{margin-top:9px}}
+@keyframes aqxCapGlow{0%,100%{filter:brightness(.82);box-shadow:0 0 0 5px #fff4,0 0 16px 5px #b98aff77}50%{filter:brightness(1.35);box-shadow:0 0 0 7px #fff8,0 0 34px 13px #b98affcc,0 0 58px 16px #f2c76d99}}
+@keyframes aqxCapOrbit{to{transform:rotate(360deg)}}
+.aqx-cap-modal{text-align:center}.aqx-cap-modal>.big{filter:drop-shadow(0 0 16px #d9a8ff)}
+.aqx-cap-dates{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.aqx-cap-reveal{position:relative;text-align:center;overflow:hidden;padding:8px 2px}
+.aqx-cap-open-icon{font-size:4rem;animation:aqxCapUnlock .9s cubic-bezier(.2,1.5,.4,1)}
+.aqx-cap-eyebrow{font-size:.78rem;font-weight:900;letter-spacing:2px;color:#9163c8}
+.aqx-cap-letter{margin:18px 0;padding:20px;border:1px solid #f0d99a;border-radius:22px 22px 22px 7px;background:linear-gradient(145deg,#fffdf5,#fff1d8);box-shadow:0 10px 30px #a77a3022;text-align:right}
+.aqx-cap-letter small{color:#92784d}.aqx-cap-letter p{font-size:1.12rem;line-height:2;color:#38245a;white-space:pre-wrap}
+.aqx-cap-burst{position:absolute;top:0;left:50%;color:#e6b84f;font-size:2rem;animation:aqxCapSpark 1.4s ease-out infinite}
+@keyframes aqxCapUnlock{0%{transform:scale(.3) rotate(-35deg);opacity:0}75%{transform:scale(1.2) rotate(8deg)}100%{transform:scale(1);opacity:1}}
+@keyframes aqxCapSpark{50%{transform:translateY(-14px) scale(1.5);opacity:.35}}
+@media(max-width:600px){#aqx-time-capsule-float{left:10px;width:58px;height:58px;top:46%}}
+@media(prefers-reduced-motion:reduce){#aqx-time-capsule-float,#aqx-time-capsule-float:before,#aqx-time-capsule-float .aqx-cap-orbit{animation:none!important}}
+</style>
 </body></html>
