@@ -407,6 +407,16 @@ $('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-lab
   }
   function finish(){
     ended=true;state.innerHTML='<div class="kh-end"><div class="kh-star">✦ ✧ ✦</div><h3>وصلت إلى نهاية هذا الرِواق</h3><div class="kh-kicker" style="color:#8c6a24;margin-top:10px">AQX · KNOWLEDGE NEVER ENDS</div></div>';
+    if(!document.getElementById("aqx-adimite-slot")){
+      const slot=document.createElement("div");
+      slot.id="aqx-adimite-slot";
+      slot.style.cssText="display:block;width:100%;max-width:100%;margin:18px auto 22px;text-align:center;";
+      const ad=document.createElement("script");
+      ad.async=true;
+      ad.src="https://www.adimite.com/api/serve/c02e519c-90ac-4e89-9df3-8fc598b11504?layout=fluid";
+      slot.appendChild(ad);
+      state.insertAdjacentElement("afterend",slot);
+    }
     if(observer)observer.disconnect();
   }
   async function load(){
