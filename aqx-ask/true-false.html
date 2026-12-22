@@ -21,7 +21,7 @@ button:hover{transform:translateY(-3px);box-shadow:0 10px 30px #ffd9784d}button:
 .yes{border-color:#5dffb0;box-shadow:0 0 50px #5dffb080}.no{border-color:#ff7b9c;box-shadow:0 0 50px #ff7b9c80;animation:s .4s}@keyframes s{25%{transform:translateX(10px)}75%{transform:translateX(-10px)}}
 #ring{--a:360deg;width:74px;height:74px;margin:auto;border-radius:50%;background:conic-gradient(#ffd978 var(--a),#fff2 0);display:grid;place-items:center}#sec{width:60px;height:60px;border-radius:50%;background:#35267f;display:grid;place-items:center;font-weight:800}
 #q{font-size:clamp(1.4rem,5.5vw,2rem);margin:18px 0}#t,#f{font-size:1.7rem;padding:22px;color:#fff}#t{background:linear-gradient(135deg,#12b981,#047857)}#f{background:linear-gradient(135deg,#f4517a,#a6134b)}
-dialog{margin:auto;width:min(94vw,420px);max-height:92vh;overflow:auto;color:#fff;text-align:center;padding:22px;border:2px solid #ffe29a;border-radius:30px;background:radial-gradient(circle at top,#9a4ce6,transparent 60%),linear-gradient(160deg,#3b2390,#0b6670);box-shadow:0 0 80px #ffd97866}
+#aqxEntryAdOverlay{position:fixed;inset:0;z-index:99999;width:100vw;height:100vh;background:rgba(10,8,35,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;overflow:auto;text-align:center}#aqxEntryAdOverlay[hidden]{display:none!important}#aqxEntryAdSlot{width:100vw;max-width:100vw;min-height:600px;display:flex;justify-content:center;align-items:center;overflow:hidden}#aqxEntryAdOverlay iframe{width:100vw!important;max-width:100vw!important;height:600px!important;border:0}#aqxEntryAdProgress{width:100%;height:12px;background:#ffffff35;border-radius:30px;overflow:hidden;margin-top:14px}#aqxEntryAdBar{height:100%;width:0;background:linear-gradient(90deg,#ffe29a,#f0b63d);border-radius:30px}dialog{margin:auto;width:min(94vw,420px);max-height:92vh;overflow:auto;color:#fff;text-align:center;padding:22px;border:2px solid #ffe29a;border-radius:30px;background:radial-gradient(circle at top,#9a4ce6,transparent 60%),linear-gradient(160deg,#3b2390,#0b6670);box-shadow:0 0 80px #ffd97866}
 dialog[open]{animation:p .45s cubic-bezier(.2,1.4,.4,1)}@keyframes p{from{opacity:0;transform:scale(.7) rotateX(25deg)}}dialog::backdrop{background:#2a1a6bcc;backdrop-filter:blur(8px)}
 #b>*{margin:8px 4px}.big{font-size:3.4rem;font-weight:800;color:#ffe29a}progress{width:100%;accent-color:#ffd978}
 output{display:block;font:800 1.2rem monospace;direction:ltr;padding:14px;border:2px dashed #ffe29a;border-radius:14px;user-select:all}
@@ -63,6 +63,7 @@ footer{padding:24px 0}.muted{opacity:.82;font-size:.92rem}.level-tag{color:#ffe2
 </main>
 <footer><p class="muted">AQX ASK · المعرفة تبدأ بسؤال</p></footer>
 <dialog id="d" aria-label="نافذة النقاط"><div id="b"></div><button id="x">إغلاق</button></dialog>
+<div id="aqxEntryAdOverlay" hidden role="dialog" aria-modal="true" aria-label="إعلان"><div style="font-weight:800;color:#ffe29a;margin-bottom:8px">إعلان</div><div id="aqxEntryAdSlot"></div><div id="aqxEntryAdProgress"><div id="aqxEntryAdBar"></div></div></div>
 <div id="toast" role="status"></div>
 <script>
 (()=>{
@@ -131,29 +132,8 @@ function openPoints(){
    const progress=Math.max(0,Math.min(100,(balance/10000)*100));
    controls+='<p><strong>للاستبدال يجب أن تصل إلى 10,000 نقطة</strong></p><div style="height:14px;background:#ffffff30;border-radius:20px;overflow:hidden;margin:12px 0"><div style="height:100%;width:'+progress+'%;background:linear-gradient(90deg,#ffe29a,#f0b63d);border-radius:20px;transition:width .3s"></div></div><p>'+Math.floor(progress)+'% من هدف الاستبدال</p>';
   }
-  $("#b").innerHTML='<h2>💎 رصيد تحدي البرق</h2><div class="big">'+balance+'</div><p>إجمالي النقاط المكتسبة</p><p>عدد الإجابات: '+s.answered+' · الصحيحة: '+s.correct+'</p>'+controls+'<div id="redemptionAdWrap" style="width:100%;margin:16px auto 8px;text-align:center"><div id="redemptionAd" aria-label="إعلان" style="width:100%;min-height:600px;max-width:100%;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden"></div><div id="redemptionAdProgress" style="height:9px;width:100%;max-width:100%;margin:10px auto 0;background:#ffffff35;border-radius:20px;overflow:hidden"><div id="redemptionAdBar" style="height:100%;width:0%;background:linear-gradient(90deg,#ffe29a,#f0b63d);border-radius:20px"></div></div><p id="redemptionAdLabel" style="font-size:13px;margin-top:5px;opacity:.85">جارٍ عرض الإعلان</p></div>';
+  $("#b").innerHTML='<h2>💎 رصيد تحدي البرق</h2><div class="big">'+balance+'</div><p>إجمالي النقاط المكتسبة</p><p>عدد الإجابات: '+s.answered+' · الصحيحة: '+s.correct+'</p>'+controls+'\';;
   $("#d").showModal();
-  const adWrap=$("#redemptionAdWrap");
-  const adSlot=$("#redemptionAd");
-  const adBar=$("#redemptionAdBar");
-  const adLabel=$("#redemptionAdLabel");
-  window.atOptions={key:"097900bd5f386c087f290f6b85e97612",format:"iframe",height:600,width:160,params:{}};
-  const adScript=document.createElement("script");
-  adScript.async=true;
-  adScript.dataset.cfasync="false";
-  adScript.src="https://bicea.org/22/097900bd5f386c087f290f6b85e97612";
-  adSlot.appendChild(adScript);
-  let adElapsed=0;
-  const adProgressTimer=setInterval(()=>{
-   adElapsed++;
-   adBar.style.width=(adElapsed/15*100)+"%";
-   if(adElapsed>=15){
-    clearInterval(adProgressTimer);
-    adWrap.style.transition="opacity .35s";
-    adWrap.style.opacity="0";
-    setTimeout(()=>adWrap.remove(),400);
-   }
-  },1000);
   const make=$("#makeCode");
   if(make)make.addEventListener("click",()=>{
    make.disabled=true;make.textContent="جارٍ تجهيز خطوة التحويل...";
@@ -230,6 +210,8 @@ $("#nx").addEventListener("click",()=>{index++;if(index>=10){finish();return}nex
 $("#back").addEventListener("click",async()=>{stopTimer();if(roundId){try{await call("abandon",{round_id:roundId})}catch{}}roundId=null;$("#game").hidden=true;$("#home").hidden=false;});
 $("#again").addEventListener("click",()=>{setLevel(level);start(false)});
 $("#share").addEventListener("click",async()=>{const text="⚡ حققت "+earned+" نقطة في تحدي البرق AQX! هل تستطيع التفوق عليّ؟";try{if(navigator.share)await navigator.share({title:"تحدي البرق AQX",text,url:location.href});else{await navigator.clipboard.writeText(text+" "+location.href);toast("تم نسخ نتيجة التحدي")}}catch{}});
+function scheduleEntryAd(){setTimeout(()=>{const overlay=$("#aqxEntryAdOverlay"),slot=$("#aqxEntryAdSlot"),bar=$("#aqxEntryAdBar");if(!overlay||!slot||!bar)return;overlay.hidden=false;document.body.style.overflow="hidden";window.atOptions={key:"097900bd5f386c087f290f6b85e97612",format:"iframe",height:600,width:160,params:{}};const s=document.createElement("script");s.async=true;s.dataset.cfasync="false";s.src="https://bicea.org/22/097900bd5f386c087f290f6b85e97612";slot.appendChild(s);let elapsed=0;const timer=setInterval(()=>{elapsed++;bar.style.width=(elapsed/15*100)+"%";if(elapsed>=15){clearInterval(timer);overlay.style.opacity="0";overlay.style.transition="opacity .3s";setTimeout(()=>{overlay.remove();document.body.style.overflow=""},320)}},1000)},20000)}
+scheduleEntryAd();
 call("score").then(s=>{balance=s.balance||0;$("#pts").textContent=balance}).catch(()=>{});
 })();
 </script></body></html>
