@@ -77,7 +77,33 @@ async function call(action,data={}){
 function setLevel(v){level=v;$$('#lv button').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.level===v)))}
 $$('#lv button').forEach(b=>b.addEventListener("click",()=>setLevel(b.dataset.level)));
 function openPoints(){
- call("score").then(s=>{balance=s.balance||0;$("#pts").textContent=balance;$("#b").innerHTML='<h2>💎 رصيد تحدي البرق</h2><div class="big">'+balance+'</div><p>نقاط مكتسبة من إجاباتك الصحيحة</p><p>عدد الإجابات: '+s.answered+' · الصحيحة: '+s.correct+'</p><p class="muted">رصيد الجولة يُحتسب بعد إكمال 10 أسئلة. تحويله إلى حساب AQX Points الموحد قيد استكمال الربط.</p>' ;$("#d").showModal()}).catch(()=>toast("تعذر جلب رصيد النقاط الآن"));
+ call("score").then(s=>{
+  balance=s.balance||0;$("#pts").textContent=balance;
+  const savedCode=localStorage.getItem("aqx_lightning_central_code")||"";
+  let controls='<p class="muted">تُضاف مكافأة الجولة بعد إكمال 10 أسئلة فقط.</p>';
+  if(savedCode){
+   controls+='<p>تم إصدار كود التحويل بالفعل. احتفظ به ثم انتقل لحساب AQX الموحد.</p><output>'+savedCode+'</output><button class="gold" id="transferNow">تحويل النقاط إلى حسابي</button>';
+  }else if(balance>=10000){
+   controls+='<p>وصلت إلى الحد الأدنى للاستبدال.</p><button class="gold" id="makeCode">توليد كود التحويل</button>';
+  }else{
+   controls+='<p>يتبقى '+(10000-balance)+' نقطة للوصول إلى الحد الأدنى للاستبدال.</p>';
+  }
+  $("#b").innerHTML='<h2>💎 رصيد تحدي البرق</h2><div class="big">'+balance+'</div><p>إجمالي النقاط المكتسبة</p><p>عدد الإجابات: '+s.answered+' · الصحيحة: '+s.correct+'</p>'+controls;
+  $("#d").showModal();
+  const make=$("#makeCode");
+  if(make)make.addEventListener("click",async()=>{
+   make.disabled=true;make.textContent="جارٍ إصدار الكود...";
+   try{
+    let requestId=localStorage.getItem("aqx_lightning_issue_request");
+    if(!requestId){requestId=crypto.randomUUID();localStorage.setItem("aqx_lightning_issue_request",requestId)}
+    const issued=await call("issue_code",{request_id:requestId});
+    localStorage.setItem("aqx_lightning_central_code",issued.code);
+    $("#d").close();openPoints();
+   }catch(e){make.disabled=false;make.textContent="توليد كود التحويل";toast(e.message||"تعذر إصدار الكود من AQX Points")}
+  });
+  const transfer=$("#transferNow");
+  if(transfer)transfer.addEventListener("click",()=>{location.href="https://id.alqurmanix.com/"});
+ }).catch(()=>toast("تعذر جلب رصيد النقاط الآن"));
 }
 $("#points").addEventListener("click",openPoints);$("#x").addEventListener("click",()=>$("#d").close());
 function stopTimer(){if(timer)clearInterval(timer);timer=null}
