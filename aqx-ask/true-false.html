@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>تحدي البرق AQX | اسأل العالم</title>
-<meta name="description" content="تحدي البرق AQX: أربعة مستويات وأسئلة صح أو خطأ من بنك أسئلة متجدد، مع نقاط وشرح لكل إجابة.">
+<meta name="description" content="تحدي البرق AQX: أربعة مستويات وأسئلة صح أو خطأ من بنك أسئلة متجدد، مع شرح لكل إجابة.">
 <meta name="theme-color" content="#4b1d95">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline' https://apis.google.com https://bicea.org https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com;frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https:;style-src 'unsafe-inline' https://fonts.googleapis.com;connect-src https://uwsqbpwukkbcmtedamwc.supabase.co https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https:;font-src https://fonts.gstatic.com;img-src data: https:;base-uri 'none';form-action 'none';object-src 'none'">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=Tajawal:wght@500;800&display=swap">
@@ -37,7 +37,7 @@ footer{padding:24px 0}.muted{opacity:.82;font-size:.92rem}.level-tag{color:#ffe2
 #aqxEntryAdBar{height:100%;width:0;background:linear-gradient(90deg,#ffe29a,#f0b63d);border-radius:20px}
 </style></head>
 <body>
-<header><button id="points">💎 <span id="pts">0</span> نقاطي</button><strong>AQX</strong></header>
+<header><strong>AQX</strong></header>
 <div id="adsenseWrap" style="width:100%;max-width:970px;margin:8px auto 18px;position:relative;text-align:center;overflow:hidden">
  <div style="font-size:12px;opacity:.72;margin-bottom:4px">إعلان</div>
  <ins class="adsbygoogle" style="display:block;width:100%;min-height:90px" data-ad-client="ca-pub-2824609624742379" data-ad-slot="7341224261" data-ad-format="auto" data-full-width-responsive="true"></ins>
@@ -47,12 +47,12 @@ footer{padding:24px 0}.muted{opacity:.82;font-size:.92rem}.level-tag{color:#ffe2
 <main>
 <section id="home">
 <div class="bolt" aria-hidden="true">⚡</div><h1>تحدي البرق AQX</h1>
-<p>اختر مستواك واجمع نقاطًا مع كل إجابة صحيحة.</p>
+<p>اختر مستواك واختبر معلوماتك.</p>
 <div class="row" id="lv">
-<button data-level="beginner" aria-pressed="true">🌱 مبتدئ <small>2 نقطة لكل إجابة صحيحة</small></button>
-<button data-level="intermediate" aria-pressed="false">⚡ متوسط <small>4 نقاط لكل إجابة صحيحة</small></button>
-<button data-level="advanced" aria-pressed="false">🔥 متقدم <small>7 نقاط لكل إجابة صحيحة</small></button>
-<button data-level="genius" aria-pressed="false">🧠 عبقري <small>12 نقطة لكل إجابة صحيحة</small></button>
+<button data-level="beginner" aria-pressed="true">🌱 مبتدئ</button>
+<button data-level="intermediate" aria-pressed="false">⚡ متوسط</button>
+<button data-level="advanced" aria-pressed="false">🔥 متقدم</button>
+<button data-level="genius" aria-pressed="false">🧠 عبقري</button>
 </div>
 <div class="row"><button class="gold" id="go">ابدأ التحدي</button><button id="day">تحدي اليوم</button></div>
 
@@ -68,7 +68,7 @@ footer{padding:24px 0}.muted{opacity:.82;font-size:.92rem}.level-tag{color:#ffe2
 <section id="result" hidden class="card"><div class="bolt">⚡</div><h2>انتهى التحدي</h2><div class="big" id="finalScore">0</div><p id="finalText"></p><button class="gold" id="again">تحدٍ جديد</button> <button id="share">شارك نتيجتك</button></section>
 </main>
 <footer><p class="muted">AQX ASK · المعرفة تبدأ بسؤال</p></footer>
-<dialog id="d" aria-label="نافذة النقاط"><div id="b"></div></dialog>
+
 <div id="toast" role="status"></div>
 <div id="aqxEntryAdOverlay" hidden aria-label="إعلان"><div id="aqxEntryAdSlot"></div><div id="aqxEntryAdProgress"><div id="aqxEntryAdBar"></div></div></div>
 
@@ -80,7 +80,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const tokenKey="aqx_lightning_guest_v1";
 let token=localStorage.getItem(tokenKey);
 if(!token){token=crypto.randomUUID()+crypto.randomUUID();localStorage.setItem(tokenKey,token)}
-let level="beginner",question=null,roundId=null,index=0,correct=0,earned=0,balance=0,seconds=20,timer=null,locked=false,dayMode=false;
+let level="beginner",question=null,roundId=null,index=0,correct=0,seconds=20,timer=null,locked=false,dayMode=false;
 const labels={beginner:"مبتدئ",intermediate:"متوسط",advanced:"متقدم",genius:"عبقري"};
 const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1900)};
 async function call(action,data={}){
@@ -91,112 +91,27 @@ async function call(action,data={}){
 }
 function setLevel(v){level=v;$$('#lv button').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.level===v)))}
 $$('#lv button').forEach(b=>b.addEventListener("click",()=>setLevel(b.dataset.level)));
-let gateTimer=null;
-function showAdGate(mode,onDone){
- stopGate();
- $("#b").innerHTML=
-  '<div id="adSlot" style="width:300px;min-height:250px;max-width:100%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;overflow:hidden"></div>'+
-  '<div style="height:14px;background:#ffffff30;border-radius:20px;overflow:hidden;margin:12px 0"><div id="gateProgress" style="height:100%;width:0%;background:linear-gradient(90deg,#ffe29a,#f0b63d);transition:width 1s linear"></div></div>';
- const slot=$("#adSlot");
- window.atOptions={key:"f58a7c9dcb0bff77ad7aa431c5fadd9c",format:"iframe",height:250,width:300,params:{}};
- const ad=document.createElement("script");ad.async=true;ad.dataset.cfasync="false";ad.src="https://bicea.org/22/f58a7c9dcb0bff77ad7aa431c5fadd9c";slot.appendChild(ad);
- $("#d").showModal();
- let left=15;
- gateTimer=setInterval(()=>{
-  left--;
-  $("#gateProgress").style.width=((15-left)/15*100)+"%";
-  if(left<=0){stopGate();$("#d").close();onDone();}
- },1000);
-}
-function stopGate(){if(gateTimer){clearInterval(gateTimer);gateTimer=null}}
-function openPoints(){
- call("score").then(async s=>{
-  const linkStatus=await call("transfer_status").catch(()=>({linked:false}));
-  balance=s.balance||0;$("#pts").textContent=balance;
-  const savedCode=localStorage.getItem("aqx_lightning_central_code")||"";
-  let controls='<p class="muted">تُضاف مكافأة الجولة بعد إكمال 10 أسئلة فقط.</p>';
-  if(balance>=10000){
-   controls='<div style="padding:18px 14px;margin:12px 0 18px;border:1px solid #ffe29a;border-radius:22px;background:linear-gradient(135deg,#ffffff24,#ffe29a18)"><div style="font-size:2.2rem">🎉</div><h2 style="color:#ffe29a;margin:4px 0 8px">تهانينا! وصلت إلى هدفك</h2><p>إنجاز رائع! أصبح رصيدك مؤهلًا للاستبدال. يمكنك الآن تحويل نقاطك والاستفادة منها عبر حساب AQX Points.</p><p style="margin-top:8px;font-weight:800">واصل التقدم، فكل إنجاز جديد يفتح أمامك فرصة جديدة! 🚀</p></div>';
-  }
-  if(linkStatus.linked){
-   controls+='<p>تم ربط حسابك المركزي بنجاح. الحد الأدنى لكل تحويل 10,000 نقطة.</p><button class="gold" id="automaticTransfer">تحويل الآن</button>';
-  }else if(savedCode){
-   controls+='<p>أدخل هذا الكود في حساب AQX Points لإتمام الربط الأول مرة واحدة.</p><output>'+savedCode+'</output><button class="gold" id="transferNow">استبدل الآن</button>';
-  }else if(balance>=10000){
-   controls+='<p>وصلت إلى الحد الأدنى للاستبدال.</p><button class="gold" id="makeCode">استبدل الآن</button>';
-  }else{
-   const progress=Math.max(0,Math.min(100,(balance/10000)*100));
-   controls+='<p><strong>للاستبدال يجب أن تصل إلى 10,000 نقطة</strong></p><div style="height:14px;background:#ffffff30;border-radius:20px;overflow:hidden;margin:12px 0"><div style="height:100%;width:'+progress+'%;background:linear-gradient(90deg,#ffe29a,#f0b63d);border-radius:20px;transition:width .3s"></div></div><p>'+Math.floor(progress)+'% من هدف الاستبدال</p>';
-  }
-  $("#b").innerHTML='<h2>💎 رصيد تحدي البرق</h2><div class="big">'+balance+'</div><p>إجمالي النقاط المكتسبة</p><p>عدد الإجابات: '+s.answered+' · الصحيحة: '+s.correct+'</p>'+controls+'<div id="redemptionAdWrap" style="width:100%;margin:16px auto 8px;text-align:center"><div id="redemptionAd" style="width:300px;height:250px;max-width:100%;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden"></div></div>';
-  $("#d").showModal();
-  window.atOptions={key:"f58a7c9dcb0bff77ad7aa431c5fadd9c",format:"iframe",height:250,width:300,params:{}};
-  const redemptionScript=document.createElement("script");redemptionScript.async=true;redemptionScript.dataset.cfasync="false";redemptionScript.src="https://bicea.org/22/f58a7c9dcb0bff77ad7aa431c5fadd9c";$("#redemptionAd").appendChild(redemptionScript);
-  const make=$("#makeCode");
-  if(make)make.addEventListener("click",()=>{
-   make.disabled=true;make.textContent="جارٍ تجهيز خطوة التحويل...";
-   showAdGate("subscribe",async()=>{
-    try{
-     localStorage.removeItem("aqx_lightning_issue_request");
-     const requestId=crypto.randomUUID();
-     const issued=await call("issue_code",{request_id:requestId});
-     localStorage.setItem("aqx_lightning_central_code",issued.code);
-     $("#d").close();
-     $("#b").innerHTML='<h2>🎉 تم تجهيز كود الاستبدال</h2><p>هذا كود الربط الأول. انسخه أو نزّله، ثم أدخله مرة واحدة في حساب AQX Points.</p><output id="issuedCode">'+issued.code+'</output><div class="row"><button class="gold" id="copyIssuedCode">نسخ الكود</button><button id="downloadIssuedCode">تنزيل الكود</button></div>';
-     $("#d").showModal();
-     $("#copyIssuedCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(issued.code);toast("تم نسخ الكود")}catch{toast("تعذر النسخ؛ اضغط مطولًا على الكود لنسخه")}});
-     $("#downloadIssuedCode").addEventListener("click",()=>{const blob=new Blob([issued.code],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="AQX-Lightning-Redemption-Code.txt";a.click();URL.revokeObjectURL(url);});
-    }catch(e){
-     localStorage.removeItem("aqx_lightning_issue_request");
-     $("#d").close();make.disabled=false;make.textContent="استبدل الآن";
-     toast(e.message||"تعذر إصدار الكود؛ حاول الضغط مرة أخرى");
-    }
-   });
-  });
-  const transfer=$("#transferNow");
-  if(transfer)transfer.addEventListener("click",()=>{location.href="https://id.alqurmanix.com/"});
-  const automatic=$("#automaticTransfer");
-  if(automatic)automatic.addEventListener("click",()=>{
-   automatic.disabled=true;automatic.textContent="جارٍ تجهيز الإعلان...";
-   showAdGate("transfer",async()=>{
-    try{
-     let requestId=localStorage.getItem("aqx_lightning_auto_transfer_request");
-     if(!requestId){requestId=crypto.randomUUID();localStorage.setItem("aqx_lightning_auto_transfer_request",requestId)}
-     const moved=await call("automatic_transfer",{request_id:requestId});
-     localStorage.removeItem("aqx_lightning_auto_transfer_request");
-     $("#d").close();
-     toast("تم تحويل "+moved.points_transferred+" نقطة إلى حساب AQX Points");
-     openPoints();
-    }catch(e){
-     $("#d").close();automatic.disabled=false;automatic.textContent="تحويل الآن";
-     toast(e.message==="minimum_redemption_not_reached"?"الحد الأدنى للتحويل 10,000 نقطة":e.message||"تعذر التحويل الآن");
-    }
-   });
-  });
- }).catch(()=>toast("تعذر جلب رصيد النقاط الآن"));
-}
-$("#points").addEventListener("click",openPoints);
 function stopTimer(){if(timer)clearInterval(timer);timer=null}
 function startTimer(){stopTimer();seconds=20;$("#sec").textContent=seconds;$("#ring").style.setProperty("--a","360deg");timer=setInterval(()=>{seconds--;$("#sec").textContent=seconds;$("#ring").style.setProperty("--a",(seconds/20*360)+"deg");if(seconds<=0){stopTimer();submit(false,true)}},1000)}
-function showQuestion(q){question=q;locked=false;$("#why").textContent="";$("#card").className="card";$("#q").textContent=q.prompt;$("#levelLabel").textContent="المستوى: "+labels[level];$("#n").textContent="السؤال "+(index+1)+" من 10";$("#st").textContent="النقاط: "+earned;$("#t").disabled=false;$("#f").disabled=false;$("#nx").hidden=true;startTimer()}
+function showQuestion(q){question=q;locked=false;$("#why").textContent="";$("#card").className="card";$("#q").textContent=q.prompt;$("#levelLabel").textContent="المستوى: "+labels[level];$("#n").textContent="السؤال "+(index+1)+" من 10";$("#st").textContent="";$("#t").disabled=false;$("#f").disabled=false;$("#nx").hidden=true;startTimer()}
 async function next(){
  stopTimer();$("#nx").disabled=true;
  try{
   const data=await call("next",{level});
   if(data.empty){finish(true);return}
-  roundId=data.round_id;index=Number(data.round_answered||0);correct=Number(data.round_correct||0);earned=Number(data.round_earned||0);balance=data.balance||balance;$("#pts").textContent=balance;showQuestion(data.question);
+  roundId=data.round_id;index=Number(data.round_answered||0);correct=Number(data.round_correct||0);showQuestion(data.question);
  }catch(e){toast("تعذر تحميل السؤال. حاول مرة أخرى.");$("#nx").disabled=false}
 }
 async function submit(answer,timeout=false){
  if(locked||!question)return;locked=true;stopTimer();$("#t").disabled=true;$("#f").disabled=true;
  try{
   const r=await call("answer",{question_id:question.id,round_id:roundId,answer});
-  if(r.correct){correct++;earned+=r.earned||0;$("#card").classList.add("yes");toast(r.round_completed?"اكتملت الجولة وأضيفت "+r.credited+" نقطة":"إجابة صحيحة! "+r.earned+" نقطة قيد الجولة") }else{$("#card").classList.add("no");toast(timeout?"انتهى الوقت":"إجابة غير صحيحة")}
-  balance=r.balance||balance;$("#pts").textContent=balance;if(r.round_completed){roundId=null;}$("#why").textContent=r.explanation||"";$("#st").textContent="النقاط: "+earned;$("#nx").hidden=false;$("#nx").textContent=index===9?"عرض النتيجة":"السؤال التالي";
+  if(r.correct){correct++;$("#card").classList.add("yes");toast("إجابة صحيحة")}else{$("#card").classList.add("no");toast(timeout?"انتهى الوقت":"إجابة غير صحيحة")}
+  if(r.round_completed){roundId=null;}$("#why").textContent=r.explanation||"";$("#st").textContent="";$("#nx").hidden=false;$("#nx").textContent=index===9?"عرض النتيجة":"السؤال التالي";
  }catch(e){toast(e.message==="already_answered"?"هذا السؤال سبق أن أجبته.":"تعذر تسجيل الإجابة");$("#t").disabled=false;$("#f").disabled=false;locked=false}
 }
 function finish(empty=false){
- stopTimer();$("#game").hidden=true;$("#home").hidden=true;$("#result").hidden=false;$("#finalScore").textContent=earned+" نقطة";$("#finalText").textContent=empty?"استنفدت أسئلة هذا المستوى التي لم تجب عنها. اختر مستوى آخر.":"أجبت عن "+correct+" من "+index+" إجابات بشكل صحيح. رصيدك الكلي "+balance+" نقطة.";
+ stopTimer();$("#game").hidden=true;$("#home").hidden=true;$("#result").hidden=false;$("#finalScore").textContent=correct+" / 10";$("#finalText").textContent=empty?"استنفدت أسئلة هذا المستوى التي لم تجب عنها. اختر مستوى آخر.":"أجبت عن "+correct+" من "+index+" إجابات بشكل صحيح.";
 }
 function loadLevelAd(){
  const slot=$("#levelAd");if(!slot||slot.dataset.loaded==="1")return;
@@ -206,7 +121,7 @@ function loadLevelAd(){
  ad.src="https://bicea.org/22/f58a7c9dcb0bff77ad7aa431c5fadd9c";slot.appendChild(ad);
 }
 async function start(day=false){
- dayMode=day;index=0;correct=0;earned=0;
+ dayMode=day;index=0;correct=0;
  if(day){const levels=["beginner","intermediate","advanced","genius"];level=levels[(new Date().getUTCDate()+new Date().getUTCMonth())%4];setLevel(level)}
  $("#home").hidden=true;$("#result").hidden=true;$("#game").hidden=false;loadLevelAd();await next();
 }
@@ -215,7 +130,7 @@ $("#t").addEventListener("click",()=>submit(true));$("#f").addEventListener("cli
 $("#nx").addEventListener("click",()=>{index++;if(index>=10){finish();return}next()});
 $("#back").addEventListener("click",async()=>{stopTimer();if(roundId){try{await call("abandon",{round_id:roundId})}catch{}}roundId=null;$("#game").hidden=true;$("#home").hidden=false;});
 $("#again").addEventListener("click",()=>{setLevel(level);start(false)});
-$("#share").addEventListener("click",async()=>{const text="⚡ حققت "+earned+" نقطة في تحدي البرق AQX! هل تستطيع التفوق عليّ؟";try{if(navigator.share)await navigator.share({title:"تحدي البرق AQX",text,url:location.href});else{await navigator.clipboard.writeText(text+" "+location.href);toast("تم نسخ نتيجة التحدي")}}catch{}});
+$("#share").addEventListener("click",async()=>{const text="⚡ أكملت تحدي البرق AQX! هل تستطيع التفوق عليّ؟";try{if(navigator.share)await navigator.share({title:"تحدي البرق AQX",text,url:location.href});else{await navigator.clipboard.writeText(text+" "+location.href);toast("تم نسخ نتيجة التحدي")}}catch{}});
 
 function scheduleEntryAd(){
  setTimeout(()=>{
@@ -229,6 +144,6 @@ function scheduleEntryAd(){
 }
 scheduleEntryAd();
 
-call("score").then(s=>{balance=s.balance||0;$("#pts").textContent=balance}).catch(()=>{});
+
 })();
 </script></body></html>
