@@ -65,7 +65,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const tokenKey="aqx_lightning_guest_v1";
 let token=localStorage.getItem(tokenKey);
 if(!token){token=crypto.randomUUID()+crypto.randomUUID();localStorage.setItem(tokenKey,token)}
-let level="beginner",question=null,index=0,correct=0,earned=0,balance=0,seconds=20,timer=null,locked=false,dayMode=false;
+let level="beginner",question=null,roundId=null,index=0,correct=0,earned=0,balance=0,seconds=20,timer=null,locked=false,dayMode=false;
 const labels={beginner:"مبتدئ",intermediate:"متوسط",advanced:"متقدم",genius:"عبقري"};
 const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1900)};
 async function call(action,data={}){
@@ -88,15 +88,15 @@ async function next(){
  try{
   const data=await call("next",{level});
   if(data.empty){finish(true);return}
-  balance=data.balance||balance;$("#pts").textContent=balance;showQuestion(data.question);
+  roundId=data.round_id;index=Number(data.round_answered||0);correct=0;earned=0;balance=data.balance||balance;$("#pts").textContent=balance;showQuestion(data.question);
  }catch(e){toast("تعذر تحميل السؤال. حاول مرة أخرى.");$("#nx").disabled=false}
 }
 async function submit(answer,timeout=false){
  if(locked||!question)return;locked=true;stopTimer();$("#t").disabled=true;$("#f").disabled=true;
  try{
-  const r=await call("answer",{question_id:question.id,answer});
-  if(r.correct){correct++;earned+=r.earned||0;$("#card").classList.add("yes");toast("إجابة صحيحة! +"+r.earned+" نقطة")}else{$("#card").classList.add("no");toast(timeout?"انتهى الوقت":"إجابة غير صحيحة")}
-  balance=r.balance||balance;$("#pts").textContent=balance;$("#why").textContent=r.explanation||"";$("#st").textContent="النقاط: "+earned;$("#nx").hidden=false;$("#nx").textContent=index===9?"عرض النتيجة":"السؤال التالي";
+  const r=await call("answer",{question_id:question.id,round_id:roundId,answer});
+  if(r.correct){correct++;earned+=r.earned||0;$("#card").classList.add("yes");toast(r.round_completed?"اكتملت الجولة وأضيفت "+r.credited+" نقطة":"إجابة صحيحة! "+r.earned+" نقطة قيد الجولة") }else{$("#card").classList.add("no");toast(timeout?"انتهى الوقت":"إجابة غير صحيحة")}
+  balance=r.balance||balance;$("#pts").textContent=balance;if(r.round_completed){roundId=null;}$("#why").textContent=r.explanation||"";$("#st").textContent="النقاط: "+earned;$("#nx").hidden=false;$("#nx").textContent=index===9?"عرض النتيجة":"السؤال التالي";
  }catch(e){toast(e.message==="already_answered"?"هذا السؤال سبق أن أجبته.":"تعذر تسجيل الإجابة");$("#t").disabled=false;$("#f").disabled=false;locked=false}
 }
 function finish(empty=false){
