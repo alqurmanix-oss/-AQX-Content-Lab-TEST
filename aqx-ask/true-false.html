@@ -123,25 +123,17 @@ function showAdGate(mode,onDone){
   const markInteraction=()=>{
    if(detected)return;detected=true;
    localStorage.setItem("aqx_lightning_subscribe_clicked_v1","1");
-   if(status)status.textContent="تم رصد تفاعل مع زر يوتيوب. جارٍ بدء العد التنازلي…";
+   if(status)status.textContent="تم الضغط على متابعة. جارٍ بدء العد التنازلي…";
+   const next=$("#continueSubscribe");if(next)next.remove();
    start();
   };
-  const attachFrame=()=>{
-   if(!wrap)return;
-   wrap.querySelectorAll("iframe").forEach(frame=>{
-    if(frame.dataset.aqxFocusSensor==="1")return;
-    frame.dataset.aqxFocusSensor="1";
-    frame.addEventListener("focus",markInteraction);
-   });
-  };
-  const observer=new MutationObserver(attachFrame);
-  if(wrap){observer.observe(wrap,{childList:true,subtree:true});attachFrame();}
-  window.addEventListener("message",function(e){
-   if(e.origin==="https://www.youtube.com"||e.origin==="https://www.google.com"){
-    /* لا نعتمد رسائل غير موثقة كإثبات اشتراك */
-   }
-  });
- }else start();
+  const next=document.createElement("button");
+  next.type="button";next.id="continueSubscribe";next.className="gold";
+  next.textContent="تابعت قناة AQX – متابعة";
+  next.style.cssText="display:block;margin:12px auto;padding:12px 22px";
+  next.addEventListener("click",markInteraction);
+  if(wrap)wrap.insertAdjacentElement("afterend",next);
+ }
  $("#d").showModal();
  if(subscribe&&!already){
   const api=document.createElement("script");api.src="https://apis.google.com/js/platform.js";api.async=true;api.defer=true;
