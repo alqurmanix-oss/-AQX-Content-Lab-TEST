@@ -146,7 +146,11 @@ function openPoints(){
      $("#d").showModal();
      $("#copyIssuedCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(issued.code);toast("تم نسخ الكود")}catch{toast("تعذر النسخ؛ اضغط مطولًا على الكود لنسخه")}});
      $("#downloadIssuedCode").addEventListener("click",()=>{const blob=new Blob([issued.code],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="AQX-Lightning-Redemption-Code.txt";a.click();URL.revokeObjectURL(url);});
-    }catch(e){$("#d").close();make.disabled=false;make.textContent="استبدل الآن";toast(e.message||"تعذر إصدار الكود من AQX Points")}
+    }catch(e){
+     localStorage.removeItem("aqx_lightning_issue_request");
+     $("#d").close();make.disabled=false;make.textContent="استبدل الآن";
+     toast(e.message||"تعذر إصدار الكود؛ حاول الضغط مرة أخرى");
+    }
    });
   });
   const transfer=$("#transferNow");
