@@ -97,7 +97,7 @@ function showAdGate(mode,onDone){
  const subscribe=mode==="subscribe";
  const already=localStorage.getItem("aqx_lightning_subscribe_clicked_v1")==="1";
  $("#b").innerHTML='<h2>'+(subscribe?'خطوة الاشتراك الأولى':'إعلان قصير قبل التحويل')+'</h2>'+
-  (subscribe&&!already?'<p>اضغط زر الاشتراك الرسمي لقناة AQX بالأسفل.</p><div id="aqxYoutubeSubscribe" style="min-height:72px;display:flex;justify-content:center;align-items:center;margin:12px auto"><div class="g-ytsubscribe" data-channelid="UCQ7IHWXrbRPzG0F78jsI8CA" data-layout="full" data-count="hidden"></div></div><p id="subscribeStatus" aria-live="polite">في انتظار التفاعل مع زر يوتيوب…</p>':'<p>جارٍ تجهيز التحويل…</p>')+
+  (subscribe?'<p>اشترك في قناة AQX من الزر الرسمي بالأسفل، ثم اضغط متابعة.</p><div id="aqxYoutubeSubscribe" style="min-height:90px;width:100%;display:flex;justify-content:center;align-items:center;margin:12px auto;padding:10px;background:#fff;border-radius:12px;position:relative;z-index:2"><div class="g-ytsubscribe" data-channelid="UCQ7IHWXrbRPzG0F78jsI8CA" data-layout="full" data-count="default"></div></div><p id="subscribeStatus" aria-live="polite">زر الاشتراك الرسمي لقناة AQX</p>':'<p>جارٍ تجهيز التحويل…</p>')+
   '<div id="adSlot" style="width:300px;min-height:250px;max-width:100%;margin:14px auto;display:flex;align-items:center;justify-content:center;overflow:hidden"></div>'+
   '<p id="gateHint"></p>'+
   '<div style="height:14px;background:#ffffff30;border-radius:20px;overflow:hidden;margin:12px 0"><div id="gateProgress" style="height:100%;width:0%;background:linear-gradient(90deg,#ffe29a,#f0b63d);transition:width 1s linear"></div></div>'+
@@ -135,9 +135,19 @@ function showAdGate(mode,onDone){
   if(wrap)wrap.insertAdjacentElement("afterend",next);
  }
  $("#d").showModal();
- if(subscribe&&!already){
-  const api=document.createElement("script");api.src="https://apis.google.com/js/platform.js";api.async=true;api.defer=true;
-  document.head.appendChild(api);
+ if(subscribe){
+  const renderYouTube=()=>{
+   try{
+    if(window.gapi&&gapi.ytsubscribe&&typeof gapi.ytsubscribe.go==="function")gapi.ytsubscribe.go("aqxYoutubeSubscribe");
+   }catch(e){console.warn("AQX YouTube button render:",e)}
+  };
+  if(window.gapi&&gapi.ytsubscribe){renderYouTube()}
+  else{
+   const api=document.createElement("script");
+   api.src="https://apis.google.com/js/platform.js";
+   api.async=true;api.defer=true;api.onload=renderYouTube;
+   document.head.appendChild(api);
+  }
  }
 }
 function stopGate(){if(gateTimer){clearInterval(gateTimer);gateTimer=null}}
