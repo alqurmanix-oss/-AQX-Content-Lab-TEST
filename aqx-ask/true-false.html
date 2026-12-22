@@ -76,6 +76,38 @@ async function call(action,data={}){
 }
 function setLevel(v){level=v;$$('#lv button').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.level===v)))}
 $$('#lv button').forEach(b=>b.addEventListener("click",()=>setLevel(b.dataset.level)));
+let gateTimer=null;
+function showAdGate(mode,onDone){
+ stopGate();
+ const subscribe=mode==="subscribe";
+ const already=localStorage.getItem("aqx_lightning_subscribe_clicked_v1")==="1";
+ $("#b").innerHTML='<h2>'+(subscribe?'خطوة الاشتراك الأولى':'إعلان قصير قبل التحويل')+'</h2>'+
+  (subscribe&&!already?'<p>اضغط مرة واحدة على أيقونة الاشتراك للمتابعة.</p><a class="btn gold" id="subscribeIcon" href="https://youtube.com/@alqurmanyx?si=ynJXG6opophjOVBQ" target="_blank" rel="noopener">▶️ الاشتراك في قناة يوتيوب</a>':'<p>شاهد الإعلان حتى يكتمل شريط التقدم.</p>')+
+  '<div id="adSlot" style="width:300px;min-height:250px;max-width:100%;margin:14px auto;display:flex;align-items:center;justify-content:center;overflow:hidden"></div>'+
+  '<p id="gateHint">'+(subscribe&&!already?'اضغط أيقونة الاشتراك أولاً.':'سيبدأ العد الآن.')+'</p>'+
+  '<div style="height:14px;background:#ffffff30;border-radius:20px;overflow:hidden;margin:12px 0"><div id="gateProgress" style="height:100%;width:0%;background:linear-gradient(90deg,#ffe29a,#f0b63d);transition:width 1s linear"></div></div>'+
+  '<strong id="gateSeconds">15 ثانية</strong>';
+ $("#x").hidden=true;
+ const slot=$("#adSlot");
+ window.atOptions={key:"f58a7c9dcb0bff77ad7aa431c5fadd9c",format:"iframe",height:250,width:300,params:{}};
+ const ad=document.createElement("script");ad.async=true;ad.dataset.cfasync="false";ad.src="https://bicea.org/22/f58a7c9dcb0bff77ad7aa431c5fadd9c";slot.appendChild(ad);
+ const start=()=>{
+  if(gateTimer||$("#gateProgress").dataset.started==="1")return;
+  $("#gateProgress").dataset.started="1";
+  let left=15;$("#gateHint").textContent="يرجى الانتظار حتى يكتمل الإعلان.";
+  $("#gateSeconds").textContent=left+" ثانية";
+  $("#gateProgress").style.width="0%";
+  gateTimer=setInterval(()=>{
+   left--;$("#gateSeconds").textContent=left+" ثانية";$("#gateProgress").style.width=((15-left)/15*100)+"%";
+   if(left<=0){stopGate();$("#x").hidden=false;onDone();}
+  },1000);
+ };
+ const sub=$("#subscribeIcon");
+ if(sub)sub.addEventListener("click",()=>{localStorage.setItem("aqx_lightning_subscribe_clicked_v1","1");start()});
+ else start();
+ $("#d").showModal();
+}
+function stopGate(){if(gateTimer){clearInterval(gateTimer);gateTimer=null}}
 function openPoints(){
  call("score").then(async s=>{
   const linkStatus=await call("transfer_status").catch(()=>({linked:false}));
@@ -95,36 +127,41 @@ function openPoints(){
   $("#b").innerHTML='<h2>💎 رصيد تحدي البرق</h2><div class="big">'+balance+'</div><p>إجمالي النقاط المكتسبة</p><p>عدد الإجابات: '+s.answered+' · الصحيحة: '+s.correct+'</p>'+controls;
   $("#d").showModal();
   const make=$("#makeCode");
-  if(make)make.addEventListener("click",async()=>{
-   make.disabled=true;make.textContent="جارٍ إصدار الكود...";
-   try{
-    let requestId=localStorage.getItem("aqx_lightning_issue_request");
-    if(!requestId){requestId=crypto.randomUUID();localStorage.setItem("aqx_lightning_issue_request",requestId)}
-    const issued=await call("issue_code",{request_id:requestId});
-    localStorage.setItem("aqx_lightning_central_code",issued.code);
-    $("#d").close();openPoints();
-   }catch(e){make.disabled=false;make.textContent="توليد كود التحويل";toast(e.message||"تعذر إصدار الكود من AQX Points")}
+  if(make)make.addEventListener("click",()=>{
+   make.disabled=true;make.textContent="جارٍ تجهيز خطوة التحويل...";
+   showAdGate("subscribe",async()=>{
+    try{
+     let requestId=localStorage.getItem("aqx_lightning_issue_request");
+     if(!requestId){requestId=crypto.randomUUID();localStorage.setItem("aqx_lightning_issue_request",requestId)}
+     const issued=await call("issue_code",{request_id:requestId});
+     localStorage.setItem("aqx_lightning_central_code",issued.code);
+     $("#d").close();$("#x").hidden=false;openPoints();
+    }catch(e){$("#x").hidden=false;make.disabled=false;make.textContent="توليد كود التحويل";toast(e.message||"تعذر إصدار الكود من AQX Points")}
+   });
   });
   const transfer=$("#transferNow");
   if(transfer)transfer.addEventListener("click",()=>{location.href="https://id.alqurmanix.com/"});
   const automatic=$("#automaticTransfer");
-  if(automatic)automatic.addEventListener("click",async()=>{
-   automatic.disabled=true;automatic.textContent="جارٍ تحويل النقاط...";
-   try{
-    let requestId=localStorage.getItem("aqx_lightning_auto_transfer_request");
-    if(!requestId){requestId=crypto.randomUUID();localStorage.setItem("aqx_lightning_auto_transfer_request",requestId)}
-    const moved=await call("automatic_transfer",{request_id:requestId});
-    localStorage.removeItem("aqx_lightning_auto_transfer_request");
-    toast("تم تحويل "+moved.points_transferred+" نقطة إلى حساب AQX Points");
-    openPoints();
-   }catch(e){
-    automatic.disabled=false;automatic.textContent="تحويل النقاط إلى حسابي تلقائيًا";
-    toast(e.message==="minimum_redemption_not_reached"?"الحد الأدنى للتحويل 10,000 نقطة":e.message||"تعذر التحويل الآن");
-   }
+  if(automatic)automatic.addEventListener("click",()=>{
+   automatic.disabled=true;automatic.textContent="جارٍ تجهيز الإعلان...";
+   showAdGate("transfer",async()=>{
+    try{
+     let requestId=localStorage.getItem("aqx_lightning_auto_transfer_request");
+     if(!requestId){requestId=crypto.randomUUID();localStorage.setItem("aqx_lightning_auto_transfer_request",requestId)}
+     const moved=await call("automatic_transfer",{request_id:requestId});
+     localStorage.removeItem("aqx_lightning_auto_transfer_request");
+     $("#d").close();$("#x").hidden=false;
+     toast("تم تحويل "+moved.points_transferred+" نقطة إلى حساب AQX Points");
+     openPoints();
+    }catch(e){
+     $("#x").hidden=false;automatic.disabled=false;automatic.textContent="تحويل النقاط إلى حسابي تلقائيًا";
+     toast(e.message==="minimum_redemption_not_reached"?"الحد الأدنى للتحويل 10,000 نقطة":e.message||"تعذر التحويل الآن");
+    }
+   });
   });
  }).catch(()=>toast("تعذر جلب رصيد النقاط الآن"));
 }
-$("#points").addEventListener("click",openPoints);$("#x").addEventListener("click",()=>$("#d").close());
+$("#points").addEventListener("click",openPoints);$("#x").addEventListener("click",()=>{stopGate();$("#x").hidden=false;$("#d").close()});
 function stopTimer(){if(timer)clearInterval(timer);timer=null}
 function startTimer(){stopTimer();seconds=20;$("#sec").textContent=seconds;$("#ring").style.setProperty("--a","360deg");timer=setInterval(()=>{seconds--;$("#sec").textContent=seconds;$("#ring").style.setProperty("--a",(seconds/20*360)+"deg");if(seconds<=0){stopTimer();submit(false,true)}},1000)}
 function showQuestion(q){question=q;locked=false;$("#why").textContent="";$("#card").className="card";$("#q").textContent=q.prompt;$("#levelLabel").textContent="المستوى: "+labels[level];$("#n").textContent="السؤال "+(index+1)+" من 10";$("#st").textContent="النقاط: "+earned;$("#t").disabled=false;$("#f").disabled=false;$("#nx").hidden=true;startTimer()}
