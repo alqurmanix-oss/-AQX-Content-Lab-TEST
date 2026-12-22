@@ -94,11 +94,9 @@ $$('#lv button').forEach(b=>b.addEventListener("click",()=>setLevel(b.dataset.le
 let gateTimer=null;
 function showAdGate(mode,onDone){
  stopGate();
- $("#b").innerHTML='<h2>إعلان قصير قبل التحويل</h2>'+
-  '<p>يرجى الانتظار حتى انتهاء مدة الإعلان.</p>'+
-  '<div id="adSlot" style="width:300px;min-height:250px;max-width:100%;margin:14px auto;display:flex;align-items:center;justify-content:center;overflow:hidden"></div>'+
-  '<div style="height:14px;background:#ffffff30;border-radius:20px;overflow:hidden;margin:12px 0"><div id="gateProgress" style="height:100%;width:0%;background:linear-gradient(90deg,#ffe29a,#f0b63d);transition:width 1s linear"></div></div>'+
-  '<strong id="gateSeconds">15 ثانية</strong>';
+ $("#b").innerHTML=
+  '<div id="adSlot" style="width:300px;min-height:250px;max-width:100%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;overflow:hidden"></div>'+
+  '<div style="height:14px;background:#ffffff30;border-radius:20px;overflow:hidden;margin:12px 0"><div id="gateProgress" style="height:100%;width:0%;background:linear-gradient(90deg,#ffe29a,#f0b63d);transition:width 1s linear"></div></div>';
  const slot=$("#adSlot");
  window.atOptions={key:"f58a7c9dcb0bff77ad7aa431c5fadd9c",format:"iframe",height:250,width:300,params:{}};
  const ad=document.createElement("script");ad.async=true;ad.dataset.cfasync="false";ad.src="https://bicea.org/22/f58a7c9dcb0bff77ad7aa431c5fadd9c";slot.appendChild(ad);
@@ -106,7 +104,6 @@ function showAdGate(mode,onDone){
  let left=15;
  gateTimer=setInterval(()=>{
   left--;
-  $("#gateSeconds").textContent=left+" ثانية";
   $("#gateProgress").style.width=((15-left)/15*100)+"%";
   if(left<=0){stopGate();$("#d").close();onDone();}
  },1000);
