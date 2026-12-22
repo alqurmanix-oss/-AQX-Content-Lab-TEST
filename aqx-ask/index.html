@@ -160,7 +160,7 @@ function _0x4e94(_0x457039,_0x4cacb5){_0x457039=_0x457039-(0xaa7+0x35a*0x2+0x556
 const SB_URL='https://uwsqbpwukkbcmtedamwc.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV3c3FicHd1a2tiY210ZWRhbXdjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4NTE4MzgsImV4cCI6MjExMzQyNzgzOH0.lUOuap6lx9zby9pvzOXdvdUQSnhubtTAbBVcwZUUTdo',SB_FN='https://uwsqbpwukkbcmtedamwc.supabase.co/functions/v1/ask-world-engine';
 const $=s=>document.querySelector(s),store={get(k,d){try{return JSON.parse(localStorage[k])??d}catch{return d}},set(k,v){try{localStorage[k]=JSON.stringify(v)}catch{}}};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-const guestToken=store.get('aqx_guest_token',uid()+uid()+uid());store.set('aqx_guest_token',guestToken);let myActorHash='';crypto.subtle.digest('SHA-256',new TextEncoder().encode(guestToken)).then(h=>{myActorHash=Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,'0')).join('');if(current)show(current,true)}).catch(()=>{});
+const guestToken=store.get('aqx_guest_token',uid()+uid()+uid());store.set('aqx_guest_token',guestToken);window.aqxCapsuleConfig={url:SB_URL,key:SB_KEY,guestToken};let myActorHash='';crypto.subtle.digest('SHA-256',new TextEncoder().encode(guestToken)).then(h=>{myActorHash=Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,'0')).join('');if(current)show(current,true)}).catch(()=>{});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const me=store.get('aqx_me',{u:uid(),name:'',av:0});store.set('aqx_me',me);
 const AV=['🦊','🐼','🦁','🐱','🦉','🐬','🦄','🐝','🌸','🚀','🌙','⭐','🍀','🔥','💎','🎨'],CATS=['علوم','تقنية','حياة','دين وفكر','صحة','مال وأعمال','فنون','رياضة','تعليم','تاريخ','جغرافيا','بيئة','فضاء','قانون','سفر','طعام','متنوع'];
@@ -398,20 +398,21 @@ async function share(url,text){try{if(navigator.share)await navigator.share({tit
 function invite(id,a){const q=state().Q.find(x=>x.id==id);if(!q)return;const lead={'تحدي الذكاء':'🧠 تقدر تحلها؟','ملف غموض':'🕵️ محتاجين عقلك يفك اللغز','مختبر الآراء':'⚖️ إنت مع ولا ضد؟','السؤال الجماعي':'🤝 ضيف معلومتك للملف','هل تعرف؟':'👀 أراهنك متعرفش دي'}[q.kind]||'✨ سؤال مستني رأيك';share(site()+'#q/'+id,a?`💬 ${a.name} قال رأيه في «${q.title}». توافقه ولا عندك أقوى؟`:`${lead}\n«${q.title}»\n${q.name} بيسأل، وإجابتك ممكن تكون الأفضل 🏆`)}
 const TOOLS=[['🔊','الصوت',()=>$('#mute').click()],['🤲','دعاء',showFounderContent],['✨','اسأل',()=>ask()],['🎲','المولّد',gen],['🧭','سؤال عشوائي',rnd],['🔥','تحدي اليوم',()=>show(today.id)],['📲','شارك المنصة',()=>share(site(),'🌍 تعال اسأل العالم! سؤالك ممكن يبقى اكتشاف للكل')],['🔍','بحث',()=>{close();$('#find').scrollIntoView({block:'center'});$('#find').focus()}],['🎨','ألوان',()=>document.body.classList.toggle('sun')],['🏠','AQX الرئيسية',()=>location.href='https://www.alqurmanix.com']];
 $('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-label="${t[1]}" title="${t[1]}">${t[0]}</button>`).join('');
-/* كبسولة عائمة تظهر تلقائياً عند حلول موعد الرسالة */
+/* الأيقونة العائمة مستقلة عن أيقونة الإنشاء الأصلية، وتقرأ حالة الكبسولات المركزية */
 const aqxCapsuleButton=document.createElement('button');
 aqxCapsuleButton.id='aqx-time-capsule-float';aqxCapsuleButton.type='button';
 aqxCapsuleButton.setAttribute('aria-label','كبسولة زمن جاهزة للفتح');
 aqxCapsuleButton.innerHTML='<span class="aqx-cap-orbit"></span><span class="aqx-cap-icon">⏳</span><span class="aqx-cap-dot"></span>';
 aqxCapsuleButton.title='وصلتك رسالة من الماضي';document.body.appendChild(aqxCapsuleButton);
-function aqxCheckCapsules(){const due=get('cap').filter(x=>Number(x.t)<=Date.now()&&!x.opened);aqxCapsuleButton.classList.toggle('is-visible',due.length>0);aqxCapsuleButton.dataset.count=String(due.length);aqxCapsuleButton.setAttribute('aria-label',due.length+' كبسولة زمن جاهزة للفتح')}
-aqxCapsuleButton.addEventListener('click',()=>{
- const L=get('cap'),due=L.filter(x=>Number(x.t)<=Date.now()&&!x.opened);if(!due.length){aqxCheckCapsules();return}
- M('<div class="aqx-cap-reveal"><div class="aqx-cap-burst">✦</div><div class="aqx-cap-open-icon">⏳</div><div class="aqx-cap-eyebrow">وصلتك رسالة من الماضي</div><h2>لحظة انتظرتها… وصلت</h2>'+due.map(x=>'<article class="aqx-cap-letter"><small>كُتبت في '+new Date(x.created||x.t).toLocaleDateString('ar-EG')+'</small><p>'+esc(x.x)+'</p></article>').join('')+'<button class="main" id="aqx-cap-close">احتفظ بهذه اللحظة ❤️</button></div>');
- save('cap',L.map(x=>due.includes(x)?{...x,opened:true}:x));aqxCapsuleButton.classList.remove('is-visible');
- on('#aqx-cap-close',()=>{document.querySelector('.modal')?.classList.remove('open');aqxCheckCapsules()});
-});
-aqxCheckCapsules();setInterval(aqxCheckCapsules,15000);
+function aqxCheckCapsules(){
+ const due=(window.aqxCapsuleItems||[]).filter(x=>Number(x.t)<=Date.now()&&!x.opened);
+ aqxCapsuleButton.classList.toggle('is-visible',due.length>0);
+ aqxCapsuleButton.dataset.count=String(due.length);
+ aqxCapsuleButton.setAttribute('aria-label',due.length+' كبسولة زمن جاهزة للفتح');
+}
+aqxCapsuleButton.addEventListener('click',()=>{if(window.aqxOpenDueCapsules)window.aqxOpenDueCapsules();});
+window.aqxCheckCapsules=aqxCheckCapsules;
+setInterval(aqxCheckCapsules,15000);
 $('#fab').onclick=()=>{$('#dial').classList.toggle('open');say('أدواتك يا جميل')};
 $('#back').onclick=()=>{say('راجعين');if($('#modal').classList.contains('open')){trail.pop();const p=trail.pop();p?show(p):close()}else if(history.length>1)history.back();else location.href='https://www.alqurmanix.com'};
 document.addEventListener('click',async e=>{const art=e.target.closest('[data-art]');if(art){const h=store.get('aqx_hit',{});h[art.dataset.art]=(h[art.dataset.art]||0)+1;store.set('aqx_hit',h)}
@@ -496,7 +497,60 @@ invite=(id,a)=>{const S=state(),q=S.Q.find(x=>x.id==id);if(!q)return;const n=S.A
 /* عشر أدوات مستقلة */
 const save=(k,v)=>store.set('aqx_'+k,v),get=k=>store.get('aqx_'+k,[]),M=h=>openModal(`<div style="text-align:center">${h}</div>`);
 const sound=TOOLS[0],duaT=TOOLS[1];
-const capsule=()=>{const L=get('cap'),now=Date.now();M('<div class="aqx-cap-modal"><div class="big">⏳</div><h2>كبسولة الزمن</h2><p>رسائل تركتها لنفسك… تنتظر لحظتها.</p>'+L.map(c=>`<div class="ans">${now>=c.t?'<b>✨ حان وقت فتحها</b><br>'+esc(c.x):'🔒 رسالة محفوظة — تُفتح '+new Date(c.t).toLocaleDateString('ar-EG')}</div>`).join('')+'<textarea id="g" placeholder="اكتب رسالة إلى نفسك في المستقبل"></textarea><div class="aqx-cap-dates"><button data-d="1">بعد يوم</button><button data-d="7">بعد أسبوع</button><button data-d="30">بعد شهر</button></div></div>');document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const x=$('#g').value.trim();if(!x)return;save('cap',[...L,{x,t:Date.now()+Number(b.dataset.d)*864e5,created:Date.now(),opened:false}]);capsule();aqxCheckCapsules()})};
+const aqxCapsuleEndpoint=(window.aqxCapsuleConfig?.url||'https://uwsqbpwukkbcmtedamwc.supabase.co')+'/functions/v1/aqx-time-capsules';
+const aqxCapsuleItems=window.aqxCapsuleItems=[];
+const aqxCapsuleRequest=async(method,body)=>{
+ const cfg=window.aqxCapsuleConfig||{};
+ if(!cfg.key||!cfg.guestToken)throw new Error('تعذر تجهيز هوية صاحب الكبسولة');
+ const headers={apikey:cfg.key,'x-aqx-guest-token':cfg.guestToken};
+ if(body)headers['Content-Type']='application/json';
+ const response=await fetch(aqxCapsuleEndpoint,{method,headers,body:body?JSON.stringify(body):undefined,cache:'no-store'});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.error||'تعذر الاتصال بخدمة كبسولة الزمن');
+ return data;
+};
+const aqxCapsuleRefresh=async()=>{
+ const data=await aqxCapsuleRequest('GET');
+ window.aqxCapsuleItems=(data.items||[]).map(x=>({id:x.id,x:x.message,t:Date.parse(x.opens_at),created:Date.parse(x.created_at),opened:!!x.opened_at}));
+ window.aqxCheckCapsules?.();
+ return window.aqxCapsuleItems;
+};
+const aqxMigrateLocalCapsules=async()=>{
+ let pending=get('cap');
+ for(const old of pending.slice()){
+  const removeLegacy=()=>{const now=get('cap');const i=now.findIndex(x=>x.x===old.x&&x.t===old.t&&x.created===old.created);if(i>=0){now.splice(i,1);save('cap',now)}};
+  if(old.opened){removeLegacy();continue}
+  try{await aqxCapsuleRequest('POST',{action:'create',message:old.x,opens_at:new Date(Number(old.t)).toISOString()});removeLegacy()}
+  catch(error){console.warn('AQX capsule migration pending',error);break}
+ }
+};
+const aqxCapsuleReady=(async()=>{try{await aqxMigrateLocalCapsules();await aqxCapsuleRefresh()}catch(error){console.error(error);toast('تعذر تحميل كبسولات الزمن من الخادم')}})();
+window.aqxOpenDueCapsules=async()=>{
+ try{
+  const list=await aqxCapsuleRefresh();
+  const due=list.filter(x=>x.t<=Date.now()&&!x.opened);
+  if(!due.length){toast('لا توجد كبسولة حان موعدها بعد');return}
+  const opened=[];
+  for(const item of due){
+   try{const result=await aqxCapsuleRequest('POST',{action:'open',id:item.id});if(result.item)opened.push(result.item)}
+   catch(error){console.warn('Capsule open failed',error)}
+  }
+  await aqxCapsuleRefresh();
+  if(!opened.length){toast('تعذر فتح الكبسولة الآن، حاول مرة أخرى');return}
+  M('<div class="aqx-cap-reveal"><div class="aqx-cap-burst">✦</div><div class="aqx-cap-open-icon">⏳</div><div class="aqx-cap-eyebrow">وصلتك رسالة من الماضي</div><h2>لحظة انتظرتها… وصلت</h2>'+opened.map(x=>'<article class="aqx-cap-letter"><small>كُتبت في '+new Date(x.created_at).toLocaleDateString('ar-EG')+'</small><p>'+esc(x.message)+'</p></article>').join('')+'<button class="main" id="aqx-cap-close">احتفظ بهذه اللحظة ❤️</button></div>');
+  on('#aqx-cap-close',()=>{document.querySelector('.modal')?.classList.remove('open');window.aqxCheckCapsules?.()});
+ }catch(error){console.error(error);toast('تعذر الاتصال بكبسولة الزمن؛ حاول مرة أخرى')}
+};
+const capsule=async()=>{
+ try{await aqxCapsuleReady}catch{}
+ const L=window.aqxCapsuleItems||[],now=Date.now();
+ M('<div class="aqx-cap-modal"><div class="big">⏳</div><h2>كبسولة الزمن</h2><p>رسائل تركتها لنفسك… تنتظر لحظتها.</p>'+L.map(c=>`<div class="ans">${now>=c.t?'<b>✨ حان وقت فتحها</b><br>'+esc(c.x):'🔒 رسالة محفوظة — تُفتح '+new Date(c.t).toLocaleDateString('ar-EG')}</div>`).join('')+'<textarea id="g" maxlength="10000" placeholder="اكتب رسالة إلى نفسك في المستقبل"></textarea><div class="aqx-cap-dates"><button data-d="1">بعد يوم</button><button data-d="7">بعد أسبوع</button><button data-d="30">بعد شهر</button></div></div>');
+ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{
+  const message=$('#g').value.trim();if(!message)return toast('اكتب رسالتك أولاً');
+  try{await aqxCapsuleRequest('POST',{action:'create',message,opens_at:new Date(Date.now()+Number(b.dataset.d)*864e5).toISOString()});await aqxCapsuleRefresh();capsule();toast('تم حفظ كبسولتك في حسابك المركزي ❤️')}
+  catch(error){console.error(error);toast('لم يتم حفظ الكبسولة؛ تحقق من الاتصال وحاول مجدداً')}
+ });
+};
 const wheel=()=>{M('<h2>🎡 عجلة الفضول</h2><div class="big" id="w" style="transition:rotate 2s cubic-bezier(.1,.8,.2,1)">🎡</div><h3 id="r">لف العجلة وخد مهمتك</h3><button class="main" id="sp">لف</button>');let d=0;on('#sp',()=>{d+=1440;$('#w').style.rotate=d+'deg';setTimeout(()=>{if($('#r'))say2('#r',pick(['اسأل شخصاً كبيراً عن درس تعلمه','اقرأ عن بلد لا تعرفه','علّم أحداً معلومة اليوم','اكتب ثلاثة أشياء تشكر عليها','جرّب تشرح فكرة صعبة بجملة']))},2000)})};
 const calm=()=>M('<h2>🧘 دقيقة صفاء</h2><p>شهيق مع اتساع الدائرة وزفير مع انكماشها</p><div class="orb"></div><p>فكّر: ما الشيء الذي أدهشك هذا الأسبوع؟</p>');
 const rank=()=>{const n=ev.filter(e=>(e.type=='q'||e.type=='a')&&e.data.u==me.u).length,r=['🌱 مستكشف','🔎 باحث','🧠 مفكر','👑 حكيم'],l=Math.min(3,n/5|0);M(`<h2>🏅 جواز المعرفة</h2><div class="big">${r[l].split(' ')[0]}</div><h3>${r[l]}</h3><p>مساهماتك: ${n}</p><div class="chips">${r.map((x,i)=>`<button class="${i<=l?'on':''}">${x}</button>`).join('')}</div>`)};
