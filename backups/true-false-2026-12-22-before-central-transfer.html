@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تحدي البرق AQX | اسأل العالم</title>
+<meta name="description" content="تحدي البرق AQX: أربعة مستويات وأسئلة صح أو خطأ من بنك أسئلة متجدد، مع نقاط وشرح لكل إجابة.">
+<meta name="theme-color" content="#4b1d95">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline' https://fonts.googleapis.com;connect-src https://uwsqbpwukkbcmtedamwc.supabase.co;font-src https://fonts.gstatic.com;img-src data:;base-uri 'none';form-action 'none';object-src 'none'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=Tajawal:wght@500;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{font:500 17px/1.7 Tajawal,Tahoma,sans-serif;color:#fff;min-height:100vh;background:radial-gradient(circle at 15% 10%,#8b3fd6,transparent 50%),radial-gradient(circle at 90% 90%,#08917f,transparent 50%),#27307f fixed;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+header,main,footer{max-width:640px;margin:auto;text-align:center}header{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+h1,h2{font-family:'Reem Kufi',Tahoma;line-height:1.4}h1{font-size:clamp(2.3rem,10vw,4rem);color:#ffe29a;text-shadow:0 0 30px #ffc94d99}
+.bolt{font-size:6rem;display:inline-block;filter:drop-shadow(0 0 28px #ffd978);animation:z 2.4s infinite}@keyframes z{50%{transform:scale(1.12) rotate(-6deg)}}
+button,.btn{font:800 1.05rem Tajawal,Tahoma;color:#fff;background:#ffffff1f;border:1px solid #ffe29a88;border-radius:18px;padding:13px 20px;cursor:pointer;text-decoration:none;display:inline-flex;gap:8px;align-items:center;justify-content:center;transition:.2s}
+button:hover{transform:translateY(-3px);box-shadow:0 10px 30px #ffd9784d}button:focus-visible{outline:3px solid #fff}
+.gold,[aria-pressed=true]{background:linear-gradient(135deg,#fff0b8,#f0b63d);color:#321260}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}#lv button{flex-direction:column;gap:0}
+.card{background:linear-gradient(160deg,#ffffff2b,#ffffff0d);border:2px solid #ffe29a;border-radius:32px;padding:28px 18px;margin:14px 0;min-height:240px;box-shadow:0 25px 60px #12104a80}
+.yes{border-color:#5dffb0;box-shadow:0 0 50px #5dffb080}.no{border-color:#ff7b9c;box-shadow:0 0 50px #ff7b9c80;animation:s .4s}@keyframes s{25%{transform:translateX(10px)}75%{transform:translateX(-10px)}}
+#ring{--a:360deg;width:74px;height:74px;margin:auto;border-radius:50%;background:conic-gradient(#ffd978 var(--a),#fff2 0);display:grid;place-items:center}#sec{width:60px;height:60px;border-radius:50%;background:#35267f;display:grid;place-items:center;font-weight:800}
+#q{font-size:clamp(1.4rem,5.5vw,2rem);margin:18px 0}#t,#f{font-size:1.7rem;padding:22px;color:#fff}#t{background:linear-gradient(135deg,#12b981,#047857)}#f{background:linear-gradient(135deg,#f4517a,#a6134b)}
+dialog{margin:auto;width:min(94vw,420px);max-height:92vh;overflow:auto;color:#fff;text-align:center;padding:22px;border:2px solid #ffe29a;border-radius:30px;background:radial-gradient(circle at top,#9a4ce6,transparent 60%),linear-gradient(160deg,#3b2390,#0b6670);box-shadow:0 0 80px #ffd97866}
+dialog[open]{animation:p .45s cubic-bezier(.2,1.4,.4,1)}@keyframes p{from{opacity:0;transform:scale(.7) rotateX(25deg)}}dialog::backdrop{background:#2a1a6bcc;backdrop-filter:blur(8px)}
+#b>*{margin:8px 4px}.big{font-size:3.4rem;font-weight:800;color:#ffe29a}progress{width:100%;accent-color:#ffd978}
+output{display:block;font:800 1.2rem monospace;direction:ltr;padding:14px;border:2px dashed #ffe29a;border-radius:14px;user-select:all}
+#toast{position:fixed;bottom:-80px;left:50%;transform:translateX(-50%);background:#fff;color:#321260;padding:10px 22px;border-radius:30px;transition:.3s;z-index:5}#toast.on{bottom:30px}
+footer{padding:24px 0}.muted{opacity:.82;font-size:.92rem}.level-tag{color:#ffe29a;font-weight:800}
+@media(max-width:420px){button,.btn{padding:11px 12px;font-size:.98rem}.card{padding:22px 14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<header><button id="points">💎 <span id="pts">0</span> نقاطي</button><strong>AQX</strong></header>
+<main>
+<section id="home">
+<div class="bolt" aria-hidden="true">⚡</div><h1>تحدي البرق AQX</h1>
+<p>أربعة مستويات. أسئلة لا تتكرر عليك بعد الإجابة.</p>
+<div class="row" id="lv">
+<button data-level="beginner" aria-pressed="true">🌱 مبتدئ <small>نقطتان للإجابة الصحيحة</small></button>
+<button data-level="intermediate" aria-pressed="false">⚡ متوسط <small>4 نقاط للإجابة الصحيحة</small></button>
+<button data-level="advanced" aria-pressed="false">🔥 متقدم <small>7 نقاط للإجابة الصحيحة</small></button>
+<button data-level="genius" aria-pressed="false">🧠 عبقري <small>12 نقطة للإجابة الصحيحة</small></button>
+</div>
+<div class="row"><button class="gold" id="go">ابدأ التحدي</button><button id="day">تحدي اليوم</button></div>
+<p class="muted">كل مستوى له مخزن مستقل من الأسئلة، ويتم سحب سؤال عشوائي لم تجب عنه من قبل.</p>
+</section>
+<section id="game" hidden>
+<div class="row"><span id="n"></span><span id="st"></span></div>
+<div id="ring"><div id="sec">20</div></div>
+<div class="card" id="card"><div class="level-tag" id="levelLabel"></div><h2 id="q"></h2><p id="why" aria-live="polite"></p></div>
+<div class="row"><button id="t">✔ صح</button><button id="f">✖ خطأ</button></div>
+<button class="gold" id="nx" hidden>السؤال التالي</button> <button id="back">خروج</button>
+</section>
+<section id="result" hidden class="card"><div class="bolt">⚡</div><h2>انتهى التحدي</h2><div class="big" id="finalScore">0</div><p id="finalText"></p><button class="gold" id="again">تحدٍ جديد</button> <button id="share">شارك نتيجتك</button></section>
+</main>
+<footer><p class="muted">AQX ASK · المعرفة تبدأ بسؤال</p></footer>
+<dialog id="d" aria-label="نافذة النقاط"><div id="b"></div><button id="x">إغلاق</button></dialog>
+<div id="toast" role="status"></div>
+<script>
+(()=>{
+const API="https://uwsqbpwukkbcmtedamwc.supabase.co/functions/v1/aqx-lightning-challenge";
+const KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV3c3NxYnB3dWtrYmNtdGVkYW13YyIsInJvbGUiOiJhbm9uIiwiaWF0IjoxNzk3ODUxODM4LCJleHAiOjIxMTM0Mjc4Mzh9.lUOuap6lx9zby9pvzOXdvdUQSnhubtTAbBVcwZUUTdo";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const tokenKey="aqx_lightning_guest_v1";
+let token=localStorage.getItem(tokenKey);
+if(!token){token=crypto.randomUUID()+crypto.randomUUID();localStorage.setItem(tokenKey,token)}
+let level="beginner",question=null,index=0,correct=0,earned=0,balance=0,seconds=20,timer=null,locked=false,dayMode=false;
+const labels={beginner:"مبتدئ",intermediate:"متوسط",advanced:"متقدم",genius:"عبقري"};
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1900)};
+async function call(action,data={}){
+ const r=await fetch(API,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({action,guest_token:token,...data}),cache:"no-store"});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok||j.ok===false)throw new Error(j.error||"تعذر الاتصال");
+ return j;
+}
+function setLevel(v){level=v;$$('#lv button').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.level===v)))}
+$$('#lv button').forEach(b=>b.addEventListener("click",()=>setLevel(b.dataset.level)));
+function openPoints(){
+ call("score").then(s=>{balance=s.balance||0;$("#pts").textContent=balance;$("#b").innerHTML='<h2>💎 رصيد تحدي البرق</h2><div class="big">'+balance+'</div><p>نقاط مكتسبة من إجاباتك الصحيحة</p><p>عدد الإجابات: '+s.answered+' · الصحيحة: '+s.correct+'</p><p class="muted">هذا رصيد التحدي داخل اللعبة، وليس رصيد حساب AQX Points الموحد بعد.</p>' ;$("#d").showModal()}).catch(()=>toast("تعذر جلب رصيد النقاط الآن"));
+}
+$("#points").addEventListener("click",openPoints);$("#x").addEventListener("click",()=>$("#d").close());
+function stopTimer(){if(timer)clearInterval(timer);timer=null}
+function startTimer(){stopTimer();seconds=20;$("#sec").textContent=seconds;$("#ring").style.setProperty("--a","360deg");timer=setInterval(()=>{seconds--;$("#sec").textContent=seconds;$("#ring").style.setProperty("--a",(seconds/20*360)+"deg");if(seconds<=0){stopTimer();submit(false,true)}},1000)}
+function showQuestion(q){question=q;locked=false;$("#why").textContent="";$("#card").className="card";$("#q").textContent=q.prompt;$("#levelLabel").textContent="المستوى: "+labels[level];$("#n").textContent="السؤال "+(index+1)+" من 10";$("#st").textContent="النقاط: "+earned;$("#t").disabled=false;$("#f").disabled=false;$("#nx").hidden=true;startTimer()}
+async function next(){
+ stopTimer();$("#nx").disabled=true;
+ try{
+  const data=await call("next",{level});
+  if(data.empty){finish(true);return}
+  balance=data.balance||balance;$("#pts").textContent=balance;showQuestion(data.question);
+ }catch(e){toast("تعذر تحميل السؤال. حاول مرة أخرى.");$("#nx").disabled=false}
+}
+async function submit(answer,timeout=false){
+ if(locked||!question)return;locked=true;stopTimer();$("#t").disabled=true;$("#f").disabled=true;
+ try{
+  const r=await call("answer",{question_id:question.id,answer});
+  if(r.correct){correct++;earned+=r.earned||0;$("#card").classList.add("yes");toast("إجابة صحيحة! +"+r.earned+" نقطة")}else{$("#card").classList.add("no");toast(timeout?"انتهى الوقت":"إجابة غير صحيحة")}
+  balance=r.balance||balance;$("#pts").textContent=balance;$("#why").textContent=r.explanation||"";$("#st").textContent="النقاط: "+earned;$("#nx").hidden=false;$("#nx").textContent=index===9?"عرض النتيجة":"السؤال التالي";
+ }catch(e){toast(e.message==="already_answered"?"هذا السؤال سبق أن أجبته.":"تعذر تسجيل الإجابة");$("#t").disabled=false;$("#f").disabled=false;locked=false}
+}
+function finish(empty=false){
+ stopTimer();$("#game").hidden=true;$("#home").hidden=true;$("#result").hidden=false;$("#finalScore").textContent=earned+" نقطة";$("#finalText").textContent=empty?"استنفدت أسئلة هذا المستوى التي لم تجب عنها. اختر مستوى آخر.":"أجبت عن "+correct+" من "+index+" إجابات بشكل صحيح. رصيدك الكلي "+balance+" نقطة.";
+}
+async function start(day=false){
+ dayMode=day;index=0;correct=0;earned=0;
+ if(day){const levels=["beginner","intermediate","advanced","genius"];level=levels[(new Date().getUTCDate()+new Date().getUTCMonth())%4];setLevel(level)}
+ $("#home").hidden=true;$("#result").hidden=true;$("#game").hidden=false;await next();
+}
+$("#go").addEventListener("click",()=>start(false));$("#day").addEventListener("click",()=>start(true));
+$("#t").addEventListener("click",()=>submit(true));$("#f").addEventListener("click",()=>submit(false));
+$("#nx").addEventListener("click",()=>{index++;if(index>=10){finish();return}next()});
+$("#back").addEventListener("click",()=>{stopTimer();$("#game").hidden=true;$("#home").hidden=false});
+$("#again").addEventListener("click",()=>{setLevel(level);start(false)});
+$("#share").addEventListener("click",async()=>{const text="⚡ حققت "+earned+" نقطة في تحدي البرق AQX! هل تستطيع التفوق عليّ؟";try{if(navigator.share)await navigator.share({title:"تحدي البرق AQX",text,url:location.href});else{await navigator.clipboard.writeText(text+" "+location.href);toast("تم نسخ نتيجة التحدي")}}catch{}});
+call("score").then(s=>{balance=s.balance||0;$("#pts").textContent=balance}).catch(()=>{});
+})();
+</script></body></html>
