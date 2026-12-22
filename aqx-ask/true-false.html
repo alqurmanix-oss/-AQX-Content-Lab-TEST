@@ -29,7 +29,7 @@ output{display:block;font:800 1.2rem monospace;direction:ltr;padding:14px;border
 footer{padding:24px 0}.muted{opacity:.82;font-size:.92rem}.level-tag{color:#ffe29a;font-weight:800}
 @media(max-width:420px){button,.btn{padding:11px 12px;font-size:.98rem}.card{padding:22px 14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head>
+\n#aqxEntryAdOverlay{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;background:rgba(22,18,58,.48);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);text-align:center;opacity:1;transition:opacity .35s}\n#aqxEntryAdOverlay[hidden]{display:none!important}\n#aqxEntryAdSlot{width:160px;height:600px;max-width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}\n#aqxEntryAdProgress{width:160px;max-width:100%;height:10px;margin-top:12px;background:#ffffff70;border-radius:20px;overflow:hidden}\n#aqxEntryAdBar{height:100%;width:0;background:linear-gradient(90deg,#ffe29a,#f0b63d);border-radius:20px}\n</style></head>
 <body>
 <header><button id="points">💎 <span id="pts">0</span> نقاطي</button><strong>AQX</strong></header>
 <div id="adsenseWrap" style="width:calc(100% + 32px);max-width:970px;margin:8px auto 18px;position:relative;left:0;right:0;text-align:center">
@@ -63,7 +63,7 @@ footer{padding:24px 0}.muted{opacity:.82;font-size:.92rem}.level-tag{color:#ffe2
 </main>
 <footer><p class="muted">AQX ASK · المعرفة تبدأ بسؤال</p></footer>
 <dialog id="d" aria-label="نافذة النقاط"><div id="b"></div><button id="x">إغلاق</button></dialog>
-<div id="toast" role="status"></div>
+<div id="toast" role="status"></div>\n<div id="aqxEntryAdOverlay" hidden aria-label="إعلان"><div id="aqxEntryAdSlot"></div><div id="aqxEntryAdProgress"><div id="aqxEntryAdBar"></div></div></div>\n
 <script>
 (()=>{
 const API="https://uwsqbpwukkbcmtedamwc.supabase.co/functions/v1/aqx-lightning-challenge";
@@ -211,6 +211,6 @@ $("#nx").addEventListener("click",()=>{index++;if(index>=10){finish();return}nex
 $("#back").addEventListener("click",async()=>{stopTimer();if(roundId){try{await call("abandon",{round_id:roundId})}catch{}}roundId=null;$("#game").hidden=true;$("#home").hidden=false;});
 $("#again").addEventListener("click",()=>{setLevel(level);start(false)});
 $("#share").addEventListener("click",async()=>{const text="⚡ حققت "+earned+" نقطة في تحدي البرق AQX! هل تستطيع التفوق عليّ؟";try{if(navigator.share)await navigator.share({title:"تحدي البرق AQX",text,url:location.href});else{await navigator.clipboard.writeText(text+" "+location.href);toast("تم نسخ نتيجة التحدي")}}catch{}});
-call("score").then(s=>{balance=s.balance||0;$("#pts").textContent=balance}).catch(()=>{});
+\nfunction scheduleEntryAd(){\n setTimeout(()=>{\n  const overlay=$("#aqxEntryAdOverlay"),slot=$("#aqxEntryAdSlot"),bar=$("#aqxEntryAdBar");\n  if(!overlay||!slot||!bar)return;\n  overlay.hidden=false;\n  window.atOptions={key:"097900bd5f386c087f290f6b85e97612",format:"iframe",height:600,width:160,params:{}};\n  const ad=document.createElement("script");ad.async=true;ad.dataset.cfasync="false";ad.src="https://bicea.org/22/097900bd5f386c087f290f6b85e97612";slot.appendChild(ad);\n  let elapsed=0;const timer=setInterval(()=>{elapsed++;bar.style.width=(elapsed/15*100)+"%";if(elapsed>=15){clearInterval(timer);overlay.style.opacity="0";setTimeout(()=>overlay.remove(),380)}},1000);\n },5000);\n}\nscheduleEntryAd();\n\ncall("score").then(s=>{balance=s.balance||0;$("#pts").textContent=balance}).catch(()=>{});
 })();
 </script></body></html>
