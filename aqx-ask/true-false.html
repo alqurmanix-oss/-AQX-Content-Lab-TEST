@@ -38,12 +38,30 @@ footer{padding:24px 0}.muted{opacity:.82;font-size:.92rem}.level-tag{color:#ffe2
 </style></head>
 <body>
 <header><strong>AQX</strong></header>
-<div id="adsenseWrap" style="width:100%;max-width:970px;margin:8px auto 18px;position:relative;text-align:center;overflow:hidden">
+<div id="adsenseWrap" style="position:absolute;top:-10000px;left:0;width:100%;max-width:970px;margin:0 auto;text-align:center;visibility:hidden;overflow:hidden;height:0">
  <div style="font-size:12px;opacity:.72;margin-bottom:4px">إعلان</div>
- <ins class="adsbygoogle" style="display:block;width:100%;min-height:90px" data-ad-client="ca-pub-2824609624742379" data-ad-slot="7341224261" data-ad-format="auto" data-full-width-responsive="true"></ins>
+ <ins id="aqxAdUnit" class="adsbygoogle" style="display:block;width:100%;min-height:90px" data-ad-client="ca-pub-2824609624742379" data-ad-slot="7341224261" data-ad-format="auto" data-full-width-responsive="true"></ins>
 </div>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2824609624742379" crossorigin="anonymous"></script>
-<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>
+(function(){
+ const wrap=document.getElementById('adsenseWrap'),unit=document.getElementById('aqxAdUnit');
+ if(!wrap||!unit)return;
+ function update(){
+  if(unit.getAttribute('data-ad-status')==='filled'){
+   wrap.style.position='relative';wrap.style.top='auto';wrap.style.left='auto';
+   wrap.style.visibility='visible';wrap.style.height='auto';wrap.style.margin='8px auto 18px';
+  }else{
+   wrap.style.position='absolute';wrap.style.top='-10000px';wrap.style.left='0';
+   wrap.style.visibility='hidden';wrap.style.height='0';wrap.style.margin='0 auto';
+  }
+ }
+ new MutationObserver(update).observe(unit,{attributes:true,attributeFilter:['data-ad-status']});
+ update();
+ try{(adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}
+ setTimeout(update,1000);setTimeout(update,3000);setTimeout(update,7000);
+})();
+</script>
 <main>
 <section id="home">
 <div class="bolt" aria-hidden="true">⚡</div><h1>تحدي البرق AQX</h1>
