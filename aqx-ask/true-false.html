@@ -132,8 +132,11 @@ function openPoints(){
    const progress=Math.max(0,Math.min(100,(balance/10000)*100));
    controls+='<p><strong>للاستبدال يجب أن تصل إلى 10,000 نقطة</strong></p><div style="height:14px;background:#ffffff30;border-radius:20px;overflow:hidden;margin:12px 0"><div style="height:100%;width:'+progress+'%;background:linear-gradient(90deg,#ffe29a,#f0b63d);border-radius:20px;transition:width .3s"></div></div><p>'+Math.floor(progress)+'% من هدف الاستبدال</p>';
   }
-  $("#b").innerHTML='<h2>💎 رصيد تحدي البرق</h2><div class="big">'+balance+'</div><p>إجمالي النقاط المكتسبة</p><p>عدد الإجابات: '+s.answered+' · الصحيحة: '+s.correct+'</p>'+controls;
+  $("#b").innerHTML='<h2>💎 رصيد تحدي البرق</h2><div class="big">'+balance+'</div><p>إجمالي النقاط المكتسبة</p><p>عدد الإجابات: '+s.answered+' · الصحيحة: '+s.correct+'</p>'+controls+'<div id="redemptionAdWrap" style="width:100%;margin:16px auto 8px;text-align:center"><div id="redemptionAd" style="width:300px;height:250px;max-width:100%;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden"></div><div style="height:9px;width:100%;margin:10px auto;background:#ffffff35;border-radius:20px;overflow:hidden"><div id="redemptionAdBar" style="height:100%;width:0;background:linear-gradient(90deg,#ffe29a,#f0b63d)"></div></div></div>';
   $("#d").showModal();
+  window.atOptions={key:"f58a7c9dcb0bff77ad7aa431c5fadd9c",format:"iframe",height:250,width:300,params:{}};
+  const redemptionScript=document.createElement("script");redemptionScript.async=true;redemptionScript.dataset.cfasync="false";redemptionScript.src="https://bicea.org/22/f58a7c9dcb0bff77ad7aa431c5fadd9c";$("#redemptionAd").appendChild(redemptionScript);
+  let redemptionElapsed=0;const redemptionTimer=setInterval(()=>{redemptionElapsed++;$("#redemptionAdBar").style.width=(redemptionElapsed/15*100)+"%";if(redemptionElapsed>=15){clearInterval(redemptionTimer);$("#redemptionAdWrap").remove()}},1000);
   const make=$("#makeCode");
   if(make)make.addEventListener("click",()=>{
    make.disabled=true;make.textContent="جارٍ تجهيز خطوة التحويل...";
