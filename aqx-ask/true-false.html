@@ -115,7 +115,7 @@ async function next(){
  try{
   const data=await call("next",{level});
   if(data.empty){finish(true);return}
-  roundId=data.round_id;index=Number(data.round_answered||0);correct=0;earned=0;balance=data.balance||balance;$("#pts").textContent=balance;showQuestion(data.question);
+  roundId=data.round_id;index=Number(data.round_answered||0);correct=Number(data.round_correct||0);earned=Number(data.round_earned||0);balance=data.balance||balance;$("#pts").textContent=balance;showQuestion(data.question);
  }catch(e){toast("تعذر تحميل السؤال. حاول مرة أخرى.");$("#nx").disabled=false}
 }
 async function submit(answer,timeout=false){
