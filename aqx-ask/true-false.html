@@ -68,7 +68,7 @@ footer{padding:24px 0}.muted{opacity:.82;font-size:.92rem}.level-tag{color:#ffe2
 <section id="result" hidden class="card"><div class="bolt">⚡</div><h2>انتهى التحدي</h2><div class="big" id="finalScore">0</div><p id="finalText"></p><button class="gold" id="again">تحدٍ جديد</button> <button id="share">شارك نتيجتك</button></section>
 </main>
 <footer><p class="muted">AQX ASK · المعرفة تبدأ بسؤال</p></footer>
-<dialog id="d" aria-label="نافذة النقاط"><div id="b"></div><button id="x">إغلاق</button></dialog>
+<dialog id="d" aria-label="نافذة النقاط"><div id="b"></div></dialog>
 <div id="toast" role="status"></div>
 <div id="aqxEntryAdOverlay" hidden aria-label="إعلان"><div id="aqxEntryAdSlot"></div><div id="aqxEntryAdProgress"><div id="aqxEntryAdBar"></div></div></div>
 
@@ -97,12 +97,12 @@ function showAdGate(mode,onDone){
  const subscribe=mode==="subscribe";
  const already=localStorage.getItem("aqx_lightning_subscribe_clicked_v1")==="1";
  $("#b").innerHTML='<h2>'+(subscribe?'خطوة الاشتراك الأولى':'إعلان قصير قبل التحويل')+'</h2>'+
-  (subscribe&&!already?'<p>اضغط زر الاشتراك الرسمي لقناة AQX بالأسفل. سنرصد تفاعل التركيز مع إطار يوتيوب.</p><div id="aqxYoutubeSubscribe" style="min-height:72px;display:flex;justify-content:center;align-items:center;margin:12px auto"><div class="g-ytsubscribe" data-channelid="UCQ7IHWXrbRPzG0F78jsI8CA" data-layout="full" data-count="hidden"></div></div><p id="subscribeStatus" aria-live="polite">في انتظار الضغط على زر يوتيوب…</p>':'<p>شاهد الإعلان حتى يكتمل شريط التقدم.</p>')+
+  (subscribe&&!already?'<p>اضغط زر الاشتراك الرسمي لقناة AQX بالأسفل.</p><div id="aqxYoutubeSubscribe" style="min-height:72px;display:flex;justify-content:center;align-items:center;margin:12px auto"><div class="g-ytsubscribe" data-channelid="UCQ7IHWXrbRPzG0F78jsI8CA" data-layout="full" data-count="hidden"></div></div><p id="subscribeStatus" aria-live="polite">في انتظار التفاعل مع زر يوتيوب…</p>':'<p>جارٍ تجهيز التحويل…</p>')+
   '<div id="adSlot" style="width:300px;min-height:250px;max-width:100%;margin:14px auto;display:flex;align-items:center;justify-content:center;overflow:hidden"></div>'+
-  '<p id="gateHint">'+(subscribe&&!already?'اضغط أيقونة الاشتراك أولاً.':'سيبدأ العد الآن.')+'</p>'+
+  '<p id="gateHint"></p>'+
   '<div style="height:14px;background:#ffffff30;border-radius:20px;overflow:hidden;margin:12px 0"><div id="gateProgress" style="height:100%;width:0%;background:linear-gradient(90deg,#ffe29a,#f0b63d);transition:width 1s linear"></div></div>'+
   '<strong id="gateSeconds">15 ثانية</strong>';
- $("#x").hidden=true;
+ 
  const slot=$("#adSlot");
  window.atOptions={key:"f58a7c9dcb0bff77ad7aa431c5fadd9c",format:"iframe",height:250,width:300,params:{}};
  const ad=document.createElement("script");ad.async=true;ad.dataset.cfasync="false";ad.src="https://bicea.org/22/f58a7c9dcb0bff77ad7aa431c5fadd9c";slot.appendChild(ad);
@@ -114,7 +114,7 @@ function showAdGate(mode,onDone){
   $("#gateProgress").style.width="0%";
   gateTimer=setInterval(()=>{
    left--;$("#gateSeconds").textContent=left+" ثانية";$("#gateProgress").style.width=((15-left)/15*100)+"%";
-   if(left<=0){stopGate();$("#x").hidden=false;onDone();}
+   if(left<=0){stopGate();$("#d").close();onDone();}
   },1000);
  };
  if(subscribe&&!already){
@@ -159,7 +159,7 @@ function openPoints(){
    controls='<div style="padding:18px 14px;margin:12px 0 18px;border:1px solid #ffe29a;border-radius:22px;background:linear-gradient(135deg,#ffffff24,#ffe29a18)"><div style="font-size:2.2rem">🎉</div><h2 style="color:#ffe29a;margin:4px 0 8px">تهانينا! وصلت إلى هدفك</h2><p>إنجاز رائع! أصبح رصيدك مؤهلًا للاستبدال. يمكنك الآن تحويل نقاطك والاستفادة منها عبر حساب AQX Points.</p><p style="margin-top:8px;font-weight:800">واصل التقدم، فكل إنجاز جديد يفتح أمامك فرصة جديدة! 🚀</p></div>';
   }
   if(linkStatus.linked){
-   controls+='<p>تم ربط حسابك المركزي بنجاح. الحد الأدنى لكل تحويل 10,000 نقطة.</p><button class="gold" id="automaticTransfer">استبدل الآن</button>';
+   controls+='<p>تم ربط حسابك المركزي بنجاح. الحد الأدنى لكل تحويل 10,000 نقطة.</p><button class="gold" id="automaticTransfer">تحويل الآن</button>';
   }else if(savedCode){
    controls+='<p>أدخل هذا الكود في حساب AQX Points لإتمام الربط الأول مرة واحدة.</p><output>'+savedCode+'</output><button class="gold" id="transferNow">استبدل الآن</button>';
   }else if(balance>=10000){
@@ -181,8 +181,12 @@ function openPoints(){
      if(!requestId){requestId=crypto.randomUUID();localStorage.setItem("aqx_lightning_issue_request",requestId)}
      const issued=await call("issue_code",{request_id:requestId});
      localStorage.setItem("aqx_lightning_central_code",issued.code);
-     $("#d").close();$("#x").hidden=false;openPoints();
-    }catch(e){$("#x").hidden=false;make.disabled=false;make.textContent="استبدل الآن";toast(e.message||"تعذر إصدار الكود من AQX Points")}
+     $("#d").close();
+     $("#b").innerHTML='<h2>🎉 تم تجهيز كود الاستبدال</h2><p>هذا كود الربط الأول. انسخه أو نزّله، ثم أدخله مرة واحدة في حساب AQX Points.</p><output id="issuedCode">'+issued.code+'</output><div class="row"><button class="gold" id="copyIssuedCode">نسخ الكود</button><button id="downloadIssuedCode">تنزيل الكود</button></div>';
+     $("#d").showModal();
+     $("#copyIssuedCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(issued.code);toast("تم نسخ الكود")}catch{toast("تعذر النسخ؛ اضغط مطولًا على الكود لنسخه")}});
+     $("#downloadIssuedCode").addEventListener("click",()=>{const blob=new Blob([issued.code],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="AQX-Lightning-Redemption-Code.txt";a.click();URL.revokeObjectURL(url);});
+    }catch(e){$("#d").close();make.disabled=false;make.textContent="استبدل الآن";toast(e.message||"تعذر إصدار الكود من AQX Points")}
    });
   });
   const transfer=$("#transferNow");
@@ -196,18 +200,18 @@ function openPoints(){
      if(!requestId){requestId=crypto.randomUUID();localStorage.setItem("aqx_lightning_auto_transfer_request",requestId)}
      const moved=await call("automatic_transfer",{request_id:requestId});
      localStorage.removeItem("aqx_lightning_auto_transfer_request");
-     $("#d").close();$("#x").hidden=false;
+     $("#d").close();
      toast("تم تحويل "+moved.points_transferred+" نقطة إلى حساب AQX Points");
      openPoints();
     }catch(e){
-     $("#x").hidden=false;automatic.disabled=false;automatic.textContent="تحويل النقاط إلى حسابي تلقائيًا";
+     $("#d").close();automatic.disabled=false;automatic.textContent="تحويل الآن";
      toast(e.message==="minimum_redemption_not_reached"?"الحد الأدنى للتحويل 10,000 نقطة":e.message||"تعذر التحويل الآن");
     }
    });
   });
  }).catch(()=>toast("تعذر جلب رصيد النقاط الآن"));
 }
-$("#points").addEventListener("click",openPoints);$("#x").addEventListener("click",()=>{stopGate();$("#x").hidden=false;$("#d").close()});
+$("#points").addEventListener("click",openPoints);
 function stopTimer(){if(timer)clearInterval(timer);timer=null}
 function startTimer(){stopTimer();seconds=20;$("#sec").textContent=seconds;$("#ring").style.setProperty("--a","360deg");timer=setInterval(()=>{seconds--;$("#sec").textContent=seconds;$("#ring").style.setProperty("--a",(seconds/20*360)+"deg");if(seconds<=0){stopTimer();submit(false,true)}},1000)}
 function showQuestion(q){question=q;locked=false;$("#why").textContent="";$("#card").className="card";$("#q").textContent=q.prompt;$("#levelLabel").textContent="المستوى: "+labels[level];$("#n").textContent="السؤال "+(index+1)+" من 10";$("#st").textContent="النقاط: "+earned;$("#t").disabled=false;$("#f").disabled=false;$("#nx").hidden=true;startTimer()}
