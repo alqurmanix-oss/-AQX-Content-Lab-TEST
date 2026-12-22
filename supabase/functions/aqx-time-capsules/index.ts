@@ -39,11 +39,13 @@ Deno.serve(async (req: Request) => {
     const ownerFilter = userId
       ? { owner_user_id: userId, guest_owner_hash: null }
       : { owner_user_id: null, guest_owner_hash: guestHash };
+    const scopeOwner = (query: any) => userId
+      ? query.eq("owner_user_id", userId).is("guest_owner_hash", null)
+      : query.is("owner_user_id", null).eq("guest_owner_hash", guestHash);
 
     if (req.method === "GET") {
-      const { data, error } = await admin.from("aqx_time_capsules")
-        .select("id,message,opens_at,created_at,opened_at")
-        .match(ownerFilter)
+      const { data, error } = await scopeOwner(admin.from("aqx_time_capsules")
+        .select("id,message,opens_at,created_at,opened_at"))
         .is("opened_at", null)
         .order("opens_at", { ascending: true })
         .limit(100);
@@ -70,10 +72,9 @@ Deno.serve(async (req: Request) => {
       if (body.action === "open") {
         const id = String(body.id || "");
         if (!/^[0-9a-f-]{36}$/i.test(id)) return json({ error: "invalid_id" }, 400);
-        const { data, error } = await admin.from("aqx_time_capsules")
-          .update({ opened_at: new Date().toISOString() })
+        const { data, error } = await scopeOwner(admin.from("aqx_time_capsules")
+          .update({ opened_at: new Date().toISOString() }))
           .eq("id", id)
-          .match(ownerFilter)
           .is("opened_at", null)
           .lte("opens_at", new Date().toISOString())
           .select("id,message,opens_at,created_at,opened_at")
