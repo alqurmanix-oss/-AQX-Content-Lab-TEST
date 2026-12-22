@@ -137,8 +137,8 @@ function openPoints(){
    make.disabled=true;make.textContent="جارٍ تجهيز خطوة التحويل...";
    showAdGate("subscribe",async()=>{
     try{
-     let requestId=localStorage.getItem("aqx_lightning_issue_request");
-     if(!requestId){requestId=crypto.randomUUID();localStorage.setItem("aqx_lightning_issue_request",requestId)}
+     localStorage.removeItem("aqx_lightning_issue_request");
+     const requestId=crypto.randomUUID();
      const issued=await call("issue_code",{request_id:requestId});
      localStorage.setItem("aqx_lightning_central_code",issued.code);
      $("#d").close();
