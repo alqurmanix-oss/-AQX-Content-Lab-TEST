@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3edff">
+<meta name="description" content="مساحة هادئة تمنحك دقيقة لنفسك — دقيقة صفاء من AQX.">
+<title>دقيقة صفاء | AQX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#29164d;--purple:#7550c9;--pink:#e98bbd;--cyan:#83dce4;--gold:#e9c879}
+*{box-sizing:border-box}
+html{min-height:100%;background:#f5f0ff}
+body{margin:0;min-height:100vh;min-height:100svh;overflow-x:hidden;font-family:Tajawal,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 50% 38%,#fff 0,#f7f0ff 40%,#e9f8fa 100%);display:flex;flex-direction:column}
+body:before,body:after{content:"";position:fixed;width:42vmax;height:42vmax;border-radius:50%;filter:blur(75px);opacity:.35;pointer-events:none;z-index:0}
+body:before{background:#e8b8e8;top:-25vmax;right:-18vmax}
+body:after{background:#9de5e8;bottom:-28vmax;left:-18vmax}
+header,main,footer{position:relative;z-index:1}
+header{width:min(100%,1000px);margin:auto;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font:700 1.25rem 'Reem Kufi',sans-serif;letter-spacing:.5px;color:#6544ad;text-decoration:none}
+.brand span{color:#d47db3}
+.back{display:inline-flex;align-items:center;gap:8px;padding:10px 17px;border:1px solid #ded1f4;border-radius:30px;background:#ffffffb8;color:#5c438e;text-decoration:none;font-weight:800;box-shadow:0 7px 22px #6b4ba514;transition:.2s}
+.back:hover{transform:translateY(-2px);background:#fff}
+main{width:min(100%,760px);margin:auto;padding:22px 20px 42px;text-align:center;display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:30px;background:#fff9;border:1px solid #e8dcf5;color:#8866b2;font-size:.9rem;font-weight:800;letter-spacing:.4px}
+.spark{width:7px;height:7px;border-radius:50%;background:#d98ab9;box-shadow:0 0 12px #d98ab9}
+h1{font:700 clamp(2.4rem,8vw,4.3rem)/1.25 'Reem Kufi',sans-serif;margin:17px 0 5px;color:#51358c}
+.intro{font-size:clamp(1rem,3vw,1.2rem);color:#786a91;margin:0;line-height:1.9}
+.scene{width:min(78vw,340px);aspect-ratio:1;position:relative;margin:24px auto 12px;display:grid;place-items:center}
+.halo,.halo:before,.halo:after{position:absolute;inset:8%;border-radius:50%;border:1px solid #b9a2e566;content:""}
+.halo{animation:orbit 24s linear infinite}
+.halo:before{inset:10%;border-color:#a6dce080;transform:rotate(55deg) scaleX(1.18)}
+.halo:after{inset:19%;border-color:#e6b6d780;transform:rotate(-55deg) scaleX(1.2)}
+.orb{width:48%;aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 32% 25%,#fff 0,#e7dcff 13%,#b9a2ef 42%,#8868cc 70%,#6246a4 100%);box-shadow:0 0 28px #a98ce866,0 0 75px #a98ce844,inset -15px -18px 30px #50358a55,inset 8px 8px 22px #ffffffb8;transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
+.orb:before{content:"";position:absolute;inset:-13px;border-radius:50%;border:1px solid #fff9;box-shadow:0 0 20px #c9b6ed88}
+.orb:after{content:"";position:absolute;width:9px;height:9px;top:19%;left:25%;border-radius:50%;background:#fff;filter:blur(1px);box-shadow:0 0 14px 5px #fff}
+.orb span{font:700 clamp(1.1rem,4vw,1.6rem) 'Reem Kufi',sans-serif;color:#fff;text-shadow:0 2px 12px #49307888}
+.scene.breathe-in .orb{transform:scale(1.23)}
+.scene.breathe-out .orb{transform:scale(.83)}
+.scene.rest .orb{transform:scale(1)}
+.phase{font:700 clamp(1.5rem,5vw,2.1rem) 'Reem Kufi',sans-serif;color:#64489c;min-height:2.1em;margin-top:4px}
+.hint{color:#9184a6;margin:0 0 14px;font-size:.98rem}
+.timer{font:700 1.1rem 'Reem Kufi',sans-serif;color:#a28bbf;font-variant-numeric:tabular-nums;letter-spacing:2px}
+.progress{width:min(260px,75vw);height:5px;border-radius:8px;background:#e8def4;overflow:hidden;margin:13px auto 22px}
+.progress i{display:block;width:0;height:100%;border-radius:8px;background:linear-gradient(90deg,#8d70d1,#e5a2c7,#8bd5dc);transition:width .4s linear}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+button{font:800 1rem Tajawal,sans-serif;border:0;cursor:pointer;border-radius:30px;padding:13px 26px;transition:transform .2s,box-shadow .2s}
+button:hover{transform:translateY(-2px)}
+button:focus-visible,a:focus-visible{outline:3px solid #bd8bd1;outline-offset:4px}
+.primary{color:white;background:linear-gradient(110deg,#7050b8,#a66fbd 55%,#d58bb7);box-shadow:0 10px 25px #8e67bd44;min-width:180px}
+.secondary{color:#765c9b;background:#fff9;border:1px solid #e4d8f0}
+.note{max-width:460px;margin:25px auto 0;padding:13px 18px;border-radius:18px;background:#ffffff80;border:1px solid #eee4f5;color:#8a7c9d;font-size:.9rem;line-height:1.8}
+footer{text-align:center;padding:16px 20px 24px;color:#aa9cb9;font-size:.82rem}
+footer b{color:#8566b5}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="./index.html" aria-label="AQX اسأل العالم">AQX <span>✦</span></a>
+<a class="back" href="./index.html">↩ العودة إلى اسأل العالم</a>
+</header>
+<main>
+<div class="eyebrow"><i class="spark"></i> مساحة صغيرة لنفسك</div>
+<h1>دقيقة صفاء</h1>
+<p class="intro">اترك ضجيج العالم قليلًا… وامنح نفسك لحظة تستحقها.</p>
+<div class="scene" id="scene" aria-hidden="true">
+<div class="halo"></div>
+<div class="orb" id="orb"><span>سلام</span></div>
+</div>
+<div class="phase" id="phase" aria-live="polite">استعد للحظة هدوء</div>
+<p class="hint" id="hint">لا شيء مطلوب منك… فقط كن هنا.</p>
+<div class="timer" id="timer">01:00</div>
+<div class="progress" aria-label="تقدم الدقيقة"><i id="progress"></i></div>
+<div class="actions">
+<button class="primary" id="start">ابدأ دقيقة الصفاء</button>
+<button class="secondary" id="reset" hidden>ابدأ من جديد</button>
+</div>
+<p class="note" id="note">تنفّس بهدوء دون إجبار. خذ الشهيق والزفير بالقدر المريح لك، ويمكنك التوقف في أي وقت.</p>
+</main>
+<footer>لحظة هدوء… من <b>AQX</b> إليك</footer>
+<script>
+(()=>{
+ const scene=document.getElementById('scene'),phase=document.getElementById('phase'),hint=document.getElementById('hint'),timer=document.getElementById('timer'),progress=document.getElementById('progress'),start=document.getElementById('start'),reset=document.getElementById('reset'),note=document.getElementById('note');
+ const total=60;let elapsed=0,interval=null,active=false;
+ const stages=[
+  {name:'شهيق هادئ',hint:'اترك الدائرة تتسع… وخذ شهيقًا مريحًا',duration:4,cls:'breathe-in'},
+  {name:'زفير ببطء',hint:'دع الدائرة تنكمش… وأخرج الهواء برفق',duration:6,cls:'breathe-out'}
+ ];
+ function render(){
+  timer.textContent='00:'+String(total-elapsed).padStart(2,'0');
+  progress.style.width=(elapsed/total*100)+'%';
+ }
+ function finish(){
+  clearInterval(interval);interval=null;active=false;scene.className='scene rest';phase.textContent='أحسنت… عدت إلى لحظتك';hint.textContent='خذ معك هذا الهدوء، وارجع إلى يومك برفق.';timer.textContent='01:00';progress.style.width='100%';start.hidden=true;reset.hidden=false;note.textContent='تذكّر: يمكنك دائمًا أن تمنح نفسك لحظة هدوء جديدة.';
+ }
+ function tick(){
+  if(elapsed>=total){finish();return}
+  const cycle=elapsed%10,stage=cycle<4?stages[0]:stages[1];
+  scene.className='scene '+stage.cls;phase.textContent=stage.name;hint.textContent=stage.hint;
+  elapsed++;render();
+ }
+ function begin(){
+  if(active)return;clearInterval(interval);elapsed=0;active=true;start.hidden=true;reset.hidden=true;note.textContent='اتبع إيقاع الدائرة… بهدوء ومن دون استعجال.';tick();interval=setInterval(tick,1000);
+ }
+ function restart(){clearInterval(interval);interval=null;elapsed=0;active=false;scene.className='scene rest';phase.textContent='استعد للحظة هدوء';hint.textContent='لا شيء مطلوب منك… فقط كن هنا.';timer.textContent='01:00';progress.style.width='0%';start.hidden=false;reset.hidden=true;start.textContent='ابدأ دقيقة الصفاء';note.textContent='تنفّس بهدوء دون إجبار. خذ الشهيق والزفير بالقدر المريح لك، ويمكنك التوقف في أي وقت.'}
+ start.addEventListener('click',begin);reset.addEventListener('click',restart);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&active){clearInterval(interval);interval=null;active=false;start.hidden=false;start.textContent='متابعة دقيقة الصفاء';note.textContent='توقفت الجلسة مؤقتًا عند مغادرة الصفحة.';start.onclick=null;start.addEventListener('click',resume,{once:true})}});
+ function resume(){if(active)return;active=true;start.hidden=true;note.textContent='أكمل على راحتك…';interval=setInterval(tick,1000)}
+})();
+</script>
+</body>
+</html>
