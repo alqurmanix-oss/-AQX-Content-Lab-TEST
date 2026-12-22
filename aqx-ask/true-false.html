@@ -77,12 +77,15 @@ async function call(action,data={}){
 function setLevel(v){level=v;$$('#lv button').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.level===v)))}
 $$('#lv button').forEach(b=>b.addEventListener("click",()=>setLevel(b.dataset.level)));
 function openPoints(){
- call("score").then(s=>{
+ call("score").then(async s=>{
+  const linkStatus=await call("transfer_status").catch(()=>({linked:false}));
   balance=s.balance||0;$("#pts").textContent=balance;
   const savedCode=localStorage.getItem("aqx_lightning_central_code")||"";
   let controls='<p class="muted">تُضاف مكافأة الجولة بعد إكمال 10 أسئلة فقط.</p>';
-  if(savedCode){
-   controls+='<p>تم إصدار كود التحويل بالفعل. احتفظ به ثم انتقل لحساب AQX الموحد.</p><output>'+savedCode+'</output><button class="gold" id="transferNow">تحويل النقاط إلى حسابي</button>';
+  if(linkStatus.linked){
+   controls+='<p>تم ربط حسابك المركزي بنجاح. الحد الأدنى لكل تحويل 10,000 نقطة.</p><button class="gold" id="automaticTransfer">تحويل النقاط إلى حسابي تلقائيًا</button>';
+  }else if(savedCode){
+   controls+='<p>أدخل هذا الكود في حساب AQX Points لإتمام الربط الأول مرة واحدة.</p><output>'+savedCode+'</output><button class="gold" id="transferNow">فتح حساب AQX Points لإدخال الكود</button>';
   }else if(balance>=10000){
    controls+='<p>وصلت إلى الحد الأدنى للاستبدال.</p><button class="gold" id="makeCode">توليد كود التحويل</button>';
   }else{
@@ -104,6 +107,21 @@ function openPoints(){
   });
   const transfer=$("#transferNow");
   if(transfer)transfer.addEventListener("click",()=>{location.href="https://id.alqurmanix.com/"});
+  const automatic=$("#automaticTransfer");
+  if(automatic)automatic.addEventListener("click",async()=>{
+   automatic.disabled=true;automatic.textContent="جارٍ تحويل النقاط...";
+   try{
+    let requestId=localStorage.getItem("aqx_lightning_auto_transfer_request");
+    if(!requestId){requestId=crypto.randomUUID();localStorage.setItem("aqx_lightning_auto_transfer_request",requestId)}
+    const moved=await call("automatic_transfer",{request_id:requestId});
+    localStorage.removeItem("aqx_lightning_auto_transfer_request");
+    toast("تم تحويل "+moved.points_transferred+" نقطة إلى حساب AQX Points");
+    openPoints();
+   }catch(e){
+    automatic.disabled=false;automatic.textContent="تحويل النقاط إلى حسابي تلقائيًا";
+    toast(e.message==="minimum_redemption_not_reached"?"الحد الأدنى للتحويل 10,000 نقطة":e.message||"تعذر التحويل الآن");
+   }
+  });
  }).catch(()=>toast("تعذر جلب رصيد النقاط الآن"));
 }
 $("#points").addEventListener("click",openPoints);$("#x").addEventListener("click",()=>$("#d").close());
