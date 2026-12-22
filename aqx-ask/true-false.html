@@ -5,7 +5,7 @@
 <title>تحدي البرق AQX | اسأل العالم</title>
 <meta name="description" content="تحدي البرق AQX: أربعة مستويات وأسئلة صح أو خطأ من بنك أسئلة متجدد، مع نقاط وشرح لكل إجابة.">
 <meta name="theme-color" content="#4b1d95">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline' https://bicea.org https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com;frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https:;style-src 'unsafe-inline' https://fonts.googleapis.com;connect-src https://uwsqbpwukkbcmtedamwc.supabase.co https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https:;font-src https://fonts.gstatic.com;img-src data: https:;base-uri 'none';form-action 'none';object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline' https://apis.google.com https://bicea.org https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com;frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https:;style-src 'unsafe-inline' https://fonts.googleapis.com;connect-src https://uwsqbpwukkbcmtedamwc.supabase.co https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https:;font-src https://fonts.gstatic.com;img-src data: https:;base-uri 'none';form-action 'none';object-src 'none'">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=Tajawal:wght@500;800&display=swap">
 <style>
 *{box-sizing:border-box;margin:0}[hidden]{display:none!important}html,body{width:100%;max-width:100%;overflow-x:hidden;overscroll-behavior-x:none}
@@ -97,7 +97,7 @@ function showAdGate(mode,onDone){
  const subscribe=mode==="subscribe";
  const already=localStorage.getItem("aqx_lightning_subscribe_clicked_v1")==="1";
  $("#b").innerHTML='<h2>'+(subscribe?'خطوة الاشتراك الأولى':'إعلان قصير قبل التحويل')+'</h2>'+
-  (subscribe&&!already?'<p>اضغط مرة واحدة على أيقونة الاشتراك للمتابعة.</p><button type="button" class="btn gold" id="subscribeIcon">▶️ اشتركت في القناة</button>':'<p>شاهد الإعلان حتى يكتمل شريط التقدم.</p>')+
+  (subscribe&&!already?'<p>اضغط زر الاشتراك الرسمي لقناة AQX بالأسفل. سنرصد تفاعل التركيز مع إطار يوتيوب.</p><div id="aqxYoutubeSubscribe" style="min-height:72px;display:flex;justify-content:center;align-items:center;margin:12px auto"><div class="g-ytsubscribe" data-channelid="UCQ7IHWXrbRPzG0F78jsI8CA" data-layout="full" data-count="hidden"></div></div><p id="subscribeStatus" aria-live="polite">في انتظار الضغط على زر يوتيوب…</p>':'<p>شاهد الإعلان حتى يكتمل شريط التقدم.</p>')+
   '<div id="adSlot" style="width:300px;min-height:250px;max-width:100%;margin:14px auto;display:flex;align-items:center;justify-content:center;overflow:hidden"></div>'+
   '<p id="gateHint">'+(subscribe&&!already?'اضغط أيقونة الاشتراك أولاً.':'سيبدأ العد الآن.')+'</p>'+
   '<div style="height:14px;background:#ffffff30;border-radius:20px;overflow:hidden;margin:12px 0"><div id="gateProgress" style="height:100%;width:0%;background:linear-gradient(90deg,#ffe29a,#f0b63d);transition:width 1s linear"></div></div>'+
@@ -117,10 +117,36 @@ function showAdGate(mode,onDone){
    if(left<=0){stopGate();$("#x").hidden=false;onDone();}
   },1000);
  };
- const sub=$("#subscribeIcon");
- if(sub)sub.addEventListener("click",()=>{localStorage.setItem("aqx_lightning_subscribe_clicked_v1","1");start()});
- else start();
+ if(subscribe&&!already){
+  const status=$("#subscribeStatus"),wrap=$("#aqxYoutubeSubscribe");
+  let detected=false;
+  const markInteraction=()=>{
+   if(detected)return;detected=true;
+   localStorage.setItem("aqx_lightning_subscribe_clicked_v1","1");
+   if(status)status.textContent="تم رصد تفاعل مع زر يوتيوب. جارٍ بدء العد التنازلي…";
+   start();
+  };
+  const attachFrame=()=>{
+   if(!wrap)return;
+   wrap.querySelectorAll("iframe").forEach(frame=>{
+    if(frame.dataset.aqxFocusSensor==="1")return;
+    frame.dataset.aqxFocusSensor="1";
+    frame.addEventListener("focus",markInteraction);
+   });
+  };
+  const observer=new MutationObserver(attachFrame);
+  if(wrap){observer.observe(wrap,{childList:true,subtree:true});attachFrame();}
+  window.addEventListener("message",function(e){
+   if(e.origin==="https://www.youtube.com"||e.origin==="https://www.google.com"){
+    /* لا نعتمد رسائل غير موثقة كإثبات اشتراك */
+   }
+  });
+ }else start();
  $("#d").showModal();
+ if(subscribe&&!already){
+  const api=document.createElement("script");api.src="https://apis.google.com/js/platform.js";api.async=true;api.defer=true;
+  document.head.appendChild(api);
+ }
 }
 function stopGate(){if(gateTimer){clearInterval(gateTimer);gateTimer=null}}
 function openPoints(){
