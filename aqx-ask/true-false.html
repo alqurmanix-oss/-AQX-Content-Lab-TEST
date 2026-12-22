@@ -97,7 +97,7 @@ function showAdGate(mode,onDone){
  const subscribe=mode==="subscribe";
  const already=localStorage.getItem("aqx_lightning_subscribe_clicked_v1")==="1";
  $("#b").innerHTML='<h2>'+(subscribe?'خطوة الاشتراك الأولى':'إعلان قصير قبل التحويل')+'</h2>'+
-  (subscribe&&!already?'<p>اضغط مرة واحدة على أيقونة الاشتراك للمتابعة.</p><a class="btn gold" id="subscribeIcon" href="https://youtube.com/@alqurmanyx?si=ynJXG6opophjOVBQ" target="_blank" rel="noopener">▶️ الاشتراك في قناة يوتيوب</a>':'<p>شاهد الإعلان حتى يكتمل شريط التقدم.</p>')+
+  (subscribe&&!already?'<p>اضغط مرة واحدة على أيقونة الاشتراك للمتابعة.</p><button type="button" class="btn gold" id="subscribeIcon">▶️ اشتركت في القناة</button>':'<p>شاهد الإعلان حتى يكتمل شريط التقدم.</p>')+
   '<div id="adSlot" style="width:300px;min-height:250px;max-width:100%;margin:14px auto;display:flex;align-items:center;justify-content:center;overflow:hidden"></div>'+
   '<p id="gateHint">'+(subscribe&&!already?'اضغط أيقونة الاشتراك أولاً.':'سيبدأ العد الآن.')+'</p>'+
   '<div style="height:14px;background:#ffffff30;border-radius:20px;overflow:hidden;margin:12px 0"><div id="gateProgress" style="height:100%;width:0%;background:linear-gradient(90deg,#ffe29a,#f0b63d);transition:width 1s linear"></div></div>'+
