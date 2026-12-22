@@ -129,12 +129,15 @@ function openPoints(){
   balance=s.balance||0;$("#pts").textContent=balance;
   const savedCode=localStorage.getItem("aqx_lightning_central_code")||"";
   let controls='<p class="muted">تُضاف مكافأة الجولة بعد إكمال 10 أسئلة فقط.</p>';
+  if(balance>=10000){
+   controls='<div style="padding:18px 14px;margin:12px 0 18px;border:1px solid #ffe29a;border-radius:22px;background:linear-gradient(135deg,#ffffff24,#ffe29a18)"><div style="font-size:2.2rem">🎉</div><h2 style="color:#ffe29a;margin:4px 0 8px">تهانينا! وصلت إلى هدفك</h2><p>إنجاز رائع! أصبح رصيدك مؤهلًا للاستبدال. يمكنك الآن تحويل نقاطك والاستفادة منها عبر حساب AQX Points.</p><p style="margin-top:8px;font-weight:800">واصل التقدم، فكل إنجاز جديد يفتح أمامك فرصة جديدة! 🚀</p></div>';
+  }
   if(linkStatus.linked){
-   controls+='<p>تم ربط حسابك المركزي بنجاح. الحد الأدنى لكل تحويل 10,000 نقطة.</p><button class="gold" id="automaticTransfer">تحويل النقاط إلى حسابي تلقائيًا</button>';
+   controls+='<p>تم ربط حسابك المركزي بنجاح. الحد الأدنى لكل تحويل 10,000 نقطة.</p><button class="gold" id="automaticTransfer">استبدل الآن</button>';
   }else if(savedCode){
-   controls+='<p>أدخل هذا الكود في حساب AQX Points لإتمام الربط الأول مرة واحدة.</p><output>'+savedCode+'</output><button class="gold" id="transferNow">فتح حساب AQX Points لإدخال الكود</button>';
+   controls+='<p>أدخل هذا الكود في حساب AQX Points لإتمام الربط الأول مرة واحدة.</p><output>'+savedCode+'</output><button class="gold" id="transferNow">استبدل الآن</button>';
   }else if(balance>=10000){
-   controls+='<p>وصلت إلى الحد الأدنى للاستبدال.</p><button class="gold" id="makeCode">توليد كود التحويل</button>';
+   controls+='<p>وصلت إلى الحد الأدنى للاستبدال.</p><button class="gold" id="makeCode">استبدل الآن</button>';
   }else{
    const progress=Math.max(0,Math.min(100,(balance/10000)*100));
    controls+='<p><strong>للاستبدال يجب أن تصل إلى 10,000 نقطة</strong></p><div style="height:14px;background:#ffffff30;border-radius:20px;overflow:hidden;margin:12px 0"><div style="height:100%;width:'+progress+'%;background:linear-gradient(90deg,#ffe29a,#f0b63d);border-radius:20px;transition:width .3s"></div></div><p>'+Math.floor(progress)+'% من هدف الاستبدال</p>';
@@ -153,7 +156,7 @@ function openPoints(){
      const issued=await call("issue_code",{request_id:requestId});
      localStorage.setItem("aqx_lightning_central_code",issued.code);
      $("#d").close();$("#x").hidden=false;openPoints();
-    }catch(e){$("#x").hidden=false;make.disabled=false;make.textContent="توليد كود التحويل";toast(e.message||"تعذر إصدار الكود من AQX Points")}
+    }catch(e){$("#x").hidden=false;make.disabled=false;make.textContent="استبدل الآن";toast(e.message||"تعذر إصدار الكود من AQX Points")}
    });
   });
   const transfer=$("#transferNow");
