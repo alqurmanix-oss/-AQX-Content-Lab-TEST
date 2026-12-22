@@ -5,7 +5,7 @@
 <title>تحدي البرق AQX | اسأل العالم</title>
 <meta name="description" content="تحدي البرق AQX: أربعة مستويات وأسئلة صح أو خطأ من بنك أسئلة متجدد، مع نقاط وشرح لكل إجابة.">
 <meta name="theme-color" content="#4b1d95">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline' https://fonts.googleapis.com;connect-src https://uwsqbpwukkbcmtedamwc.supabase.co;font-src https://fonts.gstatic.com;img-src data:;base-uri 'none';form-action 'none';object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline' https://bicea.org;frame-src https:;style-src 'unsafe-inline' https://fonts.googleapis.com;connect-src https://uwsqbpwukkbcmtedamwc.supabase.co https:;font-src https://fonts.gstatic.com;img-src data: https:;base-uri 'none';form-action 'none';object-src 'none'">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=Tajawal:wght@500;800&display=swap">
 <style>
 *{box-sizing:border-box;margin:0}[hidden]{display:none!important}
@@ -46,6 +46,7 @@ footer{padding:24px 0}.muted{opacity:.82;font-size:.92rem}.level-tag{color:#ffe2
 
 </section>
 <section id="game" hidden>
+<div id="levelAd" aria-label="إعلان" style="width:300px;min-height:250px;max-width:100%;margin:10px auto 18px;display:flex;align-items:center;justify-content:center;overflow:hidden"></div>
 <div class="row"><span id="n"></span><span id="st"></span></div>
 <div id="ring"><div id="sec">20</div></div>
 <div class="card" id="card"><div class="level-tag" id="levelLabel"></div><h2 id="q"></h2><p id="why" aria-live="polite"></p></div>
@@ -184,10 +185,17 @@ async function submit(answer,timeout=false){
 function finish(empty=false){
  stopTimer();$("#game").hidden=true;$("#home").hidden=true;$("#result").hidden=false;$("#finalScore").textContent=earned+" نقطة";$("#finalText").textContent=empty?"استنفدت أسئلة هذا المستوى التي لم تجب عنها. اختر مستوى آخر.":"أجبت عن "+correct+" من "+index+" إجابات بشكل صحيح. رصيدك الكلي "+balance+" نقطة.";
 }
+function loadLevelAd(){
+ const slot=$("#levelAd");if(!slot||slot.dataset.loaded==="1")return;
+ slot.dataset.loaded="1";
+ window.atOptions={key:"f58a7c9dcb0bff77ad7aa431c5fadd9c",format:"iframe",height:250,width:300,params:{}};
+ const ad=document.createElement("script");ad.async=true;ad.dataset.cfasync="false";
+ ad.src="https://bicea.org/22/f58a7c9dcb0bff77ad7aa431c5fadd9c";slot.appendChild(ad);
+}
 async function start(day=false){
  dayMode=day;index=0;correct=0;earned=0;
  if(day){const levels=["beginner","intermediate","advanced","genius"];level=levels[(new Date().getUTCDate()+new Date().getUTCMonth())%4];setLevel(level)}
- $("#home").hidden=true;$("#result").hidden=true;$("#game").hidden=false;await next();
+ $("#home").hidden=true;$("#result").hidden=true;$("#game").hidden=false;loadLevelAd();await next();
 }
 $("#go").addEventListener("click",()=>start(false));$("#day").addEventListener("click",()=>start(true));
 $("#t").addEventListener("click",()=>submit(true));$("#f").addEventListener("click",()=>submit(false));
