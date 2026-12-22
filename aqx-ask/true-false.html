@@ -77,7 +77,7 @@ async function call(action,data={}){
 function setLevel(v){level=v;$$('#lv button').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.level===v)))}
 $$('#lv button').forEach(b=>b.addEventListener("click",()=>setLevel(b.dataset.level)));
 function openPoints(){
- call("score").then(s=>{balance=s.balance||0;$("#pts").textContent=balance;$("#b").innerHTML='<h2>💎 رصيد تحدي البرق</h2><div class="big">'+balance+'</div><p>نقاط مكتسبة من إجاباتك الصحيحة</p><p>عدد الإجابات: '+s.answered+' · الصحيحة: '+s.correct+'</p><p class="muted">هذا رصيد التحدي داخل اللعبة، وليس رصيد حساب AQX Points الموحد بعد.</p>' ;$("#d").showModal()}).catch(()=>toast("تعذر جلب رصيد النقاط الآن"));
+ call("score").then(s=>{balance=s.balance||0;$("#pts").textContent=balance;$("#b").innerHTML='<h2>💎 رصيد تحدي البرق</h2><div class="big">'+balance+'</div><p>نقاط مكتسبة من إجاباتك الصحيحة</p><p>عدد الإجابات: '+s.answered+' · الصحيحة: '+s.correct+'</p><p class="muted">رصيد الجولة يُحتسب بعد إكمال 10 أسئلة. تحويله إلى حساب AQX Points الموحد قيد استكمال الربط.</p>' ;$("#d").showModal()}).catch(()=>toast("تعذر جلب رصيد النقاط الآن"));
 }
 $("#points").addEventListener("click",openPoints);$("#x").addEventListener("click",()=>$("#d").close());
 function stopTimer(){if(timer)clearInterval(timer);timer=null}
@@ -110,7 +110,7 @@ async function start(day=false){
 $("#go").addEventListener("click",()=>start(false));$("#day").addEventListener("click",()=>start(true));
 $("#t").addEventListener("click",()=>submit(true));$("#f").addEventListener("click",()=>submit(false));
 $("#nx").addEventListener("click",()=>{index++;if(index>=10){finish();return}next()});
-$("#back").addEventListener("click",()=>{stopTimer();$("#game").hidden=true;$("#home").hidden=false});
+$("#back").addEventListener("click",async()=>{stopTimer();if(roundId){try{await call("abandon",{round_id:roundId})}catch{}}roundId=null;$("#game").hidden=true;$("#home").hidden=false;});
 $("#again").addEventListener("click",()=>{setLevel(level);start(false)});
 $("#share").addEventListener("click",async()=>{const text="⚡ حققت "+earned+" نقطة في تحدي البرق AQX! هل تستطيع التفوق عليّ؟";try{if(navigator.share)await navigator.share({title:"تحدي البرق AQX",text,url:location.href});else{await navigator.clipboard.writeText(text+" "+location.href);toast("تم نسخ نتيجة التحدي")}}catch{}});
 call("score").then(s=>{balance=s.balance||0;$("#pts").textContent=balance}).catch(()=>{});
