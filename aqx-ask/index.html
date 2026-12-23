@@ -604,7 +604,7 @@ async function loadAqxBloggerDidYouKnow(){
 function zone(i){clearInterval(tm);K=Z[i][0];render();document.querySelectorAll('[data-z]').forEach(b=>b.classList.toggle('on',b.dataset.z==i));const st=$('#stage');st.className='z'+i;if(!i)return st.innerHTML='';
 const S=state(),head=`<h2>${Z[i][1]} ${Z[i][2]}</h2>`,go=i===1?`<div class="aqx-dyk-contribute"><div><b>لديك معلومة مدهشة؟</b><small>انشرها بصياغة خبرية، وبعد اعتمادها ستظهر تلقائيًا للجميع.</small></div><button class="main" id="zq">انشر معلومة ✨</button></div>`:i===2?'':`<br><button class="main" id="zq">انشر في هذه المنطقة</button>`;let h='';
 if(i==1)h='<div id="aqx-dyk-fact"></div><section id="aqx-dyk-community"></section><div id="aqx-dyk-articles"></div>';
-if(i==2)h='<div class="aqx-intel-original-card"><h3 id="aqx-intel-question">شيء كلما أخذت منه كبر، ما هو؟</h3><div class="big" id="sec">60</div><input id="g" placeholder="حلك"><button id="ck">تحقق</button><p id="r"></p></div><section id="aqx-intel-community" class="aqx-intel-feed"><div class="aqx-intel-feed-head"><div><b>تحديات المجتمع</b><small>أفكار الأعضاء… وتحديات تستحق التجربة</small></div><button type="button" id="aqx-intel-create">＋ انشر تحديًا</button></div><div id="aqx-intel-cards"><p class="aqx-intel-loading">جارٍ تحميل تحديات المجتمع…</p></div><button type="button" id="aqx-intel-more" hidden>عرض المزيد</button></section>';
+if(i==2)h='<div class="aqx-intel-original-card"><h3 id="aqx-intel-question">جارٍ اختيار تحدٍ من المخزن…</h3><small id="aqx-intel-question-by" style="display:block;margin:0 0 8px;color:#496b70"></small><div class="big" id="sec">60</div><input id="g" placeholder="حلك"><button id="ck">تحقق</button><p id="r"></p><button type="button" id="aqx-intel-create" style="margin-top:12px;border:1px solid #168b96;border-radius:13px;padding:10px 16px;background:#fff;color:#126b75;font-weight:900">＋ انشر تحديًا</button></div><section id="aqx-intel-community" class="aqx-intel-feed"><div class="aqx-intel-feed-head"><div><b>تحديات المجتمع</b><small>تحديات الأعضاء تظهر هنا بالدور، وكل تحدٍّ في كرت مستقل.</small></div></div><div id="aqx-intel-cards"><p class="aqx-intel-loading">جارٍ تحميل تحديات المجتمع…</p></div><button type="button" id="aqx-intel-more" hidden>عرض المزيد</button></section>';
 if(i==3){const ids=S.Q.filter(q=>q.kind==Z[3][0]).map(q=>q.id),A=S.A.filter(a=>ids.includes(a.q));h=`<p>كل إجابة تصبح صفحة في ملف واحد</p><div class="big">📚 ${A.length}</div>`+A.slice(-5).map(a=>`<div class="ans">${esc(a.text)}<br><small>${esc(a.name)}</small></div>`).join('')}
 if(i==4){const v=Object.values(S.V.lab||{}),y=v.filter(n=>n==1).length,n=v.length-y;h=`<h3>هل الذكاء الاصطناعي سيجعل التعليم أفضل؟</h3><div class="big" style="rotate:${Math.max(-25,Math.min(25,(n-y)*5))}deg">⚖️</div><button id="yes">مع ${y}</button> <button id="no">ضد ${n}</button>`}
 if(i==5)h='<p>غرفة مغلقة، على الأرض ماء وزجاج مكسور، وسمكة لا تتنفس. ماذا حدث؟</p><p id="cl"></p><button id="more">🔦 دليل جديد</button><input id="g" placeholder="تفسيرك"><button id="ck">أغلق القضية</button><p id="r"></p>';
@@ -613,7 +613,7 @@ if(i==7)h='<p>فكرة تكبر بكم: «تطبيق يساعد الناس عل�
 st.innerHTML=head+(i===1?go+h:h+go);if(i===1){loadAqxDidYouKnow();loadAqxCommunityFacts(true);loadAqxBloggerDidYouKnow();}
 on('#zq',()=>{if(i===1){askDidYouKnow();return}ask();$('#kd').value=K;setTimeout(()=>$('#kd').mark?.())});
 on('#fl',()=>{say2('#f','🐙 الأخطبوط! وله دم أزرق أيضاً');say('يا سلام')});
-if(i==2){const rounds=[{q:'شيء كلما أخذت منه كبر، ما هو؟',a:['حفره']},{q:'له أسنان ولا يعض، ما هو؟',a:['مشط']},{q:'يكتب ولا يقرأ، ما هو؟',a:['قلم']},{q:'كلما زاد نقص، ما هو؟',a:['العمر']},{q:'بيت بلا أبواب ولا نوافذ، ما هو؟',a:['بيضه','بيضة']},{q:'يسير بلا قدمين ويبكي بلا عينين، ما هو؟',a:['سحاب','السحاب','غيم','الغيم']},{q:'ما الشيء الذي يسمع بلا أذن ويتكلم بلا لسان؟',a:['صدى','الصدى']},{q:'شيء إذا وضعته في الثلاجة لا يبرد، ما هو؟',a:['فلفل حار','الحار','الفلفل الحار']}];let qi=0,t=60;const startRound=()=>{clearInterval(tm);t=60;const timer=$('#sec');if(timer)timer.textContent=t;tm=setInterval(()=>{const e=$('#sec');if(!e){clearInterval(tm);return}if(t>0)t--;e.textContent=t;if(t===0){clearInterval(tm);say2('#r','انتهى الوقت! جرّب السؤال مرة أخرى.')}},1000)};startRound();on('#ck',()=>{const value=norm($('#g').value);const ok=value&&rounds[qi].a.some(a=>value.includes(norm(a)));if(!ok){say2('#r','قريب! حاول مرة أخرى قبل انتهاء الوقت.');return}clearInterval(tm);say2('#r','🏆 إجابة صحيحة! انتقلنا إلى تحدٍ جديد.');say('أحسنت! سؤال جديد');qi=(qi+1)%rounds.length;$('#aqx-intel-question').textContent=rounds[qi].q;$('#g').value='';startRound()})}
+if(i==2){let t=60;const startRound=()=>{clearInterval(tm);t=60;const timer=$('#sec');if(timer)timer.textContent=t;tm=setInterval(()=>{const e=$('#sec');if(!e){clearInterval(tm);return}if(t>0)t--;e.textContent=t},1000)};startRound();on('#ck',async()=>{const value=$('#g').value.trim();if(value.length<1){say2('#r','اكتب إجابتك أولًا');return}const item=intel.queue[intel.currentIndex];if(!item){say2('#r','جارٍ تحميل التحديات…');return}const expected=norm(String(item.answer||''));if(expected&& !norm(value).includes(expected) && !expected.includes(norm(value))){say2('#r','الإجابة لم تطابق الحل المسجل. حاول مرة أخرى.');return}const btn=$('#ck');btn.disabled=true;try{await request('answer',{challenge_id:item.id,answer:value,author_name:me.name||'زائر',author_avatar:Number(me.av||0),duration_seconds:60});say2('#r',expected?'🏆 إجابة صحيحة! التحدي التالي.':'تم تسجيل إجابتك، ننتقل للتحدي التالي.');advanceChallenge();}catch(err){say2('#r','تعذر حفظ الإجابة الآن. حاول مرة أخرى.');}finally{btn.disabled=false}})}
 on('#yes',async()=>{await add('v',{to:'lab',u:me.u,n:1});zone(4)});on('#no',async()=>{await add('v',{to:'lab',u:me.u,n:-1});zone(4)});
 if(i==5){const C=['الشباك مفتوح والريح شديدة','الماء ليس من المطر','الزجاج كان حوضاً'];let c=0;on('#more',()=>{if(c<3)$('#cl').innerHTML+='🔎 '+C[c++]+'<br>'});on('#ck',()=>{const ok=/حوض|ريح|هواء/.test(norm($('#g').value));say2('#r',ok?`🕵️ حُلّت! الريح أسقطت الحوض. نقاطك ${100-c*25}`:'دليلك ناقص، جرّب دليلاً آخر')})}
 if(i==6){let t0=0,w,m=0;on('#rx',()=>{const b=$('#rx');if(m==0){m=1;b.textContent='انتظر...';b.style.background='#ffd6d6';w=setTimeout(()=>{m=2;t0=Date.now();b.textContent='الآن!';b.style.background='#7dffa8'},1500+Math.random()*3000)}else{clearTimeout(w);b.textContent=m==2?`⚡ ${Date.now()-t0} ملّي ثانية، أعد`:'استعجلت! أعد';b.style.background='#fff';m=0}})}
@@ -1082,7 +1082,7 @@ $('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-lab
 (()=>{
  const endpoint=(window.aqxCapsuleConfig?.url||'https://uwsqbpwukkbcmtedamwc.supabase.co')+'/functions/v1/aqx-intelligence-challenge';
  const cfg=window.aqxCapsuleConfig||{};
- const intel={items:[],visible:2,loading:false};
+ const intel={items:[],visible:2,loading:false,queue:[],currentIndex:0};
  const avatar=i=>['🦊','🐼','🦁','🐱','🦉','🐬','🦄','🐝','🌸','🚀','🌙','⭐','🍀','🔥','💎','🎨'][Math.max(0,Math.min(15,Number(i)||0))];
  const request=async(action,extra={})=>{
   const r=await fetch(endpoint,{method:'POST',headers:{apikey:cfg.key||'',Authorization:'Bearer '+(cfg.key||''),'Content-Type':'application/json'},body:JSON.stringify({action,guest_token:cfg.guestToken||'',...extra})});
@@ -1091,27 +1091,48 @@ $('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-lab
   return j;
  };
  const fmtDate=v=>{try{return new Date(v).toLocaleDateString('ar-EG',{day:'numeric',month:'short'})}catch{return ''}};
- const remain=x=>Math.max(0,Number(x.duration_seconds||60)-Math.floor((Date.now()-new Date(x.published_at||x.created_at).getTime())/1000));
+ const shuffle=a=>{const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;};
+ const current=()=>intel.queue[intel.currentIndex]||null;
+ const showCurrent=()=>{
+  const x=current();const q=document.getElementById('aqx-intel-question');const by=document.getElementById('aqx-intel-question-by');
+  if(!q||!x)return;
+  q.textContent=x.question||'تحدي جديد';
+  if(by)by.textContent=x.origin==='community'?'تحدي من '+(x.author_name||'أحد أعضاء المجتمع'):'تحدٍّ من بنك AQX';
+  const timer=document.getElementById('sec');if(timer)timer.textContent='60';
+  const input=document.getElementById('g');if(input)input.value='';
+  const result=document.getElementById('r');if(result)result.textContent='';
+ };
+ const advanceChallenge=()=>{
+  if(!intel.queue.length)return;
+  intel.currentIndex++;
+  if(intel.currentIndex>=intel.queue.length){intel.queue=shuffle(intel.items);intel.currentIndex=0;}
+  showCurrent();let t=60;clearInterval(tm);tm=setInterval(()=>{const e=$('#sec');if(!e){clearInterval(tm);return}if(t>0)t--;e.textContent=t},1000);
+ };
  const card=x=>{
-  const left=remain(x),expired=left<=0;
   const answers=(x.answers||[]).slice(0,2).map(a=>'<div class="aqx-intel-answer-preview"><b>'+esc(a.author_name||'عضو')+':</b> '+esc(a.answer)+'</div>').join('');
-  return '<article class="aqx-intel-community-card" data-intel-card="'+esc(x.id)+'"><div class="aqx-intel-community-meta"><span class="aqx-intel-community-avatar">'+avatar(x.author_avatar)+'</span><span><strong>'+esc(x.author_name||'عضو المجتمع')+'</strong><small>'+esc(x.category||'تحدي المجتمع')+' · '+fmtDate(x.published_at||x.created_at)+'</small></span></div><div class="aqx-intel-community-question">'+esc(x.question)+'</div><div class="aqx-intel-community-timer '+(expired?'expired':'')+'"><span>⏱ مدة التحدي: '+Math.ceil(Number(x.duration_seconds||60)/60*10)/10+' دقيقة</span><b data-intel-clock="'+esc(x.id)+'">'+(expired?'انتهى الوقت':('متبقٍ '+left+' ثانية'))+'</b></div><div class="aqx-intel-community-actions"><button data-intel-action="vote" data-id="'+esc(x.id)+'" data-vote="1">👍 أعجبني <span>'+Number(x.likes||0)+'</span></button><button data-intel-action="vote" data-id="'+esc(x.id)+'" data-vote="-1">👎 لم يعجبني <span>'+Number(x.dislikes||0)+'</span></button><button data-intel-action="share" data-id="'+esc(x.id)+'">📲 مشاركة</button><button class="answer" data-intel-action="answer" data-id="'+esc(x.id)+'" '+(expired?'disabled':'')+'>✍️ إجابة</button></div>'+answers+'</article>';
+  const duration=Number(x.duration_seconds||60),durationLabel=duration<60?duration+' ثانية':(duration%60===0?(duration/60)+' دقيقة':(duration/60).toFixed(1)+' دقيقة');
+  return '<article class="aqx-intel-community-card" data-intel-card="'+esc(x.id)+'"><div class="aqx-intel-community-meta"><span class="aqx-intel-community-avatar">'+avatar(x.author_avatar)+'</span><span><strong>'+esc(x.author_name||'عضو المجتمع')+'</strong><small>'+esc(x.category||'تحدي المجتمع')+' · '+fmtDate(x.published_at||x.created_at)+'</small></span></div><div class="aqx-intel-community-question">'+esc(x.question)+'</div><div class="aqx-intel-community-timer"><span>⏱ المدة المحددة: '+durationLabel+'</span><b>مفتوح للإجابة في أي وقت</b></div><div class="aqx-intel-community-actions"><button data-intel-action="vote" data-id="'+esc(x.id)+'" data-vote="1">👍 أعجبني <span>'+Number(x.likes||0)+'</span></button><button data-intel-action="vote" data-id="'+esc(x.id)+'" data-vote="-1">👎 لم يعجبني <span>'+Number(x.dislikes||0)+'</span></button><button data-intel-action="share" data-id="'+esc(x.id)+'">📲 مشاركة</button><button class="answer" data-intel-action="answer" data-id="'+esc(x.id)+'">✍️ إجابة</button></div>'+answers+'</article>';
  };
  const render=()=>{
   const host=document.getElementById('aqx-intel-cards');if(!host)return;
-  if(!intel.items.length){host.innerHTML='<p class="aqx-intel-loading">كن أول من ينشر تحديًا في مجتمع AQX ✨</p>';}
-  else host.innerHTML=intel.items.slice(0,intel.visible).map(card).join('');
-  const more=document.getElementById('aqx-intel-more');if(more){more.hidden=intel.visible>=intel.items.length;more.textContent='عرض المزيد ('+(intel.items.length-intel.visible)+')';}
+  const community=intel.items.filter(x=>x.origin==='community'&&!x.is_seed);
+  if(!community.length){host.innerHTML='<p class="aqx-intel-loading">بانتظار أول تحدٍّ من أعضاء المجتمع ✨</p>';}
+  else host.innerHTML=community.slice(0,intel.visible).map(card).join('');
+  const more=document.getElementById('aqx-intel-more');if(more){more.hidden=intel.visible>=community.length;more.textContent='عرض المزيد ('+(community.length-intel.visible)+')';}
  };
  const load=async()=>{
   if(intel.loading)return;intel.loading=true;
   const host=document.getElementById('aqx-intel-cards');if(host)host.innerHTML='<p class="aqx-intel-loading">جارٍ تحميل تحديات المجتمع…</p>';
-  try{const j=await request('list');intel.items=j.items||[];intel.visible=2;render();}
-  catch(e){if(host)host.innerHTML='<p class="aqx-intel-loading">تعذر تحميل التحديات الآن. حاول تحديث القسم.</p>';console.error('AQX intelligence list',e);}
+  try{
+   const j=await request('list');intel.items=j.items||[];
+   if(!intel.queue.length){intel.queue=shuffle(intel.items);intel.currentIndex=0;}
+   else {const currentId=current()?.id;intel.queue=shuffle(intel.items);const keep=intel.queue.findIndex(x=>x.id===currentId);intel.currentIndex=keep>=0?keep:0;}
+   intel.visible=2;render();showCurrent();
+  }catch(e){if(host)host.innerHTML='<p class="aqx-intel-loading">تعذر تحميل التحديات الآن. حاول تحديث القسم.</p>';console.error('AQX intelligence list',e);}
   finally{intel.loading=false;}
  };
  const openCreate=()=>{
-  openModal('<section dir="rtl" style="text-align:right;padding:8px 3px"><div style="text-align:center;font-size:2.3rem">🧠</div><h2 style="text-align:center;color:#432674;margin:4px 0 8px">انشر تحديًا للمجتمع</h2><p style="text-align:center;color:#806f95;line-height:1.8">اكتب تحديًا واضحًا، وحدد الوقت المتاح للأعضاء للإجابة.</p><label style="display:block;margin:12px 0 6px;font-weight:800;color:#5b4674">التحدي</label><textarea id="aqxIntelQuestion" maxlength="280" rows="4" placeholder="اكتب التحدي هنا…" style="width:100%;box-sizing:border-box;border:1px solid #dfd2ef;border-radius:13px;padding:12px;font:inherit;resize:vertical"></textarea><div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px"><label style="font-weight:800;color:#5b4674">اسم العرض<input id="aqxIntelName" maxlength="32" value="'+esc(me.name||'')+'" placeholder="اسمك" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border:1px solid #dfd2ef;border-radius:11px"></label><label style="font-weight:800;color:#5b4674">الصورة الرمزية<select id="aqxIntelAvatar" style="display:block;width:100%;margin-top:5px;padding:10px;border:1px solid #dfd2ef;border-radius:11px">'+Array.from({length:16},(_,i)=>'<option value="'+i+'" '+(Number(me.av||0)===i?'selected':'')+'>'+avatar(i)+'</option>').join('')+'</select></label></div><div style="margin-top:10px"><label style="font-weight:800;color:#5b4674">مدة التحدي</label><select id="aqxIntelDuration" style="display:block;width:100%;margin-top:5px;padding:11px;border:1px solid #dfd2ef;border-radius:11px"><option value="30">30 ثانية</option><option value="60" selected>دقيقة واحدة</option><option value="120">دقيقتان</option><option value="180">3 دقائق</option><option value="300">5 دقائق</option><option value="600">10 دقائق</option></select></div><button type="button" id="aqxIntelPublish" style="width:100%;margin-top:15px;border:0;border-radius:13px;padding:13px;background:linear-gradient(120deg,#5b2bd9,#a44fcb);color:white;font-weight:900">انشر التحدي ✨</button></section>');
+  openModal('<section dir="rtl" style="text-align:right;padding:8px 3px"><div style="text-align:center;font-size:2.3rem">🧠</div><h2 style="text-align:center;color:#432674;margin:4px 0 8px">انشر تحديًا للمجتمع</h2><p style="text-align:center;color:#806f95;line-height:1.8">اكتب تحديًا وأضف إجابته إن كانت معروفة. سيظل التحدي مفتوحًا دائمًا.</p><label style="display:block;margin:12px 0 6px;font-weight:800;color:#5b4674">التحدي</label><textarea id="aqxIntelQuestion" maxlength="280" rows="4" placeholder="اكتب التحدي هنا…" style="width:100%;box-sizing:border-box;border:1px solid #dfd2ef;border-radius:13px;padding:12px;font:inherit;resize:vertical"></textarea><div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px"><label style="font-weight:800;color:#5b4674">اسم العرض<input id="aqxIntelName" maxlength="32" value="'+esc(me.name||'')+'" placeholder="اسمك" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border:1px solid #dfd2ef;border-radius:11px"></label><label style="font-weight:800;color:#5b4674">الصورة الرمزية<select id="aqxIntelAvatar" style="display:block;width:100%;margin-top:5px;padding:10px;border:1px solid #dfd2ef;border-radius:11px">'+Array.from({length:16},(_,i)=>'<option value="'+i+'" '+(Number(me.av||0)===i?'selected':'')+'>'+avatar(i)+'</option>').join('')+'</select></label></div><label style="display:block;margin-top:10px;font-weight:800;color:#5b4674">الإجابة الصحيحة (اختياري)<input id="aqxIntelExpectedAnswer" maxlength="1800" placeholder="أضف الحل حتى يمكن التحقق منه" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border:1px solid #dfd2ef;border-radius:11px"></label><div style="margin-top:10px"><label style="font-weight:800;color:#5b4674">المدة المحددة (للعرض فقط)</label><select id="aqxIntelDuration" style="display:block;width:100%;margin-top:5px;padding:11px;border:1px solid #dfd2ef;border-radius:11px"><option value="30">30 ثانية</option><option value="60" selected>دقيقة واحدة</option><option value="120">دقيقتان</option><option value="180">3 دقائق</option><option value="300">5 دقائق</option><option value="600">10 دقائق</option></select></div><button type="button" id="aqxIntelPublish" style="width:100%;margin-top:15px;border:0;border-radius:13px;padding:13px;background:linear-gradient(120deg,#5b2bd9,#a44fcb);color:white;font-weight:900">انشر التحدي ✨</button></section>');
  };
  const openAnswer=id=>{
   const x=intel.items.find(v=>v.id===id);if(!x)return;
@@ -1123,10 +1144,10 @@ $('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-lab
   const publish=e.target.closest('#aqxIntelPublish');if(publish){
    const question=document.getElementById('aqxIntelQuestion')?.value.trim()||'';
    const name=document.getElementById('aqxIntelName')?.value.trim()||'عضو المجتمع';
-   const category='تحدي المجتمع',duration_seconds=Number(document.getElementById('aqxIntelDuration')?.value||60),author_avatar=Number(document.getElementById('aqxIntelAvatar')?.value||0);
+   const category='تحدي المجتمع',duration_seconds=Number(document.getElementById('aqxIntelDuration')?.value||60),author_avatar=Number(document.getElementById('aqxIntelAvatar')?.value||0),answer=document.getElementById('aqxIntelExpectedAnswer')?.value.trim()||'';
    if(question.length<8){toast('اكتب تحديًا من 8 أحرف على الأقل');return;}
    publish.disabled=true;publish.textContent='جارٍ نشر التحدي…';
-   try{await request('create',{question,author_name:name,author_avatar,category,duration_seconds});if(name){me.name=name;me.av=author_avatar;store.set('aqx_me',me);}close();await load();toast('تم نشر تحديك في مجتمع AQX ✨');}
+   try{await request('create',{question,author_name:name,author_avatar,category,duration_seconds,answer});if(name){me.name=name;me.av=author_avatar;store.set('aqx_me',me);}close();await load();toast('تم نشر تحديك في مجتمع AQX ✨');}
    catch(err){toast(err.message==='publish_rate_limited'?'انتظر قليلًا قبل نشر تحدٍ جديد': 'تعذر نشر التحدي؛ حاول مرة أخرى');publish.disabled=false;publish.textContent='انشر التحدي ✨';console.error(err);}
    return;
   }
@@ -1135,7 +1156,7 @@ $('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-lab
    if(answer.length<2){toast('اكتب إجابتك أولًا');return;}
    answerSend.disabled=true;answerSend.textContent='جارٍ حفظ الإجابة…';
    try{await request('answer',{challenge_id:id,answer,author_name:me.name||'زائر',author_avatar:Number(me.av||0),duration_seconds:60});close();await load();toast('تم حفظ إجابتك بنجاح');}
-   catch(err){toast(err.message==='challenge_expired'?'انتهى وقت هذا التحدي':'تعذر حفظ الإجابة');answerSend.disabled=false;answerSend.textContent='إرسال الإجابة';}
+   catch(err){toast('تعذر حفظ الإجابة');answerSend.disabled=false;answerSend.textContent='إرسال الإجابة';}
    return;
   }
   const action=e.target.closest('[data-intel-action]');if(!action)return;
@@ -1151,18 +1172,8 @@ $('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-lab
    catch(err){if(err.name!=='AbortError')toast('تعذرت المشاركة من هذا الجهاز');}
   }
  });
- let clock=null;
- const refreshClocks=()=>{
-  document.querySelectorAll('[data-intel-clock]').forEach(el=>{
-   const x=intel.items.find(v=>v.id===el.dataset.intelClock);if(!x)return;
-   const n=remain(x);el.textContent=n>0?'متبقٍ '+n+' ثانية':'انتهى الوقت';
-   const box=el.closest('.aqx-intel-community-timer');if(box)box.classList.toggle('expired',n<=0);
-   const answer=el.closest('.aqx-intel-community-card')?.querySelector('[data-intel-action="answer"]');if(answer)answer.disabled=n<=0;
-  });
- };
  const observer=new MutationObserver(()=>{
-  if(document.getElementById('aqx-intel-community')){if(!clock){load();clock=setInterval(refreshClocks,1000);}}
-  else if(clock){clearInterval(clock);clock=null;}
+  if(document.getElementById('aqx-intel-community')){if(!intel.items.length&&!intel.loading)load();}
  });
  observer.observe(document.documentElement,{childList:true,subtree:true});
 })();
