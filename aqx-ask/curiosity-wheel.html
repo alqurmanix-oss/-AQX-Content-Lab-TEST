@@ -1,99 +1,143 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>عجلة الفضول | AQX DISCOVERY WHEEL</title>
-<meta name="description" content="أدر عجلة الفضول واكتشف لغزاً أو حقيقة مدهشة أو تجربة أو تحدياً جديداً كل مرة. مساحة تفاعلية لاكتشاف العالم مع AQX.">
-<meta name="theme-color" content="#29105e">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>عجلة الفضول | ألغاز وحقائق وتحديات عشوائية – AQX</title>
+<meta name="description" content="أدر عجلة الفضول من AQX واكتشف ألغازاً ذكية وحقائق مدهشة وتجارب علمية وتحديات تفكير، واجمع مفاتيح الفضول مع كل لفة. مجانية وبالعربية.">
+<meta name="keywords" content="عجلة الفضول, عجلة الحظ, ألغاز, ألغاز ذكية, حقائق مدهشة, تحديات تفكير, تجارب علمية, AQX">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="AQX">
+<meta name="theme-color" content="#0b0424">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="AQX">
+<meta property="og:title" content="عجلة الفضول | أدرها ودع الدهشة تختارك">
+<meta property="og:description" content="ألغاز وحقائق وتجارب وتحديات في عجلة واحدة. ما الذي ستفتحه لك؟">
+<meta name="twitter:card" content="summary">
+<!-- بعد الرفع أضف: <link rel="canonical" href="رابط الصفحة"> و og:url و og:image (صورة 1200×630) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%230b0424'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%23ffcf5c' stroke-width='5'/%3E%3Cpath d='M32 9v46M9 32h46M16 16l32 32M48 16 16 48' stroke='%23ffcf5c' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23ff4fa3'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"عجلة الفضول","alternateName":"AQX Discovery Wheel","description":"عجلة تفاعلية لاكتشاف ألغاز وحقائق وتجارب وتحديات عشوائية بالعربية","inLanguage":"ar","applicationCategory":"EducationalApplication","operatingSystem":"Web","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"AQX"}}</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;800&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#24104f;--purple:#6436d8;--pink:#f34d9a;--cyan:#13bcca;--gold:#ffbf45;--paper:#fff}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Tajawal,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 15% 10%,#ffe3f2 0,transparent 32%),radial-gradient(ellipse at 90% 20%,#d9faff 0,transparent 30%),linear-gradient(145deg,#f7f0ff,#fff8ed 58%,#e8faff);overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#7655ca 1px,transparent 1px);background-size:27px 27px}
-header{max-width:1100px;margin:auto;padding:22px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{font:700 1.2rem 'Reem Kufi';color:#6033c6;letter-spacing:.5px}.brand small{display:block;font:800 .65rem Tajawal;letter-spacing:2px;color:#9a79d8}
-.back{border:1px solid #ded1f7;background:#ffffffb8;padding:9px 16px;border-radius:30px;text-decoration:none;color:#4e2a9f;font-weight:800}
-main{max-width:1100px;margin:auto;padding:12px 18px 60px}
-.hero{text-align:center;margin:8px auto 20px}.eyebrow{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:30px;background:#fff;border:1px solid #eadfff;color:#784cc6;font-size:.85rem;font-weight:800}
-h1{font:700 clamp(2.1rem,7vw,4.4rem)/1.25 'Reem Kufi';margin:12px 0 6px;background:linear-gradient(90deg,#6436d8,#ed4c9a,#05aeba);background-clip:text;color:transparent}
-.sub{margin:0 auto;color:#74658f;font-size:1.05rem;max-width:620px}
-.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:22px;align-items:stretch;margin-top:24px}
-.panel{background:#ffffffd9;border:1px solid #fff;border-radius:30px;padding:22px;box-shadow:0 18px 55px #51318b16;backdrop-filter:blur(12px)}
-.wheel-area{display:grid;place-items:center;min-height:440px;position:relative}
-.pointer{position:absolute;top:11px;z-index:3;width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-top:34px solid #ffb936;filter:drop-shadow(0 4px 4px #42215a55)}
-.wheel-wrap{position:relative;width:min( min(76vw,390px),100%);aspect-ratio:1;display:grid;place-items:center}
-#wheel{width:100%;height:100%;border-radius:50%;border:9px solid #fff;box-shadow:0 15px 38px #492b8c35,0 0 0 2px #d9c8ff;transition:transform 5s cubic-bezier(.12,.78,.12,1);background:conic-gradient(from -22.5deg,#6e45d9 0deg 45deg,#e94e9b 45deg 90deg,#10aebe 90deg 135deg,#f3a92f 135deg 180deg,#8054dc 180deg 225deg,#e85b76 225deg 270deg,#14a8a2 270deg 315deg,#a16bdc 315deg 360deg);position:relative;overflow:hidden}
-#wheel:after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from -22.5deg,#ffffffa8 0deg 1deg,transparent 1deg 45deg)}
-.labels{position:absolute;inset:0;pointer-events:none}.sector{position:absolute;left:50%;top:50%;width:43%;height:22%;transform-origin:0 50%;display:flex;align-items:center;gap:6px;color:white;font-weight:900;text-shadow:0 2px 5px #24104f99;font-size:clamp(.68rem,2vw,.9rem);white-space:nowrap}
-.sector span{font-size:1.35rem}
-.hub{position:absolute;width:86px;height:86px;border-radius:50%;z-index:2;background:linear-gradient(145deg,#fff,#f0e8ff);border:6px solid white;box-shadow:0 5px 18px #30105c55;display:grid;place-items:center;color:#6036bf;font:700 1.1rem 'Reem Kufi'}
-.spin{margin-top:24px;border:0;border-radius:30px;padding:14px 38px;color:white;background:linear-gradient(100deg,#6236d4,#e84d9b);font:900 1.1rem Tajawal;box-shadow:0 10px 24px #a34ebc44;cursor:pointer;transition:.2s}
-.spin:hover{transform:translateY(-3px);filter:saturate(1.15)}.spin:disabled{opacity:.6;cursor:wait;transform:none}
-.hint{font-size:.85rem;color:#9487aa;margin-top:10px;text-align:center}
-.side h2{font:700 1.4rem 'Reem Kufi';margin:0 0 8px}.side-intro{color:#827495;font-size:.92rem;margin:0 0 18px}
-.result{min-height:235px;border-radius:23px;padding:20px;background:linear-gradient(145deg,#f7f1ff,#fff5fb);border:1px solid #eadfff;display:flex;flex-direction:column;justify-content:center}
-.result .placeholder{text-align:center;color:#9789ad}.placeholder b{display:block;font-size:2.7rem;margin-bottom:7px}
-.category{font-size:.8rem;font-weight:900;color:#8854ca}.result h3{font:700 1.4rem 'Reem Kufi';margin:8px 0}.result p{line-height:1.9;margin:0;color:#5f5374}
-.result-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
-.small-btn{border:1px solid #e3d8f5;background:white;border-radius:20px;padding:8px 13px;font:800 .86rem Tajawal;color:#6036b5;cursor:pointer}
-.small-btn.primary{background:#6136c9;color:white;border-color:#6136c9}
-.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:24px 0 12px}.section-title h2{font:700 1.2rem 'Reem Kufi';margin:0}.count{font-size:.8rem;color:#8c7ca7}
-.history{display:flex;gap:10px;overflow:auto;padding:3px 1px 9px}.history-item{flex:0 0 180px;border:1px solid #eee5fb;border-radius:18px;padding:12px;background:#fff}.history-item b{display:block;font-size:.9rem}.history-item small{color:#9689aa}
-.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.rule{padding:13px 8px;text-align:center;border:1px solid #eee6fa;border-radius:18px;background:#fff}.rule span{font-size:1.5rem;display:block}.rule b{font-size:.78rem}
-footer{text-align:center;color:#9789aa;font-size:.85rem;padding:24px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#28134e;color:white;padding:10px 18px;border-radius:30px;display:none;z-index:5;box-shadow:0 8px 25px #25104b44}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.wheel-area{min-height:390px}.panel{padding:17px}.rules{grid-template-columns:repeat(2,1fr)}header{padding:16px}.wheel-wrap{width:min(78vw,350px)}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+:root{--night:#0b0424;--gold:#ffcf5c;--pink:#ff4fa3;--text:#f6efff;--c:#ffcf5c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;font-family:Tajawal,sans-serif;color:var(--text);background:radial-gradient(circle at 50% 46%,#43209a 0,#1b0a52 32%,var(--night) 70%);overflow-x:hidden}
+#sky,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#fx{z-index:30}
+main{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:max(16px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom));text-align:center}
+h1{margin:0;font:700 clamp(2.3rem,9vw,4.2rem)/1.35 'Reem Kufi',sans-serif;background:linear-gradient(100deg,#b9832c,#fff0b8,#ffc247,#fff6d5,#b9832c);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.sub{margin:-16px 0 0;color:#c9b8ee}
+@keyframes shine{to{background-position:250%}}
+.stage{position:relative;width:min(94vw,560px,68svh);aspect-ratio:1}
+.stage:before{content:"";position:absolute;inset:-9%;border-radius:50%;background:repeating-conic-gradient(#ffd76a22 0 5deg,transparent 5deg 18deg);-webkit-mask:radial-gradient(transparent 55%,#000 60%,transparent 72%);mask:radial-gradient(transparent 55%,#000 60%,transparent 72%);animation:turn 40s linear infinite}
+@keyframes turn{to{transform:rotate(1turn)}}
+svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#stage svg{filter:drop-shadow(0 22px 40px #000a)}
+#disc{transform-origin:0 0;cursor:pointer}
+#disc text{fill:#fff;font:800 13.5px Tajawal;paint-order:stroke;stroke:#14063899;stroke-width:3px}
+.bulb{fill:#fff7d1;animation:blink 1.2s infinite}.bulb:nth-of-type(even){animation-delay:.6s}
+@keyframes blink{50%{opacity:.25}}
+.spinning .bulb{animation-duration:.3s}.spinning .bulb:nth-of-type(even){animation-delay:.15s}
+#pin{transform-origin:0 -196px}
+.hub{position:absolute;inset:39%;border-radius:50%;border:5px solid #fff1bd;background:radial-gradient(circle at 35% 30%,#8c5cff,#2a0d70 70%);color:var(--gold);font:700 clamp(1rem,4.5vw,1.7rem) 'Reem Kufi';box-shadow:0 0 0 5px #b9832c,0 0 45px #ffcf5c88;cursor:pointer}
+.spin{border:0;border-radius:60px;padding:15px 58px;font:800 1.3rem Tajawal;color:#2b1200;background:linear-gradient(#fff0b0,#ffc247 55%,#e59a18);box-shadow:0 6px 0 #9a6209,0 12px 35px #ffb52e77;cursor:pointer}
+.spin:active{translate:0 4px;box-shadow:0 2px 0 #9a6209}
+button:disabled{cursor:wait}button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.meta{display:flex;gap:16px;align-items:center;color:#d8caf7;font-size:.92rem}
+.mute{background:none;border:1px solid #ffffff38;color:inherit;border-radius:30px;padding:5px 12px;font:inherit;cursor:pointer}
+.veil{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:18px;background:#05011599;backdrop-filter:blur(12px);overflow:auto}
+.veil[hidden]{display:none}
+.card{position:relative;width:min(100%,430px);padding:30px 24px 22px;border-radius:34px;border:2px solid transparent;background:linear-gradient(165deg,#2b1168,#120532) padding-box,conic-gradient(var(--c),#fff5cf,var(--c),#ffffff22,var(--c)) border-box;box-shadow:0 0 90px -15px var(--c);animation:pop .7s cubic-bezier(.2,1.4,.35,1)}
+@keyframes pop{from{opacity:0;transform:scale(.4) rotateY(80deg)}}
+.icon{font-size:3.6rem;width:104px;height:104px;margin:auto;display:grid;place-items:center;border-radius:50%;background:radial-gradient(var(--c),transparent 72%)}
+.tag{color:var(--c);font-weight:800}.card h2{font:700 1.8rem/1.5 'Reem Kufi';margin:6px 0}
+.card p{line-height:1.9;font-size:1.08rem;margin:0}
+.hint{margin-top:14px!important;padding:13px;border-radius:18px;background:#ffffff14}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
+.acts button{border:1px solid #ffffff33;border-radius:30px;padding:11px;background:#ffffff10;color:#fff;font:800 .95rem Tajawal;cursor:pointer}
+.acts .main{grid-column:1/-1;border:0;color:#2b1200;background:linear-gradient(#fff0b0,#ffbd3d)}
+.x{position:absolute;top:12px;left:14px;width:36px;height:36px;border-radius:50%;border:0;background:#ffffff18;color:#fff;font-size:1.2rem;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important}}
 </style>
 </head>
 <body>
-<header><div class="brand">AQX <small>DISCOVERY EXPERIENCE</small></div><a class="back" href="./">← العودة إلى اسأل العالم</a></header>
-<main>
-<section class="hero"><span class="eyebrow">✦ مساحة صغيرة لدهشة كبيرة</span><h1>عجلة الفضول</h1><p class="sub">كل لفة تفتح لك باباً جديداً. اختر أن تندهش، تفكّر، تجرّب، أو تكتشف شيئاً لم تكن تعرفه.</p></section>
-<div class="layout">
-<section class="panel wheel-area">
-<div class="pointer"></div>
-<div class="wheel-wrap"><div id="wheel"></div><div class="labels" id="labels"></div><div class="hub">AQX</div></div>
-<button class="spin" id="spin">🎡 أدر العجلة</button><div class="hint">دع الصدفة تختار لك اكتشافك القادم</div>
-</section>
-<section class="panel side">
-<h2>اكتشافك القادم</h2><p class="side-intro">ثمانية مسارات، وفي كل مسار أفكار وأسئلة تتجدد.</p>
-<div class="result" id="result"><div class="placeholder"><b>✨</b>العجلة تنتظر لمستك…<br>اضغط «أدر العجلة» لتبدأ الرحلة.</div></div>
-<div class="section-title"><h2>ماذا يمكن أن تكتشف؟</h2><span class="count">8 مسارات</span></div>
-<div class="rules">
-<div class="rule"><span>🧩</span><b>لغز ذكي</b></div><div class="rule"><span>🌍</span><b>حقيقة عالمية</b></div><div class="rule"><span>🧪</span><b>تجربة بسيطة</b></div><div class="rule"><span>💭</span><b>سؤال عميق</b></div>
-<div class="rule"><span>🧠</span><b>تحدي تفكير</b></div><div class="rule"><span>🔎</span><b>سرّ غامض</b></div><div class="rule"><span>🎨</span><b>مهمة إبداعية</b></div><div class="rule"><span>🗣️</span><b>موضوع للنقاش</b></div>
-</div>
-</section>
-</div>
-<section class="panel" style="margin-top:22px">
-<div class="section-title" style="margin-top:0"><h2>سجل اكتشافاتك</h2><span class="count" id="historyCount">0 اكتشافات</span></div>
-<div class="history" id="history"><div class="placeholder">ستظهر هنا آخر اكتشافاتك على هذا الجهاز.</div></div>
-</section>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main id="app">
+<h1>عجلة الفضول</h1>
+<p class="sub">لفّة واحدة، وباب جديد للدهشة</p>
+<div class="stage" id="stage"></div>
+<button class="spin" id="spin">أدر العجلة</button>
+<div class="meta"><span id="stats" aria-live="polite"></span><button class="mute" id="mute">🔊 الصوت</button></div>
 </main>
-<footer>AQX · الفضول هو بداية كل معرفة</footer><div class="toast" id="toast"></div>
+<div class="veil" id="veil" hidden>
+<div class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="title">
+<button class="x" id="close" aria-label="إغلاق">×</button>
+<div class="icon" id="icon"></div><div class="tag" id="tag"></div><h2 id="title"></h2><p id="body"></p><p class="hint" id="hint" hidden></p>
+<div class="acts"><button class="main" id="again">لفّة جديدة</button><button id="reveal">اكشف الإجابة أو الفكرة</button><button id="share">شارك الاكتشاف</button></div>
+</div>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
 <script>
-const categories=[
-{n:'لغز ذكي',e:'🧩',c:'#6e45d9',items:[['لغز الأرقام','ما العدد الذي إذا ضربته في نفسه ثم أضفت إليه العدد نفسه كان الناتج 12؟','فكّر في المعادلة: س² + س = 12.'],['لغز بلا أقدام','شيء يسافر حول العالم ويبقى في زاويته، ما هو؟','إنه طابع البريد.'],['لغز الكلمات','ما الشيء الذي كلما أخذت منه كبر؟','الحفرة.']]},
-{n:'حقيقة عالمية',e:'🌍',c:'#e94e9b',items:[['لغة النحل','يتواصل نحل العسل عن مواقع الطعام بحركات تشبه الرقص.','ابحث عن «رقصة الاهتزاز» وكيف تحدد اتجاه الغذاء.'],['أعماق المحيط','لا يزال جزء كبير من قاع المحيط غير مستكشف تفصيلياً.','اكتشف كيف ترسم المركبات الآلية خرائط الأعماق.'],['ذاكرة الأخطبوط','للأخطبوط جهاز عصبي مدهش، وتوجد نسبة كبيرة من خلاياه العصبية في أذرعه.','ابحث عن طريقة حل الأخطبوط للمشكلات.']]},
-{n:'تجربة بسيطة',e:'🧪',c:'#10aebe',items:[['الفلفل والصابون','رش فلفلاً أسود على سطح ماء، ثم المس الماء بطرف إصبع عليه نقطة صابون.','راقب ابتعاد الفلفل بسبب تغيّر التوتر السطحي. لا تشرب ماء التجربة.'],['ألوان تمشي','ضع أطراف مناديل ورقية بين أكواب ماء ملوّن وأكواب فارغة.','راقب انتقال الماء بالألياف، وسجّل الزمن والنتيجة.'],['ظلّ الشمس','ضع جسماً ثابتاً في مكان آمن وارسم حدود ظله في أوقات مختلفة.','قارن اتجاه الظل وطوله خلال اليوم.']]},
-{n:'سؤال عميق',e:'💭',c:'#f3a92f',items:[['سؤال الزمن','لو استطعت إرسال رسالة واحدة إلى نفسك قبل خمس سنوات، ماذا ستقول؟','اكتب إجابة صادقة في جملة واحدة.'],['معنى النجاح','هل النجاح هو الوصول إلى الهدف أم الاستمرار في التعلّم؟ ولماذا؟','فكّر في مثال من الحياة اليومية.'],['الاختيار','هل تفضّل معرفة الحقيقة دائماً، حتى لو كانت صعبة؟','وازن بين قيمة المعرفة وأثرها.']]},
-{n:'تحدي تفكير',e:'🧠',c:'#8054dc',items:[['ثلاث استخدامات','اختر شيئاً قريباً منك واكتب له ثلاثة استخدامات غير معتادة.','امنح نفسك دقيقة واحدة، ولا تكرر الاستخدامات التقليدية.'],['بدّل القاعدة','اختر مشكلة يومية وحاول حلها بعكس الطريقة التي اعتدت عليها.','اكتب الحل المعتاد ثم اقلب افتراضاً واحداً.'],['اختصر الفكرة','اشرح موضوعاً تعرفه في عشر كلمات فقط.','احذف كل كلمة لا تضيف معنى.']]},
-{n:'سرّ غامض',e:'🔎',c:'#e85b76',items:[['لماذا نرى الوجوه؟','يميل الدماغ إلى رؤية أنماط مألوفة، مثل الوجوه، في أشياء عشوائية.','تُعرف هذه الظاهرة باسم الباريدوليا. ابحث عن أمثلة مصوّرة.'],['ألوان السماء','لون السماء يتغير مع زاوية ضوء الشمس وطول المسار الذي يقطعه الضوء في الغلاف الجوي.','اكتشف تشتت رايلي وعلاقته بزرقة السماء.'],['صوت الصمت','حتى في مكان هادئ تماماً قد تلاحظ أصواتاً خافتة من البيئة أو جسمك.','جرّب وصف ما تسمعه في مكان هادئ لمدة دقيقة.']]},
-{n:'مهمة إبداعية',e:'🎨',c:'#14a8a2',items:[['عنوان من ثلاث كلمات','ابتكر عنواناً لفيلم أو كتاب لم يوجد بعد، باستخدام ثلاث كلمات فقط.','اجعل العنوان يثير الفضول دون أن يشرح القصة.'],['ارسم فكرة','حوّل كلمة «المستقبل» إلى رسمة بسيطة خلال دقيقتين.','لا تهتم بجمال الرسم؛ ركّز على الفكرة.'],['قصة خاطفة','اكتب قصة قصيرة جداً تبدأ بعبارة: «لم يكن الباب هناك أمس…»','حاول إنهاء القصة في أربعة أسطر.']]},
-{n:'موضوع للنقاش',e:'🗣️',c:'#a16bdc',items:[['التعلّم المفتوح','هل يمكن أن يصبح الإنترنت معلماً أفضل من الفصل الدراسي؟','اذكر ميزة وتحدياً لكل طريقة.'],['المدن الخضراء','ما التغيير الواحد الذي يجعل مدينتك أكثر راحة للعيش؟','فكّر في النقل أو الأشجار أو المساحات العامة.'],['الذكاء الاصطناعي','ما المهمة التي تتمنى أن يساعدك الذكاء الاصطناعي فيها، وما القرار الذي يجب أن يبقى للإنسان؟','شارك رأيك مع شخص آخر واستمع إلى وجهة نظره.']]}
+const C=[
+['لغز','🧩','#6e45d9',['لغز الأرقام|ما العدد الموجب الذي إذا ضربته في نفسه ثم أضفت إليه العدد نفسه كان الناتج 12؟|العدد هو 3، لأن 9 + 3 = 12.','المسافر الثابت|شيء يسافر حول العالم ويبقى في زاويته، ما هو؟|طابع البريد.','كلما أخذت منه|ما الشيء الذي كلما أخذت منه كبر؟|الحفرة.']],
+['حقيقة','🌍','#e8468f',['لغة النحل|يدلّ نحل العسل رفاقه على مكان الطعام بحركات تشبه الرقص.|ابحث عن «رقصة الاهتزاز» وكيف تحدد الاتجاه.','أعماق المحيط|لا يزال جزء كبير من قاع المحيط غير مرسوم بالتفصيل.|اكتشف كيف ترسم المركبات الآلية خرائط الأعماق.','أذرع تفكر|نحو ثلثي الخلايا العصبية للأخطبوط توجد في أذرعه.|ابحث عن طريقة حل الأخطبوط للمشكلات.']],
+['تجربة','🧪','#0fa3b4',['الفلفل الهارب|رش فلفلاً على سطح ماء، ثم المسه بإصبع عليه صابون.|يهرب الفلفل لأن الصابون يغيّر التوتر السطحي. لا تشرب الماء.','ألوان تمشي|صِل بمناديل ورقية بين كوب ماء ملوّن وكوب فارغ.|ينتقل الماء عبر الألياف. سجّل الزمن والنتيجة.','ظل الشمس|ثبّت جسماً وارسم ظله في أوقات مختلفة من اليوم.|قارن اتجاه الظل وطوله، ولا تنظر إلى الشمس.']],
+['سؤال عميق','💭','#d98a12',['رسالة عبر الزمن|لو أرسلت رسالة واحدة إلى نفسك قبل خمس سنوات، ماذا ستقول؟|اكتبها في جملة صادقة واحدة.','معنى النجاح|هل النجاح في بلوغ الهدف أم في استمرار التعلم؟|فكّر في مثال من حياتك.','ثمن الحقيقة|هل تفضّل معرفة الحقيقة دائماً ولو كانت صعبة؟|وازن بين قيمة المعرفة وأثرها.']],
+['تحدي','🧠','#7a4be0',['ثلاثة استخدامات|اختر شيئاً قريباً واكتب له ثلاثة استخدامات غير معتادة.|أمامك دقيقة واحدة.','اقلب القاعدة|اختر مشكلة يومية وحلّها بعكس طريقتك المعتادة.|اقلب افتراضاً واحداً فقط.','عشر كلمات|اشرح موضوعاً تعرفه في عشر كلمات.|احذف كل كلمة لا تضيف معنى.']],
+['سر غامض','🔎','#d9486a',['وجوه في كل مكان|لماذا نرى وجوهاً في الغيوم والأشياء؟|إنها الباريدوليا: ميل الدماغ لرؤية أنماط مألوفة.','زرقة السماء|لماذا تبدو السماء زرقاء نهاراً؟|تشتت رايلي: الغلاف الجوي يبعثر الضوء الأزرق أكثر.','صوت الصمت|حتى في أهدأ مكان قد تسمع أصواتاً خافتة.|أنصت دقيقة وصِف ما تسمعه.']],
+['إبداع','🎨','#0e9c84',['ثلاث كلمات|ابتكر عنواناً لكتاب لم يُكتب بعد من ثلاث كلمات.|اجعله يثير الفضول ولا يشرح.','ارسم المستقبل|حوّل كلمة «المستقبل» إلى رسمة خلال دقيقتين.|ركّز على الفكرة لا الجمال.','قصة خاطفة|ابدأ قصة بعبارة: «لم يكن الباب هناك أمس…»|أنهها في أربعة أسطر.']],
+['نقاش','🗣️','#9a55d6',['معلم المستقبل|هل يمكن أن يكون الإنترنت معلماً أفضل من الفصل؟|اذكر ميزة وتحدياً لكل منهما.','المدينة الأجمل|ما التغيير الواحد الذي يجعل مدينتك أريح للعيش؟|فكّر في النقل والأشجار.','حدود الآلة|ما القرار الذي يجب أن يبقى للإنسان لا للذكاء الاصطناعي؟|استمع لرأي شخص آخر.']],
+['الفضاء','🪐','#3b63e0',['يوم أطول من سنة|يدور الزهرة حول نفسه أبطأ مما يدور حول الشمس.|يومه النجمي نحو 243 يوماً أرضياً وسنته نحو 225.','ضوء من الماضي|ضوء الشمس الذي تراه غادرها قبل نحو 8 دقائق.|فماذا عن ضوء النجوم البعيدة؟']],
+['التاريخ','🏺','#b8652a',['أعجوبة صامدة|من عجائب العالم القديم السبع، واحدة ما زالت قائمة. ما هي؟|الهرم الأكبر في الجيزة.','منارة العلم|أي مدينة ساحلية احتضنت أشهر مكتبة في العالم القديم؟|الإسكندرية.']],
+['جسمك','🫀','#c93c56',['أصغر عظمة|أين توجد أصغر عظمة في جسمك؟|في الأذن الوسطى، واسمها الرِّكاب.','بصمة اللسان|للسانك نمط سطحي يميّزك، مثل بصمة إصبعك.|يدرسه الباحثون كوسيلة محتملة للتعرف على الأشخاص.']],
+['الكنز','👑','#c99412',[]]
 ];
-const labels=document.getElementById('labels');
-categories.forEach((c,i)=>{const el=document.createElement('div');el.className='sector';el.style.transform='rotate('+(i*45-22.5)+'deg) translateX(16px)';el.innerHTML='<span>'+c.e+'</span>'+c.n;labels.appendChild(el)});
-const wheel=document.getElementById('wheel'),spin=document.getElementById('spin'),result=document.getElementById('result');
-let rotation=0,busy=false,current=null;
-const key='aqx_curiosity_discoveries_v1';
-function readHistory(){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return[]}}
-function toast(t){const x=document.getElementById('toast');x.textContent=t;x.style.display='block';clearTimeout(window._toast);window._toast=setTimeout(()=>x.style.display='none',2200)}
-function renderHistory(){const h=readHistory(),box=document.getElementById('history');document.getElementById('historyCount').textContent=h.length+' اكتشافات';if(!h.length){box.innerHTML='<div class="placeholder">ستظهر هنا آخر اكتشافاتك على هذا الجهاز.</div>';return}box.innerHTML=h.slice(0,12).map(x=>'<div class="history-item"><b>'+x.e+' '+x.title+'</b><small>'+x.cat+' · '+x.date+'</small></div>').join('')}
-function save(item,cat){let h=readHistory();h.unshift({title:item[0],cat:cat.n,e:cat.e,date:new Date().toLocaleDateString('ar-EG')});try{localStorage.setItem(key,JSON.stringify(h.slice(0,30)))}catch(e){}renderHistory()}
-function show(cat,item){current={cat,item};result.innerHTML='<div class="category">'+cat.e+' '+cat.n+'</div><h3>'+item[0]+'</h3><p>'+item[1]+'</p><div class="result-actions"><button class="small-btn primary" id="reveal">💡 اكشف التلميح / الفكرة</button><button class="small-btn" id="save">☆ احفظ الاكتشاف</button></div><p id="extra" style="display:none;margin-top:12px;padding:12px;border-radius:15px;background:#fff;color:#65547d">'+item[2]+'</p>';document.getElementById('reveal').onclick=()=>{const x=document.getElementById('extra');x.style.display=x.style.display==='none'?'block':'none';document.getElementById('reveal').textContent=x.style.display==='none'?'💡 اكشف التلميح / الفكرة':'إخفاء التلميح'};document.getElementById('save').onclick=()=>{save(item,cat);toast('أُضيف إلى سجل اكتشافاتك على هذا الجهاز')}}
-spin.addEventListener('click',()=>{if(busy)return;busy=true;spin.disabled=true;spin.textContent='✨ العجلة تدور…';const idx=Math.floor(Math.random()*categories.length),cat=categories[idx],item=cat.items[Math.floor(Math.random()*cat.items.length)];const sector=360/categories.length;const target=360*6+(360-(idx*sector+sector/2));rotation+=target;wheel.style.transform='rotate('+rotation+'deg)';setTimeout(()=>{show(cat,item);busy=false;spin.disabled=false;spin.textContent='🎡 أدر مرة أخرى';},5100)});
-renderHistory();
+const $=id=>document.getElementById(id),N=C.length,S=360/N,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const P=(a,r)=>[r*Math.sin(a*Math.PI/180),-r*Math.cos(a*Math.PI/180)].map(v=>v.toFixed(1)).join(' ');
+let disc='',bulbs='';
+C.forEach(([n,e,c],i)=>{const a=i*S;disc+=`<path d="M0 0L${P(a-S/2,172)}A172 172 0 0 1 ${P(a+S/2,172)}Z" fill="${c}" stroke="#ffe7a0" stroke-width="1.5"/><g transform="rotate(${a-90})"><text x="108" y="5" text-anchor="middle">${n}</text><text x="153" y="6" text-anchor="middle" transform="rotate(90 153 0)">${e}</text></g>`});
+for(let i=0;i<24;i++){const[x,y]=P(i*15,183).split(' ');bulbs+=`<circle class="bulb" cx="${x}" cy="${y}" r="4"/>`}
+$('stage').innerHTML=`<svg viewBox="-200 -200 400 400" role="img" aria-label="عجلة الفضول"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2b8"/><stop offset=".35" stop-color="#b9832c"/><stop offset=".65" stop-color="#ffe291"/><stop offset="1" stop-color="#8a5a12"/></linearGradient><radialGradient id="s"><stop offset=".3" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient></defs><circle r="183" fill="none" stroke="url(#g)" stroke-width="22"/><g id="disc">${disc}</g><circle r="172" fill="url(#s)" pointer-events="none"/>${bulbs}<path id="pin" d="M-17-199H17L0-158Z" fill="url(#g)" stroke="#fff" stroke-width="2"/></svg><button class="hub" id="hub" aria-label="أدر العجلة">AQX</button>`;
+
+let store={k:0,seen:[],mute:false};
+try{Object.assign(store,JSON.parse(localStorage.getItem('aqx_wheel_v2')))}catch(e){}
+const save=()=>{try{localStorage.setItem('aqx_wheel_v2',JSON.stringify(store))}catch(e){}};
+function stats(){const r=store.k<10?'مستكشف':store.k<30?'باحث':store.k<70?'حكيم':'أسطورة';$('stats').textContent=`🗝️ ${store.k} مفتاح، رتبتك: ${r}`;$('mute').textContent=store.mute?'🔇 صامت':'🔊 الصوت'}
+let ac;
+function tone(f,d=.05,t=0,v=.08){if(store.mute||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}
+
+let rot=0,busy=false,found;
+function pick(i){let j=i,gold=i===N-1;if(gold)j=Math.floor(Math.random()*(N-1));const[n,e,,list]=C[j];let ids=list.map((_,x)=>j+'-'+x),fresh=ids.filter(x=>!store.seen.includes(x));if(!fresh.length){store.seen=store.seen.filter(x=>!ids.includes(x));fresh=ids}const id=fresh[Math.floor(Math.random()*fresh.length)];store.seen.push(id);const[t,b,h]=list[id.split('-')[1]].split('|');return{n,e,t,b,h,gold,c:gold?'#ffcf5c':C[j][2],pts:gold?5:1}}
+function spin(){if(busy)return;busy=true;close();$('spin').disabled=$('hub').disabled=true;$('spin').textContent='العجلة تدور…';$('stage').classList.add('spinning');
+try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+const i=Math.floor(Math.random()*N),from=rot,jit=(Math.random()-.5)*S*.7;
+const to=from+360*(calm?1:7)+((360-i*S+jit-from)%360+360)%360,dur=calm?900:6200,t0=performance.now();let last=Math.floor((from+S/2)/S);
+requestAnimationFrame(function step(now){const p=Math.min(Math.max((now-t0)/dur,0),1);rot=from+(to-from)*(1-Math.pow(1-p,4));$('disc').style.transform=`rotate(${rot}deg)`;
+const tick=Math.floor((rot+S/2)/S);if(tick!==last){last=tick;tone(900);$('pin').animate?.([{transform:'rotate(-18deg)'},{transform:'rotate(0)'}],110)}
+if(p<1)return requestAnimationFrame(step);
+found=pick(i);store.k+=found.pts;save();stats();setTimeout(open,450)})}
+function open(){const f=found;$('card').style.setProperty('--c',f.c);$('icon').textContent=f.gold?'👑':f.e;$('tag').textContent=(f.gold?'كنز ذهبي: ':'')+f.n+` (+${f.pts} 🗝️)`;$('title').textContent=f.t;$('body').textContent=f.b;$('hint').textContent=f.h;$('hint').hidden=true;$('share').textContent='شارك الاكتشاف';
+$('veil').hidden=false;$('app').inert=true;$('again').focus();[523,659,784,1047].forEach((n,x)=>tone(n,.5,x*.11));boom(f.gold?260:130,f.c);
+busy=false;$('spin').disabled=$('hub').disabled=false;$('spin').textContent='أدر العجلة';$('stage').classList.remove('spinning')}
+function close(){$('veil').hidden=true;$('app').inert=false}
+
+const fx=$('fx').getContext('2d'),sky=$('sky').getContext('2d');let bits=[],raf;
+function size(){for(const id of['fx','sky']){$(id).width=innerWidth;$(id).height=innerHeight}for(let i=0;i<140;i++){sky.fillStyle=`rgba(255,240,200,${Math.random()*.8})`;sky.fillRect(Math.random()*innerWidth,Math.random()*innerHeight,2,2)}}
+function boom(n,c){if(calm)return;cancelAnimationFrame(raf);bits=Array.from({length:n},()=>{const a=Math.random()*6.28,v=3+Math.random()*11;return{x:innerWidth/2,y:innerHeight*.4,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,l:70+Math.random()*60,c:[c,'#ffcf5c','#fff','#ff4fa3'][Math.random()*4|0],s:3+Math.random()*6}});draw()}
+function draw(){fx.clearRect(0,0,innerWidth,innerHeight);bits=bits.filter(b=>b.l-->0);for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vx*=.97;b.vy=b.vy*.97+.25;fx.fillStyle=b.c;fx.globalAlpha=Math.min(1,b.l/40);fx.fillRect(b.x,b.y,b.s,b.s*Math.abs(Math.sin(b.l/6))+1)}if(bits.length)raf=requestAnimationFrame(draw)}
+
+$('spin').onclick=$('hub').onclick=$('again').onclick=spin;
+$('disc').onclick=spin;
+$('close').onclick=()=>{close();$('spin').focus()};
+$('veil').onclick=e=>{if(e.target===$('veil'))close()};
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('reveal').onclick=()=>$('hint').hidden=!$('hint').hidden;
+$('share').onclick=async()=>{const text=`${found.e} ${found.t}\n${found.b}\n\nاكتشفتها في عجلة الفضول AQX`;try{if(navigator.share)await navigator.share({text,url:location.href});else{await navigator.clipboard.writeText(text+'\n'+location.href);$('share').textContent='تم النسخ'}}catch(e){if(e.name!=='AbortError')$('share').textContent='تعذّرت المشاركة'}};
+$('mute').onclick=()=>{store.mute=!store.mute;save();stats()};
+addEventListener('resize',size);size();stats();
 </script>
-</body></html>
+</body>
+</html>
