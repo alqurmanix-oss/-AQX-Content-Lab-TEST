@@ -196,7 +196,7 @@ let C=[],items=[],rot=0,busy=false,found,ac;
 let store={k:0,seen:[],mute:false,favorites:[]};
 try{Object.assign(store,JSON.parse(localStorage.getItem('aqx_wheel_v2')))}catch(e){}
 const save=()=>{try{localStorage.setItem('aqx_wheel_v2',JSON.stringify(store))}catch(e){}};
-async function api(path){
+async function contentApi(path){
  const res=await fetch(SUPABASE_URL+'/rest/v1/'+path,{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});
  if(!res.ok)throw new Error('تعذر تحميل المحتوى ('+res.status+')');
  return res.json();
@@ -205,8 +205,8 @@ async function loadContent(){
  $('spin').disabled=true;$('spin').textContent='تحميل المحتوى…';
  try{
   const data=await Promise.all([
-   api('aqx_curiosity_sectors?select=id,sector_key,name,icon,color,description,sort_order&is_active=eq.true&order=sort_order.asc'),
-   api('aqx_curiosity_items?select=id,sector_id,title,intro,details,reveal,difficulty,tags&is_published=eq.true&order=created_at.asc')
+   contentApi('aqx_curiosity_sectors?select=id,sector_key,name,icon,color,description,sort_order&is_active=eq.true&order=sort_order.asc'),
+   contentApi('aqx_curiosity_items?select=id,sector_id,title,intro,details,reveal,difficulty,tags&is_published=eq.true&order=created_at.asc')
   ]);
   C=data[0];items=data[1];
   C=C.filter(s=>items.some(x=>x.sector_id===s.id));
