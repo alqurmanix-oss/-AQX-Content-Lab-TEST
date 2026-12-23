@@ -59,7 +59,7 @@ button:disabled{cursor:wait}button:focus-visible{outline:3px solid #fff;outline-
 .aqx-ad-progress span{display:block;width:100%;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff4fa3,#ffcf5c);transform-origin:right;animation:aqxAdCountdown 10s linear forwards}
 @keyframes aqxAdCountdown{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 @media(prefers-reduced-motion:reduce){.aqx-ad-progress span{animation-duration:10s}}
-.meta{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;color:#d8caf7;font-size:.92rem}.favorite-page{display:flex;align-items:center;gap:7px;padding:5px 10px;border:1px solid #ffcf5c66;border-radius:18px;background:linear-gradient(135deg,#ffffff12,#ffcf5c12);box-shadow:0 5px 18px #0003}.favorite-page-label{color:#ffe6a0;font-weight:800;font-size:.88rem;white-space:nowrap}.favorite-page iframe{display:block;width:180px;height:70px;border:0;overflow:hidden;background:transparent}
+.meta{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;color:#d8caf7;font-size:.92rem}.favorite-page{display:flex;align-items:center;gap:7px;padding:5px 10px;border:1px solid #ffcf5c66;border-radius:18px;background:transparent!important;box-shadow:none}.favorite-page-label{color:#ffe6a0;font-weight:800;font-size:.88rem;white-space:nowrap}.favorite-page iframe{display:block;width:180px;height:70px;border:0!important;overflow:hidden;background:transparent!important;color-scheme:dark}
 .mute{background:none;border:1px solid #ffffff38;color:inherit;border-radius:30px;padding:5px 12px;font:inherit;cursor:pointer}
 .veil{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:18px;background:#05011599;backdrop-filter:blur(12px);overflow:auto}
 .veil[hidden]{display:none}
@@ -227,11 +227,11 @@ function mountFavoriteSave(){
  page.searchParams.set('mode','save');
  page.searchParams.set('url',location.href);
  page.searchParams.set('title',document.title);
- page.searchParams.set('v','22');
+ page.searchParams.set('v','23');
  frame.src=page.href;frame.width='180';frame.height='70';
- frame.title='AQX Favorites - Add to your collection';
+ frame.title='أضف إلى مختاراتك';
  frame.loading='eager';
- frame.style.cssText='width:180px;height:70px;border:0;overflow:hidden;background:transparent;';
+ frame.style.cssText='display:block;width:180px;height:70px;border:0!important;overflow:hidden;background:transparent!important;color-scheme:dark;';
  frame.setAttribute('allow','storage-access');
  host.appendChild(frame);
 }
