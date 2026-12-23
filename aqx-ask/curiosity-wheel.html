@@ -72,9 +72,8 @@ button:disabled{cursor:wait}button:focus-visible{outline:3px solid #fff;outline-
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
 .acts button{border:1px solid #ffffff33;border-radius:30px;padding:11px;background:#ffffff10;color:#fff;font:800 .95rem Tajawal;cursor:pointer}
 .acts .main{grid-column:1/-1;border:0;color:#2b1200;background:linear-gradient(#fff0b0,#ffbd3d)}
-.acts .favorite{grid-column:1/-1;border:1px solid #ffcf5c;background:linear-gradient(120deg,#ffffff12,#ffcf5c22);color:#ffe6a0;font-weight:800;transition:background .2s,border-color .2s,transform .2s}
-.acts .favorite.saved{background:linear-gradient(120deg,#ffcf5c,#ffe9a8);color:#351b00;border-color:#fff0b0}
-.acts .favorite:active{transform:scale(.98)}
+.acts .favorite-embed{grid-column:1/-1;display:flex;justify-content:center;align-items:center;min-height:70px;padding:4px 0}
+.acts .favorite-embed iframe{display:block;width:180px;height:70px;max-width:100%;border:0;overflow:hidden;background:transparent}
 .x{position:absolute;top:12px;left:14px;width:36px;height:36px;border-radius:50%;border:0;background:#ffffff18;color:#fff;font-size:1.2rem;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important}}
 </style>
@@ -93,7 +92,7 @@ button:disabled{cursor:wait}button:focus-visible{outline:3px solid #fff;outline-
 <div class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="title">
 <button class="x" id="close" aria-label="إغلاق">×</button>
 <div class="icon" id="icon"></div><div class="tag" id="tag"></div><h2 id="title"></h2><p id="body"></p><p id="details" style="margin-top:12px;color:#e2d7fa;line-height:1.9"></p><p class="hint" id="hint" hidden></p>
-<div class="acts"><button class="main" id="again">لفّة جديدة</button><button class="favorite" id="favorite" type="button" aria-pressed="false">☆ أضف إلى مفضلتي</button><button id="reveal">اكشف الإجابة أو الفكرة</button><button id="share">شارك الاكتشاف</button></div>
+<div class="acts"><button class="main" id="again">لفّة جديدة</button><div class="favorite-embed" id="aqxFavoriteSave" aria-label="حفظ الاكتشاف في المفضلة"></div><button id="reveal">اكشف الإجابة أو الفكرة</button><button id="share">شارك الاكتشاف</button></div>
 </div>
 </div>
 <div class="aqx-ad-overlay" id="aqxAdOverlay" hidden>
@@ -212,7 +211,7 @@ function open(){
  $('hint').textContent=x.reveal||'اكتشاف جديد من قاعدة عجلة الفضول.';
  $('hint').hidden=true;
  $('share').textContent='شارك الاكتشاف';
- updateFavoriteButton();
+ mountFavoriteSave(x);
  $('veil').hidden=false;$('app').inert=true;$('again').focus();
  [523,659,784,1047].forEach((n,i)=>tone(n,.5,i*.11));
  boom(f.gold?260:130,s.color);
@@ -223,19 +222,20 @@ $('spin').onclick=spin;
 $('close').onclick=()=>{close();$('spin').focus()};
 $('veil').onclick=e=>{if(e.target===$('veil'))close()};
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-function updateFavoriteButton(){
- const saved=!!(found&&Array.isArray(store.favorites)&&store.favorites.includes(found.item.id));
- const btn=$('favorite');if(!btn)return;
- btn.classList.toggle('saved',saved);btn.setAttribute('aria-pressed',String(saved));
- btn.textContent=saved?'★ محفوظة في مفضلتي':'☆ أضف إلى مفضلتي';
+function mountFavoriteSave(item){
+ const host=$('aqxFavoriteSave');if(!host)return;
+ host.replaceChildren();
+ const frame=document.createElement('iframe');
+ const page=new URL('https://favorites.alqurmanix.com/guest/embed.html');
+ page.searchParams.set('mode','save');
+ page.searchParams.set('url',location.href);
+ page.searchParams.set('title',item&&item.title?item.title:document.title);
+ frame.src=page.href;frame.width='180';frame.height='70';
+ frame.title='AQX Favorites - Save';frame.loading='lazy';
+ frame.style.cssText='width:180px;height:70px;border:0;overflow:hidden;background:transparent;';
+ frame.setAttribute('allow','storage-access');
+ host.appendChild(frame);
 }
-$('favorite').onclick=()=>{
- if(!found)return;
- if(!Array.isArray(store.favorites))store.favorites=[];
- const id=found.item.id,idx=store.favorites.indexOf(id);
- if(idx===-1){store.favorites.push(id)}else{store.favorites.splice(idx,1)}
- save();updateFavoriteButton();
-};
 $('again').onclick=spin;
 $('reveal').onclick=()=>$('hint').hidden=!$('hint').hidden;
 $('share').onclick=async()=>{
