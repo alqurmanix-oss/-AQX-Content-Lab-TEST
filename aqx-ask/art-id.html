@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline' https://cdnjs.cloudflare.com;style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src data: blob:;base-uri 'none';form-action 'none';object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline' https:;style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src data: blob: https:;frame-src https:;connect-src https:;base-uri 'none';form-action 'none';object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>AQX ART ID | صمّم بطاقتك الفنية وهويتك الإبداعية مجانًا</title>
 <meta name="description" content="صمّم بطاقة فنية فاخرة بهويتك الإبداعية مجانًا: صورتك وأعمالك ومهاراتك في تصاميم ملكية، ثم نزّلها أو شاركها من هاتفك. AQX ART ID.">
@@ -19,7 +19,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=El+Messiri:wght@500;700&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#18345f;--gold:#a97c25;--line:#e3d6b8}
-*{box-sizing:border-box}
+*{box-sizing:border-box}/* AQX ad interstitial */
+#adGate{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(26,42,66,.20);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+#adGate.show{display:flex}
+#adCard{position:relative;width:min(92vw,430px);padding:24px 18px 18px;border:1px solid #e3d6b8;border-radius:24px;background:linear-gradient(145deg,#fffdf8,#f7eedb);box-shadow:0 24px 80px #152d4b38;text-align:center}
+#adCard:before{content:"";position:absolute;inset:7px;border:1px solid #eadbb9;border-radius:18px;pointer-events:none}
+#adSlot{position:relative;z-index:1;width:300px;height:250px;max-width:100%;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:12px;background:#fff}
+#adSlot iframe{max-width:100%;border:0}
+#adProgress{position:relative;z-index:1;width:100%;height:7px;margin-top:18px;border-radius:20px;background:#e8dfce;overflow:hidden}
+#adProgressFill{height:100%;width:100%;border-radius:20px;background:linear-gradient(90deg,#c39742,#f1d58f);transform:scaleX(1);transform-origin:right center}
+@media(max-width:360px){#adCard{padding:18px 12px}#adSlot{transform:scale(.94);transform-origin:center}}
+
 body{margin:0;font-family:'El Messiri',sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 0,#fff 0,transparent 35%),radial-gradient(circle at 95% 25%,#d9e6fb 0,transparent 40%),#f3ecdd fixed;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 header,main,footer{max-width:1120px;margin:auto;padding:16px}
 header{display:flex;justify-content:space-between;align-items:center;font-weight:800}
@@ -271,6 +281,37 @@ async function start(){
  draw();drawG();if(shared)say(cloudLoaded?'تم تحميل البطاقة الفنية من قاعدة بيانات AQX.':'تعرض الآن بطاقة تمت مشاركتها معك.');
 }
 start();
+})();
+</script>
+<div id="adGate" aria-hidden="true">
+ <div id="adCard">
+  <div id="adSlot"></div>
+  <div id="adProgress" role="progressbar" aria-label=" " aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div id="adProgressFill"></div></div>
+ </div>
+</div>
+<script>
+(function(){
+ const gate=document.getElementById('adGate'),slot=document.getElementById('adSlot'),fill=document.getElementById('adProgressFill'),bar=document.getElementById('adProgress');
+ if(!gate||!slot||!fill)return;
+ let start=0,raf=0;
+ function close(){gate.classList.remove('show');gate.setAttribute('aria-hidden','true');cancelAnimationFrame(raf)}
+ function tick(now){
+  if(!start)start=now;
+  const left=Math.max(0,1-(now-start)/15000);
+  fill.style.transform='scaleX('+left+')';
+  bar.setAttribute('aria-valuenow',String(Math.round(left*100)));
+  if(left>0)raf=requestAnimationFrame(tick);else close();
+ }
+ function showAd(){
+  gate.classList.add('show');gate.setAttribute('aria-hidden','false');
+  window.atOptions={key:'f58a7c9dcb0bff77ad7aa431c5fadd9c',format:'iframe',height:250,width:300,params:{}};
+  const script=document.createElement('script');
+  script.async=true;script.dataset.cfasync='false';
+  script.src='https://bicea.org/22/f58a7c9dcb0bff77ad7aa431c5fadd9c';
+  slot.appendChild(script);
+  start=0;raf=requestAnimationFrame(tick);
+ }
+ window.setTimeout(showAd,1200);
 })();
 </script>
 </body>
