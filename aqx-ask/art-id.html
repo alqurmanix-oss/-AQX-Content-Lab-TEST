@@ -16,20 +16,20 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2318345f'/%3E%3Cpath d='M32 7l7 18 18 7-18 7-7 18-7-18-18-7 18-7z' fill='%23e6c374'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"AQX ART ID","applicationCategory":"DesignApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل تُرفع صوري إلى خادم؟","acceptedAnswer":{"@type":"Answer","text":"لا، تتم معالجة الصور داخل متصفحك فقط."}},{"@type":"Question","name":"كيف أشارك بطاقتي؟","acceptedAnswer":{"@type":"Answer","text":"اضغط مشاركة لإرسالها كصورة، أو نزّلها على جهازك."}}]}]}</script>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=El+Messiri:wght@500;700&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#18345f;--gold:#a97c25;--line:#e3d6b8}
 *{box-sizing:border-box}
-body{margin:0;font-family:Tajawal,sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 0,#fff 0,transparent 35%),radial-gradient(circle at 95% 25%,#d9e6fb 0,transparent 40%),#f3ecdd fixed;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body{margin:0;font-family:'El Messiri',sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 0,#fff 0,transparent 35%),radial-gradient(circle at 95% 25%,#d9e6fb 0,transparent 40%),#f3ecdd fixed;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 header,main,footer{max-width:1120px;margin:auto;padding:16px}
 header{display:flex;justify-content:space-between;align-items:center;font-weight:800}
 a{color:var(--gold)}
-h1{font:700 clamp(2.3rem,8vw,4.6rem)/1.35 'Aref Ruqaa',serif;text-align:center;margin:8px 0}
+h1{font:700 clamp(2.3rem,8vw,4.6rem)/1.35 'Amiri',serif;text-align:center;margin:8px 0}
 .sub{text-align:center;margin:0 0 24px;font-size:1.1rem}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
 section{min-width:0}
 .panel{background:#fffdf8e8;border:1px solid var(--line);outline:1px solid var(--line);outline-offset:5px;border-radius:26px 6px;padding:20px;box-shadow:0 30px 70px #6b541f22}
-h2{font:700 1.5rem 'Aref Ruqaa',serif;margin:20px 0 8px}
+h2{font:700 1.5rem 'Amiri',serif;margin:20px 0 8px}
 h2:first-child{margin-top:0}
 input,textarea{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:9px}
 :focus-visible,label:focus-within{outline:3px solid #3478d4;outline-offset:2px}
@@ -41,7 +41,7 @@ input,textarea{width:100%;font:inherit;color:inherit;background:#fff;border:1px 
 .up button{position:absolute;top:4px;left:4px;width:28px;height:28px;border:0;border-radius:50%;background:#fff;color:#a12c3c;cursor:pointer;display:none}
 .up.full button{display:block}
 .row{display:flex;flex-wrap:wrap;gap:8px}
-.row button{font:800 .95rem Tajawal,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:30px;padding:10px 16px;cursor:pointer}
+.row button{font:800 .95rem El Messiri,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:30px;padding:10px 16px;cursor:pointer}
 .row button[aria-pressed=true]{background:var(--ink);color:#ffe8ae}
 .row .main{background:linear-gradient(120deg,#f8e6b0,#c89d45,#f4dc98);color:#35250a;border:0;flex:1}
 .sw{width:42px;height:42px;padding:0!important;border:3px solid #fff!important;box-shadow:0 0 0 1px var(--line)}
@@ -102,7 +102,7 @@ details p{font-weight:400}
 let x;
 const $=id=>document.getElementById(id),cv=$('cv'),KEY='aqx_art_id_v2';
 const F=['name','title','bio','skills','handle'];
-const T=['👑 الملكية','💎 الياقوت','📰 غلاف المجلة','⚡ القطرية','🏆 شهادة المبدع'],C=['#eef3fb','#0d2a66','#111f45','#f3f7ff','#fbf3dc'],Z=['بطاقة','ستوري'];
+const T=['👑 عاج ملكي','🕌 قصر الأندلس','𓂀 كنز فرعوني','💎 ماسة قزحية','🖼️ تحفة المتحف'],C=['#f6edd5','#0f3f9e','#dcae55','#e9f3ff','#0d5a47'],Z=['بطاقة','ستوري'];
 const IDEAS=['أرسم ما تعجز الكلمات عن قوله.','أحوّل الفكرة الصغيرة إلى أثر كبير.','بين الضوء والظل أبحث عن حكايتي.','أصمم لأن الجمال لغة يفهمها الجميع.','كل عمل عندي نافذة على عالم جديد.'];
 let s={th:0,sz:0},pts=0,day='',img=Array(7).fill(''),pics=[],qrImg=null;
 x=document.getElementById('cv').getContext('2d');
@@ -116,46 +116,70 @@ const level=()=>pts<50?'مبدع صاعد':pts<120?'محترف مميز':'أسط
 function grad(y,h,...c){const g=x.createLinearGradient(0,y,0,y+h);c.forEach((v,i)=>g.addColorStop(i/(c.length-1),v));return g}
 const gold=(y,h)=>grad(y,h,'#fff0b8','#d9a93c','#94681a','#f3d373');
 function box(a,b,w,h,r,fill,line,lw=6){x.beginPath();x.roundRect(a,b,w,h,r);if(fill){x.fillStyle=fill;x.fill()}if(line){x.strokeStyle=line;x.lineWidth=lw;x.stroke()}}
-function text(t,a,b,size,color,font='Tajawal',w=800,max=900){x.fillStyle=color;x.font=`${w} ${size}px "${font}"`;x.fillText(t,a,b,max)}
+function text(t,a,b,size,color,font='El Messiri',w=800,max=900){x.fillStyle=color;x.font=`${w} ${size}px "${font}"`;x.fillText(t,a,b,max)}
 function cover(i,a,b,w,h){const k=Math.max(w/i.width,h/i.height),sw=w/k,sh=h/k;x.drawImage(i,(i.width-sw)/2,(i.height-sh)/2,sw,sh,a,b,w,h)}
-function face(cx,cy,r,hex){const p=()=>{x.beginPath();if(hex){for(let i=0;i<6;i++){const a=Math.PI/3*i-Math.PI/2;x.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r)}x.closePath()}else x.arc(cx,cy,r,0,7)};
- x.save();p();x.fillStyle=grad(cy-r,r*2,'#4aa3ff',BL);x.fill();x.clip();if(pics[0])cover(pics[0],cx-r,cy-r,r*2,r*2);else text('👤',cx,cy+r*.3,r,'#fff');x.restore();
- p();x.strokeStyle=gold(cy-r,r*2);x.lineWidth=16;x.stroke()}
-function crown(cx,y){x.beginPath();[[-85,0],[-105,-95],[-48,-48],[0,-125],[48,-48],[105,-95],[85,0]].forEach(([a,b])=>x.lineTo(cx+a,y+b));x.closePath();x.fillStyle=gold(y-125,125);x.fill();for(const [a,b] of[[-105,-100],[0,-132],[105,-100]]){x.beginPath();x.arc(cx+a,y+b,13,0,7);x.fill()}}
-function medal(cx,cy){text('🌿',cx-78,cy+55,80,GD);text('🌿',cx+78,cy+55,80,GD);x.beginPath();x.arc(cx,cy,78,0,7);x.fillStyle=gold(cy-78,156);x.fill();x.lineWidth=5;x.strokeStyle='#fff3c4';x.stroke();text('★',cx,cy-22,34,'#fff');text('AQX',cx,cy+30,48,'#6d4a0d')}
-function logo(cx,y,c){x.direction='ltr';text('AQX',cx,y,118,c);x.direction='rtl';x.beginPath();x.moveTo(cx-150,y+22);x.quadraticCurveTo(cx+90,y+50,cx+155,y-75);x.strokeStyle=GD;x.lineWidth=9;x.stroke();text('★',cx+158,y-68,54,GD)}
-function ribbon(y){x.beginPath();x.moveTo(20,y);x.quadraticCurveTo(540,y+70,1060,y-10);x.lineTo(1030,y+55);x.lineTo(1060,y+105);x.quadraticCurveTo(540,y+185,20,y+115);x.lineTo(65,y+60);x.closePath();x.fillStyle=grad(y,160,'#2b6ee8','#0a2a78');x.fill();x.strokeStyle=GD;x.lineWidth=5;x.stroke();text('★ أبدع .. شارك .. ألهم العالم ★',540,y+103,50,'#fff')}
-function rows(y,ink,step=88,w=850){const r=1080-(1080-w)/2;x.textAlign='right';[['👤','الاسم الفني',val('name','مبدع AQX')],['⭐','اللقب',val('title','صانع الأفكار')],['🎨','مجالات الإبداع',val('skills','تصميم - برمجة - محتوى')],['🏅','المستوى',level()]].forEach(([e,k,v],i)=>{const b=y+i*step;text(e,r,b,40,ink);text(k+' : '+v,r-65,b,38,ink,'Tajawal',800,w-70);x.fillStyle=GD;x.fillRect(r-w,b+24,w,2)});x.textAlign='center'}
-function extra(y,c){text(val('bio','كل فكرة عندي تستحق أن تُرى'),540,y,32,c,'Tajawal',500,760);x.direction='ltr';text(val('handle','alqurmanix.com'),540,y+46,30,c);x.direction='rtl'}
-function qr(a,b){if(!qrImg)return;box(a,b,120,120,14,'#fff',GD,3);x.drawImage(qrImg,a+10,b+10,100,100)}
+const NM=()=>val('name','مبدع AQX'),TT=()=>val('title','صانع الأفكار'),SK=()=>val('skills','تصميم • برمجة • محتوى'),HD=()=>val('handle','alqurmanix.com');
+function foil(a,b,c,d){const g=x.createLinearGradient(a,b,c,d);['#8d6214','#f7dc8a','#a87a1e','#fff6c8','#c99a32','#7a5310','#f1cf73'].forEach((v,i)=>g.addColorStop(i/6,v));return g}
+function lux(t,a,b,size,fill,font='Amiri',max=880){x.save();x.shadowColor='#0007';x.shadowBlur=10;x.shadowOffsetY=5;text(t,a,b,size,fill||foil(a-300,b-size,a+300,b+20),font,700,max);x.restore()}
+function line(pts,fill,stroke,w=4,close=true){x.beginPath();pts.forEach(p=>x.lineTo(...p));if(close)x.closePath();if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.strokeStyle=stroke;x.lineWidth=w;x.stroke()}}
+function circ(a,b,r,fill,stroke,w=3){x.beginPath();x.arc(a,b,r,0,7);if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.strokeStyle=stroke;x.lineWidth=w;x.stroke()}}
+const poly=(cx,cy,r,n,rot=0,r2=r)=>Array.from({length:n},(_,i)=>{const a=rot+i*2*Math.PI/n,q=i%2?r2:r;return[cx+Math.cos(a)*q,cy+Math.sin(a)*q]});
+function glint(a,b,r){x.save();x.shadowColor='#fff';x.shadowBlur=r;line(poly(a,b,r,8,-Math.PI/2,r*.12),'#fff');x.restore()}
+function photo(path,a,b,w,h){x.save();path();x.fillStyle=grad(b,h,'#5d8fe0','#132c66');x.fill();x.clip();if(pics[0])cover(pics[0],a,b,w,h);else text([...NM()][0],a+w/2,b+h*.66,h*.45,'#f7dc8a','Amiri',700);x.restore();x.save();x.shadowColor='#0008';x.shadowBlur=30;path();x.strokeStyle=foil(a,b,a+w,b+h);x.lineWidth=18;x.stroke();x.restore();path();x.strokeStyle='#fff3c4';x.lineWidth=3;x.stroke()}
+const arch=(cx,top,w,h)=>()=>{const l=cx-w/2,r=cx+w/2,m=top+w*.55;x.beginPath();x.moveTo(l,top+h);x.lineTo(l,m);x.bezierCurveTo(l,top+w*.15,cx-w*.12,top+w*.18,cx,top);x.bezierCurveTo(cx+w*.12,top+w*.18,r,top+w*.15,r,m);x.lineTo(r,top+h);x.closePath()};
+const full=f=>box(0,-285,1080,1920,0,f);
+function glow(a,b,r,c){const g=x.createRadialGradient(a,b,0,a,b,r);g.addColorStop(0,c);g.addColorStop(1,'#fff0');full(g)}
+function foot(c,y=1270){text(val('bio','كل فكرة عندي تستحق أن تُرى'),540,y-48,31,c,'El Messiri',500,700);x.direction='ltr';text(HD(),540,y,28,c,'El Messiri',700,600);x.direction='rtl'}
 const ART=[
-()=>{box(0,0,1080,1350,0,grad(0,1350,'#fff','#dfe8f8'));
- for(const [e,a,b] of[['🎨',95,200],['🖌️',985,210],['📷',85,1140],['🏆',995,1140]])text(e,a,b,115,GD);
- box(495,-20,90,190,10,grad(0,190,'#0a2a78','#2b6ee8'),GD);
- box(90,190,900,990,70,'#fff',gold(190,990),18);box(470,140,140,100,22,gold(140,100));
- face(300,420,165);crown(300,262);logo(730,360,BL);text('بطاقتي الفنية',730,490,70,BL,'Aref Ruqaa',700,460);box(550,520,360,70,35,gold(520,70));text('My Artistic Card',730,567,36,'#10204d');
- rows(690,'#10204d',84,800);extra(1035,BL);ribbon(1140);medal(880,1085);qr(130,1010)},
-()=>{box(0,0,1080,1350,0,grad(0,1350,'#1b56c4','#06153d'));box(40,40,1000,1270,50,null,gold(40,1270),12);
- logo(540,185,'#fff');face(540,470,220,true);crown(540,258);
- text(val('name','مبدع AQX'),540,805,88,'#ffe9a8','Aref Ruqaa',700);text(val('title','صانع الأفكار'),540,875,42,'#fff');
- box(120,920,840,80,40,gold(920,80));text(val('skills','تصميم - برمجة - محتوى'),540,972,36,'#10204d','Tajawal',800,780);
- text('🏅 '+level(),540,1070,40,'#ffe9a8');extra(1150,'#fff');qr(80,1140);medal(940,1180)},
-()=>{box(0,0,1080,1350,0,grad(0,1350,'#3b7be0','#0b1c4d'));if(pics[0])cover(pics[0],0,0,1080,1350);else text('👤',540,760,420,'#fff');
- box(0,0,1080,330,0,grad(0,330,'#06122fee','#06122f00'));box(0,720,1080,630,0,grad(720,630,'#06122f00','#06122ff5','#06122f'));
- logo(540,175,'#fff');text('بطاقتي الفنية',540,265,46,'#ffe9a8');
- text(val('name','مبدع AQX'),540,975,110,'#fff','Aref Ruqaa',700);box(240,1010,600,72,8,gold(1010,72));text(val('title','صانع الأفكار'),540,1060,40,'#10204d','Tajawal',800,560);
- text(val('skills','تصميم - برمجة - محتوى'),540,1145,36,'#fff');text('★ '+level()+' ★',540,1205,34,'#ffd86b');extra(1260,'#dce8ff');box(24,24,1032,1302,0,null,GD,6)},
-()=>{box(0,0,1080,1350,0,'#fff');x.beginPath();x.moveTo(0,0);x.lineTo(1080,0);x.lineTo(1080,420);x.lineTo(0,650);x.closePath();x.fillStyle=grad(0,650,'#061a52','#2b78f0');x.fill();
- x.beginPath();x.moveTo(0,665);x.lineTo(1080,435);x.strokeStyle=GD;x.lineWidth=22;x.stroke();
- logo(810,190,'#fff');text('أبدع .. شارك',810,300,54,'#ffe9a8','Aref Ruqaa',700);face(300,430,220,true);
- rows(800,'#0c1d52',105,900);extra(1240,BL);medal(910,610);qr(60,1180)},
-()=>{box(0,0,1080,1350,0,grad(0,1350,'#fffaf0','#f1dfac','#fffaf0'));box(35,35,1010,1280,0,null,gold(35,1280),28);box(70,70,940,1210,0,null,BL,4);
- text('شهادة المبدع',540,215,96,BL,'Aref Ruqaa',700);text('تمنح AQX هذه البطاقة إلى',540,290,36,'#6d4a0d');face(540,510,165);crown(540,352);
- text(val('name','مبدع AQX'),540,790,96,'#8a5f12','Aref Ruqaa',700);text(val('title','صانع الأفكار'),540,860,42,BL);text('تقديرًا لإبداعه في '+val('skills','التصميم والمحتوى'),540,930,36,'#10204d');text('المستوى: '+level(),540,995,38,BL);extra(1060,'#6d4a0d');medal(540,1185);qr(105,1125)}];
-function draw(){const H=s.sz?1920:1350;cv.height=H;x.textAlign='center';x.direction='rtl';box(0,0,1080,H,0,grad(0,H,C[s.th],'#173b8c',C[s.th]));x.save();x.translate(0,(H-1350)/2);ART[s.th]();x.restore()}
+// ١: عاج محفور بالذهب (جيوشيه)
+()=>{full(grad(-285,1920,'#fffdf4','#efe2c0','#fffaf0'));x.globalAlpha=.3;x.strokeStyle='#a87a1e';x.lineWidth=1;
+ for(let k=0;k<72;k++){x.beginPath();x.ellipse(540,465,590,200,k*Math.PI/72,0,7);x.stroke()}x.globalAlpha=1;glow(540,465,430,'#fffdf4');
+ box(34,34,1012,1282,8,null,foil(0,0,1080,1350),22);box(62,62,956,1226,4,null,'#a87a1e',2);
+ lux('AQX',540,160,82,null,'Reem Kufi');photo(arch(540,205,500,610),290,205,500,610);
+ lux(NM(),540,950,100);line([[230,985],[510,985],[540,970],[570,985],[850,985],[570,989],[540,1004],[510,989]],foil(230,970,850,1004));
+ text(TT(),540,1055,46,'#18345f','Reem Kufi',700);text(SK(),540,1120,32,'#76551a');text('— '+level()+' —',540,1165,30,'#a87a1e');foot('#18345f');qr(100,1140);glint(810,240,40)},
+// ٢: قصر الأندلس (زخرفة نجمية)
+()=>{full(grad(-285,1920,'#0f3f9e','#0a2260','#123f8f'));x.globalAlpha=.38;
+ for(let j=-3;j<14;j++)for(let i=0;i<8;i++){const a=i*154,b=j*154;line(poly(a,b,75,16,0,54),null,'#e5bd55',2);line(poly(a+77,b+77,34,8,0,22),null,'#7fd6d0',2)}x.globalAlpha=1;
+ const win=arch(540,70,900,1210);x.save();x.shadowColor='#000a';x.shadowBlur=50;win();x.fillStyle=grad(70,1210,'#fffaf0','#f2e4bd');x.fill();x.restore();win();x.strokeStyle=foil(90,70,990,1280);x.lineWidth=24;x.stroke();arch(540,120,830,1125)();x.lineWidth=4;x.stroke();
+ photo(arch(540,250,440,520),320,250,440,520);for(const a of[195,885]){line([[a,520],[a,760]],null,'#a87a1e',3,false);line(poly(a,800,48,8,0,24),foil(a-40,760,a+40,840))}
+ lux(NM(),540,900,96,'#0a2a6e','Amiri',720);box(260,935,560,74,37,foil(260,935,820,1009));text(TT(),540,985,38,'#1d1405','Reem Kufi',700,520);
+ text(SK(),540,1065,31,'#0a2a6e','El Messiri',700,720);text(level(),540,1112,30,'#8d6214');foot('#0a2a6e',1225);qr(128,1130)},
+// ٣: كنز فرعوني
+()=>{full(grad(-285,1920,'#f8e7b5','#dcae55','#f3d993'));box(30,30,1020,1290,30,null,'#10366b',20);box(55,55,970,1240,18,null,foil(0,0,1080,1350),12);
+ for(const d of[-1,1])for(let r=0;r<3;r++)for(let i=0;i<13-r*2;i++){const a=540+d*(70+i*30),b=110+r*27+i*i*.45;line([[a,b],[a+d*30,b+8],[a+d*38,b+52-r*9],[a+d*8,b+40-r*9]],['#10366b','#0e8c8a','#b83c28'][r],'#f7dc8a',2)}
+ circ(540,150,58,'#c4361f',foil(480,90,600,210),12);
+ [['#10366b',320],['#e5bd55',292],['#0e8c8a',268],['#b83c28',240],['#f7dc8a',218]].forEach(([c,r])=>{x.beginPath();x.arc(540,500,r,-.12,Math.PI+.12);x.strokeStyle=c;x.lineWidth=24;x.stroke()});
+ for(let i=0;i<=24;i++){const a=i*Math.PI/24;circ(540+Math.cos(a)*345,500+Math.sin(a)*345,11,i%2?'#10366b':'#0e8c8a','#fff3c4')}
+ photo(()=>{x.beginPath();x.arc(540,480,185,0,7)},355,295,370,370);
+ box(130,880,820,155,78,'#10366b',foil(130,880,950,1035),14);box(962,880,16,155,4,foil(960,880,990,1035));lux(NM(),540,990,90,null,'Reem Kufi',730);
+ text('𓂀  '+TT()+'  𓋹',540,1100,44,'#10366b','Reem Kufi',700);text(SK(),540,1155,32,'#5a3a0c');foot('#10366b',1255);qr(90,1150);text(level(),920,1220,28,'#8c2a18','El Messiri',700,190)},
+// ٤: ماسة قزحية
+()=>{const hues=['#b8f3ff','#d9c6ff','#ffd1ea','#fff0c2','#c6ffe4','#a9ccff'];full('#e9f3ff');
+ const P=(i,j)=>[i*216+(Math.sin(i*7+j*3)*70),j*200+(Math.cos(i*5+j*9)*65)];
+ for(let j=-2;j<9;j++)for(let i=-1;i<6;i++){line([P(i,j),P(i+1,j),P(i,j+1)],hues[(i*5+j*3+60)%6],'#fff',2);line([P(i+1,j),P(i+1,j+1),P(i,j+1)],hues[(i+j*5+61)%6],'#fff',2)}
+ x.save();x.shadowColor='#3a2a8055';x.shadowBlur=60;x.shadowOffsetY=20;line([[180,100],[900,100],[1000,200],[1000,1180],[900,1280],[180,1280],[80,1180],[80,200]],'#ffffffc8','#fff',8);x.restore();
+ line([[195,128],[885,128],[972,215],[972,1165],[885,1252],[195,1252],[108,1165],[108,215]],null,'#7a68c8',2);
+ text('✦ AQX DIAMOND ✦',540,200,34,'#4b3b99','Reem Kufi');
+ const oct=()=>{x.beginPath();poly(540,500,275,8,Math.PI/8).forEach(p=>x.lineTo(...p));x.closePath()};
+ poly(540,500,340,16).forEach((p,i,a)=>line([[540,500],p,a[(i+1)%16]],hues[i%6],'#fff',3));photo(oct,286,246,508,508);
+ const g=x.createLinearGradient(200,0,880,0);['#1d4ed8','#7c3aed','#be185d','#1d4ed8'].forEach((c,i)=>g.addColorStop(i/3,c));
+ lux(NM(),540,950,104,g);text(TT(),540,1025,44,'#27215c','Reem Kufi',700);text(SK(),540,1085,31,'#27215c');text('◆ '+level()+' ◆',540,1135,30,'#7c3aed');foot('#27215c',1230);qr(860,1150);glint(300,300,55);glint(790,690,35);glint(880,170,28)},
+// ٥: تحفة المتحف
+()=>{full(grad(-285,1920,'#14735c','#064536'));glow(540,80,800,'#fff6c066');x.globalAlpha=.16;for(let a=0;a<1080;a+=54)box(a,-285,20,1920,0,'#000');x.globalAlpha=1;
+ x.save();x.shadowColor='#000c';x.shadowBlur=55;x.shadowOffsetY=30;box(165,115,750,850,6,'#8d6214');x.restore();
+ [[0,34],[34,14],[48,28],[76,8]].forEach(([d,w],i)=>box(165+d+w/2,115+d+w/2,750-d*2-w,850-d*2-w,4,null,i%2?'#5a3c0b':foil(165+i*200,115,915-i*100,965),w));
+ for(const [a,b] of[[190,140],[890,140],[190,940],[890,940]]){line(poly(a,b,62,16,0,30),foil(a-60,b-60,a+60,b+60),'#5a3c0b',2);circ(a,b,18,'#f7dc8a','#7a5310')}
+ for(let i=0;i<19;i++)for(const b of[132,948])circ(255+i*31.7,b,7,'#f7dc8a');
+ photo(()=>{x.beginPath();x.rect(257,207,566,666)},257,207,566,666);
+ box(210,1010,660,180,10,foil(210,1010,870,1190),'#5a3c0b',5);for(const a of[235,845])circ(a,1100,9,'#6d4a0d');
+ lux(NM(),540,1085,76,'#241703','Amiri',570);text(TT(),540,1135,34,'#241703','Reem Kufi',700,560);text(level()+' • AQX',540,1174,24,'#4a3208');
+ text(SK(),540,1245,30,'#f7dc8a');foot('#fff6dc',1325);qr(930,1180)}];
+function qr(a,b){if(!qrImg)return;box(a,b,104,104,12,'#fff','#d9a93c',3);x.drawImage(qrImg,a+8,b+8,88,88)}
+function draw(){const H=s.sz?1920:1350;cv.height=H;x.textAlign='center';x.direction='rtl';x.save();x.translate(0,(H-1350)/2);ART[s.th]();x.restore()}
 function drawG(){const main=x;x=$('gv').getContext('2d');x.textAlign='center';x.direction='rtl';
  box(0,0,1080,1350,0,grad(0,1350,'#ffffff','#e3ebfa'));box(30,30,1020,1290,40,null,gold(30,1290),12);
- text(val('gtitle','معرض أعمالي'),540,150,80,BL,'Aref Ruqaa',700);text('بريشة '+val('name','مبدع AQX'),540,215,36,'#8a5f12');
+ text(val('gtitle','معرض أعمالي'),540,150,80,BL,'Amiri',700);text('بريشة '+val('name','مبدع AQX'),540,215,36,'#8a5f12');
  const w=pics.slice(1).filter(Boolean),n=w.length||4,cols=n<2?1:2,rw=Math.ceil(n/cols),cw=(940-(cols-1)*24)/cols,ch=(960-(rw-1)*24)/rw;
  for(let i=0;i<n;i++){const a=70+(i%cols)*(cw+24),b=260+Math.floor(i/cols)*(ch+24);box(a,b,cw,ch,20,'#dbe6fb');if(w[i]){x.save();x.clip();cover(w[i],a,b,cw,ch);x.restore()}else text('🖼️',a+cw/2,b+ch/2+30,90,BL);box(a,b,cw,ch,20,null,GD,6)}
  text('AQX ART ID ★ أبدع .. شارك .. ألهم العالم',540,1280,34,BL);x=main}
@@ -221,7 +245,7 @@ async function start(){
  if(location.protocol.startsWith('http')){const c=document.createElement('link');c.rel='canonical';c.href=page;document.head.append(c)}
  if(window.QRCode){new QRCode($('qr'),{text:page.slice(0,200),width:224,height:224});const q=$('qr').querySelector('canvas');if(q)qrImg=q}
  marks();draw();drawG();progress();badges();
- try{await Promise.all([document.fonts.load('700 80px "Aref Ruqaa"','ا'),document.fonts.load('800 40px "Tajawal"','ا'),document.fonts.load('500 36px "Tajawal"','ا')])}catch{}
+ try{await Promise.all([document.fonts.load('700 80px "Amiri"','ا'),document.fonts.load('800 40px "El Messiri"','ا'),document.fonts.load('700 36px "Reem Kufi"','ا')])}catch{}
  draw();drawG();if(shared)say('تعرض الآن بطاقة تمت مشاركتها معك، وتعديلك عليها يحل محل مسودتك المحفوظة.');
 }
 start();
