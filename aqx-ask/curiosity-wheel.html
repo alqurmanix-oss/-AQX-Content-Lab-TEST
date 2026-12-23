@@ -68,8 +68,9 @@ button:disabled{cursor:wait}button:focus-visible{outline:3px solid #fff;outline-
 <main id="app">
 <h1>عجلة الفضول</h1>
 <div class="stage" id="stage"></div>
+<p class="sub">لفّة واحدة، وباب جديد للدهشة</p>
 <button class="spin" id="spin">أدر العجلة</button>
-<div class="meta"><span id="stats" aria-live="polite"></span><button class="mute" id="mute">🔊 الصوت</button></div>
+<div class="meta"><button class="mute" id="mute">🔊 الصوت</button></div>
 </main>
 <div class="veil" id="veil" hidden>
 <div class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="title">
@@ -93,7 +94,6 @@ async function api(path){
  return res.json();
 }
 async function loadContent(){
- $('stats').textContent='جارٍ الاتصال بقاعدة المعرفة…';
  $('spin').disabled=true;$('spin').textContent='تحميل المحتوى…';
  try{
   const data=await Promise.all([
@@ -105,9 +105,7 @@ async function loadContent(){
   if(C.length<2||!items.length)throw new Error('لا يوجد محتوى منشور كافٍ في قاعدة المعرفة.');
   drawWheel();stats();
   $('spin').disabled=false;$('spin').textContent='أدر العجلة';
-  $('stats').textContent='متصل بقاعدة المعرفة • '+items.length+' اكتشافاً';
  }catch(err){
-  $('stats').textContent='تعذر الاتصال بقاعدة المعرفة';
   $('spin').textContent='إعادة المحاولة';
   $('spin').disabled=false;
   $('spin').onclick=()=>{ $('spin').onclick=null;loadContent() };
@@ -128,7 +126,6 @@ function drawWheel(){
 function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function stats(){
  const rank=store.k<10?'مستكشف':store.k<30?'باحث':store.k<70?'حكيم':'أسطورة';
- $('stats').textContent='🗝️ '+store.k+' مفتاح • '+rank+' • '+items.length+' اكتشافاً في القاعدة';
  $('mute').textContent=store.mute?'🔇 صامت':'🔊 الصوت';
 }
 function tone(f,d,t,v){if(store.mute||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),start=ac.currentTime+(t||0);o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(v||.08,start);g.gain.exponentialRampToValueAtTime(.001,start+(d||.05));o.connect(g).connect(ac.destination);o.start(start);o.stop(start+(d||.05))}
