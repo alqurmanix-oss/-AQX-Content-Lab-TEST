@@ -47,6 +47,18 @@ svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .spin{border:0;border-radius:60px;padding:15px 58px;font:800 1.3rem Tajawal;color:#2b1200;background:linear-gradient(#fff0b0,#ffc247 55%,#e59a18);box-shadow:0 6px 0 #9a6209,0 12px 35px #ffb52e77;cursor:pointer}
 .spin:active{translate:0 4px;box-shadow:0 2px 0 #9a6209}
 button:disabled{cursor:wait}button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+/* AQX 300x250 ad placements */
+.aqx-ad-inline{width:100%;max-width:300px;min-height:250px;margin:2px auto 0;display:flex;justify-content:center;align-items:center;overflow:hidden;border-radius:14px}
+.aqx-ad-frame{width:300px;height:250px;max-width:100%;overflow:hidden;display:flex;justify-content:center;align-items:center}
+.aqx-ad-frame iframe{max-width:100%;border:0}
+.aqx-ad-overlay{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:14px;background:rgba(5,1,21,.78);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.aqx-ad-overlay[hidden]{display:none}
+.aqx-ad-popup{position:relative;width:min(328px,100%);padding:14px;border:1px solid #ffcf5c;border-radius:20px;background:linear-gradient(145deg,#25105c,#10052d);box-shadow:0 24px 80px #000b,0 0 30px #ffcf5c33}
+.aqx-ad-close{position:absolute;top:-13px;left:-10px;z-index:2;width:34px;height:34px;border:1px solid #ffcf5c;border-radius:50%;background:#1b0a46;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.aqx-ad-progress{height:5px;margin-top:12px;border-radius:9px;background:#ffffff25;overflow:hidden}
+.aqx-ad-progress span{display:block;width:100%;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff4fa3,#ffcf5c);transform-origin:right;animation:aqxAdCountdown 10s linear forwards}
+@keyframes aqxAdCountdown{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.aqx-ad-progress span{animation-duration:10s}}
 .meta{display:flex;gap:16px;align-items:center;color:#d8caf7;font-size:.92rem}
 .mute{background:none;border:1px solid #ffffff38;color:inherit;border-radius:30px;padding:5px 12px;font:inherit;cursor:pointer}
 .veil{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:18px;background:#05011599;backdrop-filter:blur(12px);overflow:auto}
@@ -71,6 +83,7 @@ button:disabled{cursor:wait}button:focus-visible{outline:3px solid #fff;outline-
 <p class="sub">لفّة واحدة، وباب جديد للدهشة</p>
 <div class="stage" id="stage"></div>
 <button class="spin" id="spin">أدر العجلة</button>
+<div class="aqx-ad-inline" aria-label="إعلان"><div class="aqx-ad-frame" id="aqxAdInline"></div></div>
 <div class="meta"><button class="mute" id="mute">🔊 الصوت</button></div>
 </main>
 <div class="veil" id="veil" hidden>
@@ -80,8 +93,43 @@ button:disabled{cursor:wait}button:focus-visible{outline:3px solid #fff;outline-
 <div class="acts"><button class="main" id="again">لفّة جديدة</button><button id="reveal">اكشف الإجابة أو الفكرة</button><button id="share">شارك الاكتشاف</button></div>
 </div>
 </div>
+<div class="aqx-ad-overlay" id="aqxAdOverlay" hidden>
+  <div class="aqx-ad-popup" role="dialog" aria-modal="true" aria-label="إعلان">
+    <button class="aqx-ad-close" id="aqxAdClose" aria-label="إغلاق">×</button>
+    <div class="aqx-ad-frame" id="aqxAdPopup"></div>
+    <div class="aqx-ad-progress"><span id="aqxAdProgress"></span></div>
+  </div>
+</div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <script>
+function mountAqxAd(targetId){
+ const target=$(targetId);if(!target||target.dataset.loaded)return;
+ target.dataset.loaded='1';
+ const options=document.createElement('script');
+ options.text="atOptions = {'key':'f58a7c9dcb0bff77ad7aa431c5fadd9c','format':'iframe','height':250,'width':300,'params':{}};";
+ target.appendChild(options);
+ const loader=document.createElement('script');
+ loader.async=true;loader.dataset.cfasync='false';
+ loader.src='https://bicea.org/22/f58a7c9dcb0bff77ad7aa431c5fadd9c';
+ target.appendChild(loader);
+}
+function closeAqxAd(){
+ $('aqxAdOverlay').hidden=true;
+ if(window.aqxAdTimer)clearTimeout(window.aqxAdTimer);
+}
+function showAqxAd(){
+ const overlay=$('aqxAdOverlay');
+ if(!overlay)return;
+ overlay.hidden=false;
+ mountAqxAd('aqxAdPopup');
+ $('aqxAdProgress').style.animation='none';
+ void $('aqxAdProgress').offsetWidth;
+ $('aqxAdProgress').style.animation='aqxAdCountdown 10s linear forwards';
+ window.aqxAdTimer=setTimeout(closeAqxAd,10000);
+}
+$('aqxAdClose').onclick=closeAqxAd;
+mountAqxAd('aqxAdInline');
+setTimeout(showAqxAd,1200);
 const SUPABASE_URL='https://uwsqbpwukkbcmtedamwc.supabase.co';
 const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV3c3FicHd1a2tiY210ZWRhbXdjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4NTE4MzgsImV4cCI6MjExMzQyNzgzOH0.lUOuap6lx9zby9pvzOXdvdUQSnhubtTAbBVcwZUUTdo';
 const $=id=>document.getElementById(id),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
