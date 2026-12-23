@@ -114,7 +114,12 @@ footer{text-align:center;padding:25px 0 90px}
 #stage.aqx-intel-stage{max-width:980px;margin:16px auto;padding:18px;border:1px solid #e9ddfa;border-radius:26px;background:linear-gradient(145deg,#fff,#faf6ff 65%,#fff9ef);box-shadow:0 16px 40px #4b2b8118}
 .aqx-intel-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.aqx-intel-head .mark{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;font-size:1.8rem;background:linear-gradient(140deg,#eee5ff,#ffe7f0)}
 .aqx-intel-head h3{margin:0;color:#432674}.aqx-intel-head p{margin:3px 0 0;color:#86749b;font-size:.88rem}
-.aqx-intel-feature{margin:17px 0;padding:22px;border:1px solid #e7dafa;border-radius:22px;background:linear-gradient(135deg,#fff,#f7f2ff 70%,#fff9f0)}
+.aqx-intel-card{position:relative;margin:18px 0 12px;padding:clamp(18px,3vw,28px);border:1px solid #e7dafa;border-radius:25px;background:linear-gradient(135deg,#fff,#f7f2ff 68%,#fff9f0);box-shadow:0 12px 30px #42276d12;overflow:hidden}
+.aqx-intel-card:before{content:'✦';position:absolute;left:18px;top:10px;font-size:3rem;color:#eadcfb;opacity:.8}
+.aqx-intel-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#8a79a3;font-size:.8rem;font-weight:800}
+.aqx-intel-question{position:relative;margin:18px 0 20px;color:#302044;font-size:clamp(1.1rem,2.5vw,1.45rem);font-weight:900;line-height:1.9}
+.aqx-intel-hint{color:#88789e;font-size:.85rem}
+
 .aqx-intel-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#8977a1;font-size:.8rem;font-weight:800}
 .aqx-intel-question{margin:17px 0;color:#34234d;font-size:1.25rem;font-weight:900;line-height:1.9}
 .aqx-intel-controls,.aqx-intel-reactions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
@@ -575,8 +580,8 @@ function aqxIntelStop(){if(aqxIntelTimer){clearInterval(aqxIntelTimer);aqxIntelT
 function aqxIntelRender(){
  const host=$('#aqx-intel-current'),q=aqxIntelCurrent();if(!host)return;
  if(!q){host.innerHTML='<div class="aqx-intel-empty">لا توجد أسئلة متاحة الآن. حاول إعادة التحميل.</div>';return}
- const left=3600-Math.floor(Date.now()/1000%3600);
- host.innerHTML='<article class="aqx-intel-feature"><div class="aqx-intel-meta"><span>✦ '+esc(q.category||'تحدي ذهني')+'</span><span>السؤال '+(aqxIntelIndex+1)+' من '+aqxIntelPool.length+'</span><span>يتجدد خلال '+aqxIntelTime(left)+'</span></div><div class="aqx-intel-question">'+esc(q.question)+'</div><div style="color:#89789e;font-size:.86rem">فكّر في الحل، ثم اختر وقتك وابدأ التحدي.</div></article>';
+ const left=3600-Math.floor(Date.now()/1000%3600),mins=Math.floor(left/60),secs=left%60;
+ host.innerHTML='<article class="aqx-intel-card"><div class="aqx-intel-meta"><span>✦ '+esc(q.category||'تفكير')+'</span><span>تحدي '+(aqxIntelIndex+1)+' من '+aqxIntelPool.length+'</span><span>التجديد خلال '+String(mins).padStart(2,'0')+':'+String(secs).padStart(2,'0')+'</span></div><div class="aqx-intel-question">'+esc(q.question)+'</div><div class="aqx-intel-hint">فكّر بهدوء، واختر وقتك قبل بدء المؤقت.</div></article>';
 }
 function aqxIntelRenderFeed(){
  const host=$('#aqx-intel-feed-cards'),more=$('#aqx-intel-more');if(!host)return;
