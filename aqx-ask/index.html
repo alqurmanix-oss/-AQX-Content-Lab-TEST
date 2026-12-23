@@ -498,16 +498,18 @@ async function loadAqxDidYouKnow(){
  }catch(error){host.innerHTML='<article class="aqx-dyk-fact"><div class="aqx-dyk-kicker">✦ معلومة الساعة · AQX</div><p>نجهّز لك معلومة جديدة… حاول تحديث القسم بعد لحظات.</p></article>';console.warn('AQX Did You Know load failed',error)}
 }
 async function loadAqxBloggerDidYouKnow(){
- const host=$('#aqx-dyk-articles');if(!host)return;host.innerHTML='<div class="aqx-dyk-loading">نختار لك ثلاث اكتشافات من المدونة…</div>';
- try{const response=await fetch(AQX_BLOGGER_DYK,{cache:'no-store',headers:{Accept:'application/json'}});if(!response.ok)throw new Error('blogger_http_'+response.status);
- const payload=await response.json();const entries=(payload.feed?.entry||[]).map(entry=>{
- const title=entry.title?.$t||'اكتشاف جديد',link=entry.link?.find(x=>x.rel==='alternate')?.href||'',content=entry.content?.$t||entry.summary?.$t||'';
- const image=entry.media$thumbnail?.url||content.match(/<img[^>]+src=["']([^"']+)/i)?.[1]||'';return{title,link,image};
- }).filter(x=>/^https?:\/\//i.test(x.link)&&/^https?:\/\//i.test(x.image));
- for(let i=entries.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[entries[i],entries[j]]=[entries[j],entries[i]]}
- const chosen=entries.slice(0,3);if(!chosen.length)throw new Error('no_labeled_posts');
- host.innerHTML='<div class="aqx-dyk-articles-title">اكتشف المزيد من مقالات «هل تعرف؟»</div><div class="aqx-dyk-articles-grid">'+chosen.map(x=>`<article class="aqx-dyk-article"><img src="${esc(x.image)}" alt="" loading="lazy"><h4>${esc(x.title)}</h4><a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">اكتشف المعلومة</a></article>`).join('')+'</div>';
- }catch(error){host.innerHTML='<div class="aqx-dyk-articles-title">مقالات «هل تعرف؟»</div><p class="aqx-dyk-loading">تعذر تحميل مقالات التصنيف الآن. تأكد من وجود مقالات منشورة بتصنيف «هل تعرف؟» في المدونة.</p>';console.warn('AQX Blogger label feed failed',error)}
+ const host=$('#aqx-dyk-articles');if(!host)return;
+ host.innerHTML='<div class="aqx-dyk-loading">نختار لك ثلاث اكتشافات من المدونة…</div>';
+ try{
+  const response=await fetch(AQX_DYK_API+'?articles=1',{cache:'no-store',headers:{Accept:'application/json'}});
+  const payload=await response.json();if(!response.ok||!payload.ok)throw new Error(payload.error||'blogger_feed_failed');
+  const chosen=Array.isArray(payload.items)?payload.items.slice(0,3):[];
+  if(!chosen.length)throw new Error('no_labeled_posts');
+  host.innerHTML='<div class="aqx-dyk-articles-title">اكتشف المزيد من مقالات «هل تعرف؟»</div><div class="aqx-dyk-articles-grid">'+chosen.map(x=>`<article class="aqx-dyk-article"><img src="${esc(x.image)}" alt="" loading="lazy"><h4>${esc(x.title)}</h4><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">اكتشف المعلومة</a></article>`).join('')+'</div>';
+ }catch(error){
+  host.innerHTML='<div class="aqx-dyk-articles-title">مقالات «هل تعرف؟»</div><p class="aqx-dyk-loading">تعذر تحميل مقالات التصنيف الآن. تأكد من وجود مقالات منشورة بتصنيف «هل تعرف؟» في المدونة.</p>';
+  console.warn('AQX Blogger label feed failed',error);
+ }
 }
 function zone(i){clearInterval(tm);K=Z[i][0];render();document.querySelectorAll('[data-z]').forEach(b=>b.classList.toggle('on',b.dataset.z==i));const st=$('#stage');st.className='z'+i;if(!i)return st.innerHTML='';
 const S=state(),head=`<h2>${Z[i][1]} ${Z[i][2]}</h2>`,go=i===1?`<div class="aqx-dyk-contribute"><div><b>لديك معلومة مدهشة؟</b><small>شاركها مع العالم، وبعد مراجعة الإدارة قد تظهر للجميع.</small></div><button class="main" id="zq">شارك معلومتك ✨</button></div>`:`<br><button class="main" id="zq">انشر في هذه المنطقة</button>`;let h='';
