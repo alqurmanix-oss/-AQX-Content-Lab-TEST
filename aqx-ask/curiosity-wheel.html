@@ -286,7 +286,7 @@ function mountFavoriteSave(){
  const button=$('save');
  if(button&&!button.dataset.bound){
   button.dataset.bound='1';
-  button.addEventListener('click',save);
+  button.addEventListener('click',saveFavorite);
  }
 }
 let tokenPromise=null,guestStorage=null,storageAccessPromise=null;
@@ -378,7 +378,7 @@ function celebrate(){
  doneTimers.push(setTimeout(()=>d.classList.remove('show','out'),3700));
 }
 
-async function save(){
+async function saveFavorite(){
  prepAudio();
  const button=$('save'),status=$('status');
  const url=location.href;
