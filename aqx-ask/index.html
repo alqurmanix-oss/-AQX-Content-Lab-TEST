@@ -551,7 +551,17 @@ const capsule=async()=>{
   catch(error){console.error(error);toast('لم يتم حفظ الكبسولة؛ تحقق من الاتصال وحاول مجدداً')}
  });
 };
-const wheel=()=>{location.href='curiosity-wheel.html'};
+const wheel=()=>{
+ const gateId='aqx-curiosity-wheel-gate';
+ openModal('<section id="'+gateId+'" dir="rtl" style="text-align:center;padding:12px 4px 8px"><div style="font-size:3rem;line-height:1.2;filter:drop-shadow(0 5px 12px #b98aff)">🎡</div><div style="font-size:.78rem;font-weight:900;letter-spacing:2px;color:#9a70c9;margin:8px 0 4px">AQX · CURIOSITY WHEEL</div><h2 style="margin:4px 0 10px;color:#43217f;font-size:1.65rem">عجلة الفضول</h2><p style="max-width:470px;margin:0 auto;color:#68577e;line-height:2;font-size:1.02rem">استعد لتجربة تفاعلية تأخذك في رحلة من الأسئلة المدهشة والتحديات الذكية! أدر العجلة، واكتشف سؤالًا جديدًا يختبر معرفتك ويوقظ فضولك، فكل دورة تحمل مفاجأة تستحق الاكتشاف.</p><div style="margin:18px auto 8px;padding:12px 14px;border:1px solid #eadcfb;border-radius:18px;background:linear-gradient(120deg,#fff8e8,#fff,#f4edff);color:#76549e;font-weight:800;font-size:.9rem">لحظات قليلة… وتنطلق رحلتك إلى عجلة الفضول ✨</div><div aria-label="شريط تقدم لمدة عشر ثوانٍ" style="height:10px;border-radius:20px;background:#e9e0f6;overflow:hidden;margin:16px 2px 4px"><i style="display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#5b2bd9,#ff4f93,#ffb627);animation:aqxCuriosityGateFill 10s linear forwards"></i></div><style>@keyframes aqxCuriosityGateFill{from{width:0}to{width:100%}}</style></section>');
+ window.clearTimeout(window.aqxCuriosityGateTimer);
+ window.aqxCuriosityGateTimer=window.setTimeout(()=>{
+  const gate=document.getElementById(gateId);
+  if(gate&&document.getElementById('modal')?.classList.contains('open')){
+   location.href='https://aqx-alqurmani.blogspot.com/2026/12/aqx-curiosity-wheel.html';
+  }
+ },10000);
+};
 const calm=()=>{
  M('<div style="text-align:center;padding:8px 2px"><div style="font-size:3.2rem;filter:drop-shadow(0 0 14px #b98aff)">🧘</div><h2>دقيقة صفاء</h2><p>اترك ضجيج العالم خلفك… وخذ لحظة هدوء تستحقها.</p><div class="orb"></div><p style="margin-top:14px;font-weight:800;color:#5b2bd9">نفتح لك الآن عالم دقيقة صفاء</p><div style="height:9px;border-radius:20px;background:#e8defa;overflow:hidden;margin:16px 4px 4px"><i style="display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#5b2bd9,#ff4f93,#ffb627);animation:fill 5s linear forwards"></i></div><p style="font-size:.82rem;color:#88799e;margin-top:8px">استعد للحظة هدوء…</p></div>');
  window.setTimeout(()=>{location.href="https://alqurmanix-oss.github.io/aqx-main-website/calm.html"},5000);
