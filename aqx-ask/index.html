@@ -579,7 +579,7 @@ if(i==4){const v=Object.values(S.V.lab||{}),y=v.filter(n=>n==1).length,n=v.lengt
 if(i==5)h='<p>غرفة مغلقة، على الأرض ماء وزجاج مكسور، وسمكة لا تتنفس. ماذا حدث؟</p><p id="cl"></p><button id="more">🔦 دليل جديد</button><input id="g" placeholder="تفسيرك"><button id="ck">أغلق القضية</button><p id="r"></p>';
 if(i==6)h='<p>قِس سرعة رد فعلك: انتظر اللون الأخضر ثم المس</p><button id="rx" class="big" style="width:100%">ابدأ</button>';
 if(i==7)h='<p>فكرة تكبر بكم: «تطبيق يساعد الناس على التعلم». أضف غصناً</p><div class="chips">'+S.A.filter(a=>a.q=='proj').map(a=>`<button>🌿 ${esc(a.text)}</button>`).join('')+'</div><input id="g" maxlength="80" placeholder="غصنك الجديد"><button id="br">ازرع 🌱</button>';
-st.innerHTML=head+(i===1?go+h:h+go);if(i===1){loadAqxDidYouKnow();loadAqxCommunityFacts(true);loadAqxBloggerDidYouKnow();}if(i===2){st.classList.add('aqx-intel-stage');}
+st.innerHTML=head+(i===2?h:(i===1?go+h:h+go));if(i===1){loadAqxDidYouKnow();loadAqxCommunityFacts(true);loadAqxBloggerDidYouKnow();}if(i===2){st.classList.add('aqx-intel-stage');}
 on('#zq',()=>{if(i===1){askDidYouKnow();return}ask();$('#kd').value=K;setTimeout(()=>$('#kd').mark?.())});
 on('#fl',()=>{say2('#f','🐙 الأخطبوط! وله دم أزرق أيضاً');say('يا سلام')});
 if(i==2){let t=60;tm=setInterval(()=>{const e=$('#sec');if(!e||--t<0)return clearInterval(tm);e.textContent=t},1000);on('#ck',()=>{const ok=norm($('#g').value).includes('حفر');say2('#r',ok?'🏆 عبقري! الحفرة':'قريب، فكّر في الأرض');if(ok){clearInterval(tm);say('برافو عليك')}})}
