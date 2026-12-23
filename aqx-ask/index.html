@@ -1106,6 +1106,7 @@ $('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-lab
   const timer=document.getElementById('sec');if(timer)timer.textContent='60';
   const input=document.getElementById('g');if(input)input.value='';
   const result=document.getElementById('r');if(result)result.textContent='';
+  startQuestionClock();
  };
  const advanceChallenge=()=>{
   if(!intel.queue.length)return;
