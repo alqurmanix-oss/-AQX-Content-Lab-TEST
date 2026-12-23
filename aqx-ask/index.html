@@ -492,7 +492,7 @@ $('#stage').after($('.bar'));
 $('#zones').innerHTML=Z.map((z,i)=>`<button data-z="${i}"><b>${z[1]}</b>${z[2]}</button>`).join('');
 /* قائمة تصنيفات مستقلة أسفل تبويبات المساحات، تتحدث تلقائياً مع أي تصنيف جديد */
 const catDock=document.createElement('div');catDock.className='aqx-category-dock';catDock.innerHTML='<div class="aqx-category-heading"><span class="aqx-category-mark">✦</span><div><b>تصفّح حسب التصنيف</b><small id="aqx-category-count">تصنيفات تتجدد تلقائياً</small></div></div><div class="aqx-select-wrap"><span>⌕</span></div>';
-catDock.querySelector('.aqx-select-wrap').appendChild($('#cat'));$('#zones').after(catDock);
+catDock.querySelector('.aqx-select-wrap').appendChild($('#cat'));$('.bar').before(catDock);
 let tm;
 
 const AQX_DYK_API='https://uwsqbpwukkbcmtedamwc.supabase.co/functions/v1/aqx-did-you-know';
