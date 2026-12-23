@@ -1126,15 +1126,17 @@ $('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-lab
   else host.innerHTML=community.slice(0,intel.visible).map(card).join('');
   const more=document.getElementById('aqx-intel-more');if(more){more.hidden=intel.visible>=community.length;more.textContent='عرض المزيد ('+(community.length-intel.visible)+')';}
  };
- const load=async()=>{
+ const load=async(silent=false)=>{
   if(intel.loading)return;intel.loading=true;
-  const host=document.getElementById('aqx-intel-cards');if(host)host.innerHTML='<p class="aqx-intel-loading">جارٍ تحميل تحديات المجتمع…</p>';
+  const host=document.getElementById('aqx-intel-cards');if(host&&!silent)host.innerHTML='<p class="aqx-intel-loading">جارٍ تحميل تحديات المجتمع…</p>';
   try{
+   const hadQueue=intel.queue.length>0,previousVisible=intel.visible||2,currentId=current()?.id;
    const j=await request('list');intel.items=j.items||[];
-   if(!intel.queue.length){intel.queue=shuffle(intel.items);intel.currentIndex=0;}
-   else {const currentId=current()?.id;intel.queue=shuffle(intel.items);const keep=intel.queue.findIndex(x=>x.id===currentId);intel.currentIndex=keep>=0?keep:0;}
-   intel.visible=2;render();showCurrent();
-  }catch(e){if(host)host.innerHTML='<p class="aqx-intel-loading">تعذر تحميل التحديات الآن. حاول تحديث القسم.</p>';console.error('AQX intelligence list',e);}
+   intel.queue=shuffle(intel.items);
+   const keep=intel.queue.findIndex(x=>x.id===currentId);
+   intel.currentIndex=keep>=0?keep:0;
+   intel.visible=hadQueue?Math.max(2,previousVisible):2;render();showCurrent();
+  }catch(e){if(host&&!silent)host.innerHTML='<p class="aqx-intel-loading">تعذر تحميل التحديات الآن. حاول تحديث القسم.</p>';console.error('AQX intelligence list',e);}
   finally{intel.loading=false;}
  };
  const openCreate=()=>{
@@ -1172,9 +1174,9 @@ $('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-lab
   const answerSend=e.target.closest('#aqxIntelAnswerSend');if(answerSend){
    const id=answerSend.dataset.id,answer=document.getElementById('aqxIntelAnswer')?.value.trim()||'';
    if(answer.length<2){toast('اكتب إجابتك أولًا');return;}
-   answerSend.disabled=true;answerSend.textContent='جارٍ حفظ الإجابة…';
-   try{await request('answer',{challenge_id:id,answer,author_name:me.name||'زائر',author_avatar:Number(me.av||0),duration_seconds:60});close();await load();toast('تم حفظ إجابتك بنجاح');}
-   catch(err){toast('تعذر حفظ الإجابة');answerSend.disabled=false;answerSend.textContent='إرسال الإجابة';}
+   answerSend.disabled=true;answerSend.textContent='جارٍ إرسال الإجابة للمراجعة…';
+   try{await request('answer',{challenge_id:id,answer,author_name:me.name||'زائر',author_avatar:Number(me.av||0)});close();toast('وصلت إجابتك إلى فريق المراجعة، وستظهر بعد اعتمادها ✨');}
+   catch(err){toast('تعذر إرسال الإجابة للمراجعة');answerSend.disabled=false;answerSend.textContent='إرسال الإجابة';}
    return;
   }
   const action=e.target.closest('[data-intel-action]');if(!action)return;
@@ -1194,5 +1196,6 @@ $('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-lab
   if(document.getElementById('aqx-intel-community')){if(!intel.items.length&&!intel.loading)load();}
  });
  observer.observe(document.documentElement,{childList:true,subtree:true});
+ setInterval(()=>{if(document.getElementById('aqx-intel-community')&&!document.hidden)load(true);},15000);
 })();
 </script></body></html>
