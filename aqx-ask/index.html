@@ -242,7 +242,7 @@ function appendBiceaModalAd(box){
 }
 function openModal(h){$('#body').innerHTML=h;appendBiceaModalAd($('#body'));$('#modal').classList.add('open')}
 appendBiceaModalAd($('#popup .box'));
-function close(){aqxStopChallengeTimer?.();$('#modal').classList.remove('open');current='';if(location.hash)history.replaceState(0,'',location.pathname+location.search)}
+function close(){aqxStopChallengeTimer?.();aqxActiveChallenge=null;$('#modal').classList.remove('open');current='';if(location.hash)history.replaceState(0,'',location.pathname+location.search)}
 function show(id,keep){const S=state(),q=S.Q.find(x=>x.id==id);if(!q)return;const draft=keep?$('#txt')?.value:'';current=id;history.replaceState(0,'','#q/'+id);
 const A=S.A.filter(a=>a.q==id).sort((a,b)=>(S.OK[id]==b.id)-(S.OK[id]==a.id)||S.n(b.id,1)-S.n(a.id,1));
 const dbQuestions=ev.filter(event=>event.type==='q'&&(!event.data?.moderation||event.data.moderation==='approved')).map(event=>event.data).filter(item=>item&&item.id!==id&&item.title);
@@ -255,7 +255,7 @@ const G=[['لماذا','كيف','ماذا لو عرف العلماء سر'],['ي
 
 // ===== AQX Intelligence Challenge: isolated pool + timed answers =====
 const AQX_CHALLENGE_API=SB_URL+'/functions/v1/aqx-intelligence-challenge';
-let aqxChallengeItems=[],aqxChallengeIndex=0,aqxChallengeHour=-1,aqxChallengeTimer=null,aqxChallengeRemaining=0,aqxChallengeDuration=60,aqxChallengeFeedCount=5;
+let aqxChallengeItems=[],aqxChallengeIndex=0,aqxChallengeHour=-1,aqxChallengeTimer=null,aqxChallengeRemaining=0,aqxChallengeDuration=60,aqxChallengeFeedCount=5,aqxActiveChallenge=null;
 const aqxChallengeCall=async(action,extra={})=>{
  const r=await fetch(AQX_CHALLENGE_API,{method:'POST',headers:head,body:JSON.stringify({action,guest_token:guestToken,...extra})});
  const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||'تعذر تنفيذ طلب التحدي');return j;
@@ -289,7 +289,7 @@ async function loadAqxChallenges(){
 }
 function aqxOpenAnswerModal(){
  const q=aqxCurrentChallenge();if(!q)return toast('انتظر تحميل التحدي');
- aqxStopChallengeTimer();
+ aqxActiveChallenge=q;aqxStopChallengeTimer();aqxChallengeRemaining=60;aqxChallengeDuration=60;
  openModal(`<div style="text-align:center"><div style="font-size:2rem">🧠</div><h2>نافذة الإجابة — تحدي الذكاء</h2><p style="color:#88779b">${esc(q.question)}</p></div>${idForm()}<label style="display:block;margin:12px 0 6px;font-weight:900;color:#62428d">اختر وقت التحدي</label><select id="aqx-challenge-duration"><option value="30">30 ثانية</option><option value="60" selected>دقيقة واحدة</option><option value="120">دقيقتان</option><option value="300">5 دقائق</option><option value="600">10 دقائق</option></select><div class="aqx-intel-timer" id="aqx-challenge-clock">01:00</div><div class="aqx-intel-progress"><i id="aqx-challenge-progress"></i></div><textarea id="aqx-challenge-answer" maxlength="1800" rows="5" placeholder="اكتب إجابتك واستدلالك هنا…"></textarea><div class="row"><button class="main" data-a="challenge-start-timer" data-id="${esc(q.id)}">▶ ابدأ المؤقت</button><button data-a="challenge-submit-answer" data-id="${esc(q.id)}">إرسال الإجابة</button></div>`);
 }
 function aqxStopChallengeTimer(){if(aqxChallengeTimer){clearInterval(aqxChallengeTimer);aqxChallengeTimer=null}}
@@ -301,12 +301,12 @@ function aqxStartChallengeTimer(){
  tick();aqxChallengeTimer=setInterval(()=>{aqxChallengeRemaining=Math.max(0,aqxChallengeRemaining-1);tick();if(aqxChallengeRemaining===0){aqxStopChallengeTimer();const answer=$('#aqx-challenge-answer')?.value.trim();if(answer)aqxSubmitChallengeAnswer(true);else toast('انتهى الوقت. يمكنك بدء محاولة جديدة.')}},1000);
 }
 async function aqxSubmitChallengeAnswer(auto=false){
- const q=aqxCurrentChallenge(),answer=$('#aqx-challenge-answer')?.value.trim()||'';
+ const q=aqxActiveChallenge||aqxCurrentChallenge(),answer=$('#aqx-challenge-answer')?.value.trim()||'';
  if(!q)return;if(!who_ok())return;if(answer.length<2)return toast('اكتب إجابتك أولًا');
  aqxStopChallengeTimer();const duration=aqxChallengeDuration-aqxChallengeRemaining;
  const button=document.querySelector('[data-a="challenge-submit-answer"]');if(button)button.disabled=true;
  try{await aqxChallengeCall('answer',{challenge_id:q.id,author_name:me.name,author_avatar:me.av,answer,duration_seconds:Math.max(1,duration||aqxChallengeDuration)});
-  close();toast(auto?'انتهى الوقت وتم حفظ إجابتك.':'تم حفظ إجابتك بنجاح');await loadAqxChallenges();
+  aqxActiveChallenge=null;close();toast(auto?'انتهى الوقت وتم حفظ إجابتك.':'تم حفظ إجابتك بنجاح');await loadAqxChallenges();
  }catch(e){if(button)button.disabled=false;toast(e.message||'تعذر حفظ الإجابة')}
 }
 function aqxOpenChallengeSubmit(){
