@@ -110,13 +110,44 @@ footer{text-align:center;padding:25px 0 90px}
 @media(max-width:560px){.sky{height:390px}.planet{width:154px;height:154px}.planet-glyph{font-size:6.3rem}.orbit-one{width:300px;height:125px}.orbit-two{width:350px;height:165px}.moon{width:112px;margin-left:-56px;padding:7px 8px}}
 @media(prefers-reduced-motion:reduce){.planet,.cosmic-aura,.orbit-two,.cosmic-spark{animation:none}}
 
-</style></head><body>
+</style><style>
+.aqx-intelligence{max-width:980px;margin:24px auto 30px;padding:clamp(16px,3vw,26px);border:1px solid #e8ddfa;border-radius:30px;background:linear-gradient(145deg,#fff 0%,#faf7ff 58%,#fff9f1 100%);box-shadow:0 18px 48px #4b2b8118,inset 0 1px 0 #fff;direction:rtl}
+.aqx-intel-heading,.aqx-community-title{display:flex;align-items:center;gap:13px;justify-content:space-between;flex-wrap:wrap}
+.aqx-intel-heading>div:nth-child(2){flex:1}.aqx-intel-heading h2,.aqx-community-title h3{margin:0;color:#3e246f;font-size:1.35rem}.aqx-intel-heading p,.aqx-community-title p{margin:5px 0 0;color:#83749b;font-size:.9rem}
+.aqx-intel-icon{width:54px;height:54px;display:grid;place-items:center;border-radius:18px;font-size:1.8rem;background:linear-gradient(140deg,#eee5ff,#ffe7f0);box-shadow:0 8px 20px #6a45a51c}
+.aqx-hour-badge{padding:8px 13px;border:1px solid #e7d8ff;border-radius:30px;color:#7046ad;background:#fff;font-size:.78rem;font-weight:900}
+.aqx-intel-card{position:relative;margin:18px 0 12px;padding:clamp(18px,3vw,28px);border:1px solid #e7dafa;border-radius:25px;background:linear-gradient(135deg,#fff,#f7f2ff 68%,#fff9f0);box-shadow:0 12px 30px #42276d12;overflow:hidden}
+.aqx-intel-card:before{content:'✦';position:absolute;left:18px;top:10px;font-size:3rem;color:#eadcfb;opacity:.8}
+.aqx-intel-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#8a79a3;font-size:.8rem;font-weight:800}
+.aqx-intel-question{position:relative;margin:18px 0 20px;color:#302044;font-size:clamp(1.1rem,2.5vw,1.45rem);font-weight:900;line-height:1.9}
+.aqx-intel-hint{color:#88789e;font-size:.85rem}
+.aqx-intel-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:12px 0 26px}
+.aqx-intel-actions button,#aqx-challenge-more{border:1px solid #e3d7f5;border-radius:14px;padding:11px 16px;background:#fff;color:#58368e;font-weight:900;cursor:pointer;box-shadow:0 6px 15px #51317b10}
+.aqx-intel-actions button.main{color:#fff;background:linear-gradient(120deg,#5b2bd9,#a44fcb);border:0}
+.aqx-community-challenges{border-top:1px solid #eee6f8;padding-top:20px}.aqx-community-title{margin-bottom:14px}.aqx-community-title>span{color:#9b7838;font-size:.8rem;font-weight:900}
+.aqx-community-challenge{margin:12px 0;padding:16px;border:1px solid #eee5f8;border-radius:21px;background:#fff;box-shadow:0 8px 24px #37205c0b}
+.aqx-community-challenge .aqx-community-question{margin:12px 0 8px;color:#3a2854;font-weight:900;line-height:1.8}
+.aqx-community-answer{margin:10px 0;padding:12px 14px;border-radius:14px;background:#faf7ff;border-right:3px solid #b69ae8;color:#67557f;line-height:1.8}
+.aqx-community-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.aqx-community-actions button{border:1px solid #ece4f5;border-radius:12px;background:#fff;padding:8px 11px;color:#684a94;font-weight:800;cursor:pointer}
+.aqx-community-actions button[data-active="true"]{background:#f0e8ff;border-color:#b99be8}
+.aqx-intel-loading,.aqx-intel-empty{padding:24px;text-align:center;color:#88779d;background:#fff;border:1px dashed #dfd2f0;border-radius:18px}
+.aqx-intel-timer{margin:12px 0;padding:12px 16px;border-radius:16px;background:#f3edff;color:#56358d;text-align:center;font-weight:900;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.aqx-intel-progress{height:7px;border-radius:9px;background:#eee6f7;overflow:hidden;margin:8px 0 16px}.aqx-intel-progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#6d43c8,#e0a54a);transition:width .3s}
+@media(max-width:600px){.aqx-intelligence{margin:18px 10px;padding:15px;border-radius:23px}.aqx-intel-heading h2{font-size:1.15rem}.aqx-intel-actions{display:grid;grid-template-columns:1fr 1fr}.aqx-intel-actions button:last-child{grid-column:1/-1}}
+</style>
+</head><body>
 <header><button class="rings" id="menu" aria-label="القائمة"><i></i><i></i><i></i></button><div class="logo">AQX ASK</div></header>
 <div class="hero"><h1>اسأل العالم</h1><p><b>سؤالك قد يكون بداية اكتشاف للجميع.</b><br>اسأل بحرية، شارك معرفتك، واكتشف إجابات لم تكن تتوقعها.</p>
 <div class="sky" id="sky" aria-label="أسئلة تدور حول علامة الاستفهام"><div class="cosmic-aura"></div><div class="orbit-ring orbit-one"></div><div class="orbit-ring orbit-two"></div><div class="planet"><span class="planet-crown">✦</span><span class="planet-glyph">؟</span><span class="planet-caption">اسأل · اكتشف · أدهش</span></div><div class="cosmic-spark spark-one">✧</div><div class="cosmic-spark spark-two">✦</div><div class="cosmic-spark spark-three">·</div></div>
 <div class="row" style="justify-content:center"><button class="main" data-a="new">✨ اطرح سؤالك</button><button data-a="gen">🎲 مولّد الأسئلة</button><button type="button" class="aqx-fav-cta" data-aqx-save-page>✦ احفظ في مكتبتي المختارة</button></div></div>
 <main>
 <section class="day"><h2>🔥 سؤال اليوم المستحيل</h2><h3 id="dq"></h3><button data-a="open" data-id="" id="dbtn">أقبل التحدي</button></section>
+<section class="aqx-intelligence" id="aqx-intelligence">
+ <div class="aqx-intel-heading"><div class="aqx-intel-icon">🧠</div><div><h2>تحدي الذكاء AQX</h2><p>اختبر طريقة تفكيرك… فالحل ليس دائمًا كما يبدو.</p></div><span class="aqx-hour-badge">يتجدد كل ساعة</span></div>
+ <div id="aqx-challenge-current"><div class="aqx-intel-loading">جارٍ تجهيز تحدي الذكاء…</div></div>
+ <div class="aqx-intel-actions"><button class="main" data-a="challenge-answer">⏱️ ابدأ التحدي</button><button data-a="challenge-next">↻ تحدٍ جديد</button><button data-a="challenge-submit">✦ أضف تحديك للمجتمع</button></div>
+ <div class="aqx-community-challenges"><div class="aqx-community-title"><div><h3>تحديات مجتمع AQX</h3><p>تحديات الأعضاء وإجاباتهم بعد اعتمادها.</p></div><span>✧ مشاركة المعرفة</span></div><div id="aqx-challenge-feed"></div><button id="aqx-challenge-more" data-a="challenge-more" style="display:none">عرض المزيد من التحديات</button></div>
+</section>
 <div class="bar"><input id="find" type="search" placeholder="ابحث في الأسئلة" aria-label="بحث"><select id="cat" aria-label="التصنيف"></select>
 <button data-s="new" class="on">الأحدث</button><button data-s="hot">الأكثر تفاعلاً</button><button data-s="none">بلا إجابات</button></div>
 <div id="list"></div>
@@ -176,7 +207,7 @@ const seed=[
 
 const tabQuestions=[
 ['هل تعرف؟','علوم','إذا كانت أسماك القرش أقدم من الأشجار، فما الذي يخبرنا به ذلك عن ترتيب ظهور الكائنات على الأرض؟','كيف تستطيع بعض الكائنات أن تعيد بناء أجزاء من جسمها، وما الحدود الحقيقية لهذه القدرة؟'],
-['تحدي الذكاء','ألغاز','لديك 8 كرات متطابقة ظاهرياً، واحدة أثقل قليلاً، وميزان كفتين؛ كيف تحددها بوزنتين فقط؟','ثلاثة مفاتيح خارج غرفة وثلاثة مصابيح داخلها، ويسمح لك بدخول الغرفة مرة واحدة؛ كيف تعرف كل مفتاح لأي مصباح؟'],
+
 ['السؤال الجماعي','مجتمع','ما المعلومة التي لو جمعنا لها تجارب أشخاص من بلدان مختلفة قد نكتشف نمطاً لم يلاحظه أحد؟','كيف يمكن أن نصمم اختباراً عادلاً يقارن بين طرق التعلّم المختلفة دون أن نظلم أصحاب أي طريقة؟'],
 ['مختبر الآراء','فلسفة','هل ينبغي أن تكون الحقيقة دائماً أهم من راحة الإنسان النفسية؟ ناقش حالة قد يتصادم فيها الاثنان.','إذا كان الذكاء الاصطناعي يتخذ قراراً أدق من الإنسان، فهل يمنحه ذلك حق اتخاذ القرار بدلاً منه؟'],
 ['ملف غموض','منطق','وُجدت رسالة مكتوبة قبل وقوع حدث بدقائق، لكنها تصف تفاصيل لم يكن أحد يعرفها؛ ما التفسيرات الممكنة وكيف تختبرها؟','اختفى شيء من غرفة مغلقة، وكل الموجودين يملكون دليلاً يثبت وجودهم في مكان آخر؛ ما أول فرضية يجب فحصها؟'],
@@ -211,7 +242,7 @@ function appendBiceaModalAd(box){
 }
 function openModal(h){$('#body').innerHTML=h;appendBiceaModalAd($('#body'));$('#modal').classList.add('open')}
 appendBiceaModalAd($('#popup .box'));
-function close(){$('#modal').classList.remove('open');current='';if(location.hash)history.replaceState(0,'',location.pathname+location.search)}
+function close(){aqxStopChallengeTimer?.();$('#modal').classList.remove('open');current='';if(location.hash)history.replaceState(0,'',location.pathname+location.search)}
 function show(id,keep){const S=state(),q=S.Q.find(x=>x.id==id);if(!q)return;const draft=keep?$('#txt')?.value:'';current=id;history.replaceState(0,'','#q/'+id);
 const A=S.A.filter(a=>a.q==id).sort((a,b)=>(S.OK[id]==b.id)-(S.OK[id]==a.id)||S.n(b.id,1)-S.n(a.id,1));
 const dbQuestions=ev.filter(event=>event.type==='q'&&(!event.data?.moderation||event.data.moderation==='approved')).map(event=>event.data).filter(item=>item&&item.id!==id&&item.title);
@@ -221,6 +252,73 @@ openModal(`${who(q)}<h2>${esc(q.title)}</h2><p>${esc(q.desc)}</p><div class="row
 ${A.map((a,i)=>`<div class="ans ${S.OK[id]==a.id?'ok':''}">${S.OK[id]==a.id?'<b>✅ الإجابة المعتمدة</b>':!i&&S.n(a.id,1)>1?'<b>🏆 إجابة مفيدة</b>':''}${who(a)}<p>${esc(a.text)}</p><div class="row">${votes(S,a.id)}<button data-a="rep" data-id="${esc(a.id)}">🚩</button>${q.u===myActorHash?`<button data-a="ok" data-id="${esc(a.id)}">✅ اعتمدها</button>`:''}</div></div>`).join('')||'<p>لا إجابات بعد، إجابتك ستكون الأولى.</p>'}
 <hr style="margin:18px 0">${idForm()}<textarea id="txt" rows="3" maxlength="1500" placeholder="اكتب إجابتك">${esc(draft)}</textarea><button class="main" data-a="ans">🚀 أرسل إجابتك</button>`)}
 const G=[['لماذا','كيف','ماذا لو عرف العلماء سر'],['ينام الإنسان','تحلم الأدمغة','تنشأ العادات','تتذكر الروائح ماضينا','يمر الوقت أسرع مع العمر','تهاجر الطيور','نضحك']];
+
+// ===== AQX Intelligence Challenge: isolated pool + timed answers =====
+const AQX_CHALLENGE_API=SB_URL+'/functions/v1/aqx-intelligence-challenge';
+let aqxChallengeItems=[],aqxChallengeIndex=0,aqxChallengeHour=-1,aqxChallengeTimer=null,aqxChallengeRemaining=0,aqxChallengeDuration=60,aqxChallengeFeedCount=5;
+const aqxChallengeCall=async(action,extra={})=>{
+ const r=await fetch(AQX_CHALLENGE_API,{method:'POST',headers:head,body:JSON.stringify({action,guest_token:guestToken,...extra})});
+ const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||'تعذر تنفيذ طلب التحدي');return j;
+};
+const aqxCurrentChallenge=()=>aqxChallengeItems[aqxChallengeIndex]||null;
+function aqxRenderChallenge(){
+ const q=aqxCurrentChallenge(),host=$('#aqx-challenge-current');if(!host)return;
+ if(!q){host.innerHTML='<div class="aqx-intel-empty">لا توجد تحديات متاحة الآن. حاول بعد قليل.</div>';return}
+ const hourLeft=3600-Math.floor((Date.now()/1000)%3600),mins=Math.floor(hourLeft/60),secs=hourLeft%60;
+ host.innerHTML=`<article class="aqx-intel-card"><div class="aqx-intel-meta"><span>✦ ${esc(q.category||'تفكير')}</span><span>تحدي ${aqxChallengeIndex+1} من ${aqxChallengeItems.length}</span><span>التجديد خلال ${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}</span></div><div class="aqx-intel-question">${esc(q.question)}</div><div class="aqx-intel-hint">فكّر بهدوء، واختر وقتك قبل بدء المؤقت.</div></article>`;
+}
+function aqxRenderCommunityChallenges(){
+ const host=$('#aqx-challenge-feed'),more=$('#aqx-challenge-more');if(!host)return;
+ const rows=aqxChallengeItems.filter(x=>x.origin==='community');
+ const shown=rows.slice(0,aqxChallengeFeedCount);
+ host.innerHTML=shown.map(x=>{
+  const avatar=typeof x.author_avatar==='string'&&x.author_avatar.startsWith('data:image/')?av(x.author_avatar):av(Number(x.author_avatar)||0);
+  const date=x.published_at?new Date(x.published_at).toLocaleDateString('ar-EG',{year:'numeric',month:'short',day:'numeric'}):'';
+  return `<article class="aqx-community-challenge" data-community-challenge="${esc(x.id)}"><div class="who">${avatar}${esc(x.author_name||'عضو المجتمع')} <small style="margin-right:auto;color:#9a8baa">${esc(date)}</small></div><div class="aqx-community-question">🧠 ${esc(x.question)}</div><div class="aqx-community-answer"><b>الإجابة التي شارك بها العضو:</b><br>${esc(x.answer||'لم تُرفق إجابة')}</div><div class="aqx-community-actions"><button data-a="challenge-vote" data-id="${esc(x.id)}" data-n="1">👍 أعجبني <span>${Number(x.likes)||0}</span></button><button data-a="challenge-vote" data-id="${esc(x.id)}" data-n="-1">👎 لم يعجبني <span>${Number(x.dislikes)||0}</span></button><button data-a="challenge-share" data-id="${esc(x.id)}" data-title="${esc(x.question)}">📲 مشاركة</button></div></article>`;
+ }).join('')||'<div class="aqx-intel-empty">ستظهر هنا تحديات الأعضاء وإجاباتهم فور اعتمادها من فريق المراجعة.</div>';
+ if(more){more.style.display=rows.length>aqxChallengeFeedCount?'block':'none';more.textContent='عرض المزيد من التحديات ✦'}
+}
+async function loadAqxChallenges(){
+ const host=$('#aqx-challenge-current');try{
+  const data=await aqxChallengeCall('list');aqxChallengeItems=data.items||[];
+  if(!aqxChallengeItems.length){if(host)host.innerHTML='<div class="aqx-intel-empty">المخزن جاهز، وجارٍ تجهيز التحديات.</div>';return}
+  aqxChallengeHour=Math.floor(Date.now()/3600000);
+  aqxChallengeIndex=aqxChallengeHour%aqxChallengeItems.length;
+  aqxRenderChallenge();aqxRenderCommunityChallenges();
+ }catch(e){if(host)host.innerHTML='<div class="aqx-intel-empty">تعذر تحميل مخزن تحدي الذكاء. أعد المحاولة بعد قليل.</div>';console.error('[AQX challenge]',e)}
+}
+function aqxOpenAnswerModal(){
+ const q=aqxCurrentChallenge();if(!q)return toast('انتظر تحميل التحدي');
+ aqxStopChallengeTimer();
+ openModal(`<div style="text-align:center"><div style="font-size:2rem">🧠</div><h2>نافذة الإجابة — تحدي الذكاء</h2><p style="color:#88779b">${esc(q.question)}</p></div>${idForm()}<label style="display:block;margin:12px 0 6px;font-weight:900;color:#62428d">اختر وقت التحدي</label><select id="aqx-challenge-duration"><option value="30">30 ثانية</option><option value="60" selected>دقيقة واحدة</option><option value="120">دقيقتان</option><option value="300">5 دقائق</option><option value="600">10 دقائق</option></select><div class="aqx-intel-timer" id="aqx-challenge-clock">01:00</div><div class="aqx-intel-progress"><i id="aqx-challenge-progress"></i></div><textarea id="aqx-challenge-answer" maxlength="1800" rows="5" placeholder="اكتب إجابتك واستدلالك هنا…"></textarea><div class="row"><button class="main" data-a="challenge-start-timer" data-id="${esc(q.id)}">▶ ابدأ المؤقت</button><button data-a="challenge-submit-answer" data-id="${esc(q.id)}">إرسال الإجابة</button></div>`);
+}
+function aqxStopChallengeTimer(){if(aqxChallengeTimer){clearInterval(aqxChallengeTimer);aqxChallengeTimer=null}}
+function aqxFormatTime(seconds){return String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
+function aqxStartChallengeTimer(){
+ aqxStopChallengeTimer();aqxChallengeDuration=Number($('#aqx-challenge-duration')?.value)||60;aqxChallengeRemaining=aqxChallengeDuration;
+ const clock=$('#aqx-challenge-clock'),progress=$('#aqx-challenge-progress');
+ const tick=()=>{if(clock)clock.textContent=aqxFormatTime(aqxChallengeRemaining);if(progress)progress.style.width=(aqxChallengeRemaining/aqxChallengeDuration*100)+'%';};
+ tick();aqxChallengeTimer=setInterval(()=>{aqxChallengeRemaining=Math.max(0,aqxChallengeRemaining-1);tick();if(aqxChallengeRemaining===0){aqxStopChallengeTimer();const answer=$('#aqx-challenge-answer')?.value.trim();if(answer)aqxSubmitChallengeAnswer(true);else toast('انتهى الوقت. يمكنك بدء محاولة جديدة.')}},1000);
+}
+async function aqxSubmitChallengeAnswer(auto=false){
+ const q=aqxCurrentChallenge(),answer=$('#aqx-challenge-answer')?.value.trim()||'';
+ if(!q)return;if(!who_ok())return;if(answer.length<2)return toast('اكتب إجابتك أولًا');
+ aqxStopChallengeTimer();const duration=aqxChallengeDuration-aqxChallengeRemaining;
+ const button=document.querySelector('[data-a="challenge-submit-answer"]');if(button)button.disabled=true;
+ try{await aqxChallengeCall('answer',{challenge_id:q.id,author_name:me.name,author_avatar:me.av,answer,duration_seconds:Math.max(1,duration||aqxChallengeDuration)});
+  close();toast(auto?'انتهى الوقت وتم حفظ إجابتك.':'تم حفظ إجابتك بنجاح');await loadAqxChallenges();
+ }catch(e){if(button)button.disabled=false;toast(e.message||'تعذر حفظ الإجابة')}
+}
+function aqxOpenChallengeSubmit(){
+ aqxStopChallengeTimer();
+ openModal(`<div style="text-align:center"><div style="font-size:2rem">✦ 🧠 ✦</div><h2>شارك تحديك مع مجتمع AQX</h2><p style="color:#88779b">اكتب سؤالًا صعبًا، ثم أضف الإجابة أو الحل الذي تقترحه. سيظهر بعد اعتماد فريق المراجعة.</p></div>${idForm()}<input id="aqx-new-challenge-question" maxlength="140" placeholder="اكتب التحدي في صيغة سؤال"><textarea id="aqx-new-challenge-answer" maxlength="1500" rows="4" placeholder="اكتب الإجابة أو الحل مع توضيح مختصر"></textarea><select id="aqx-new-challenge-category"><option>ألغاز</option><option>منطق</option><option>رياضيات</option><option>علوم</option><option>فلسفة</option><option>استدلال</option><option>تفكير جانبي</option></select><button class="main" data-a="challenge-publish">✦ أرسل التحدي للمجتمع</button>`);
+}
+async function aqxShareCommunityChallenge(id,title){
+ const url=location.href.split('#')[0]+'#aqx-challenge-'+encodeURIComponent(id);
+ try{if(navigator.share)await navigator.share({title:'تحدي الذكاء AQX',text:title,url});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(title+'\n'+url);toast('تم نسخ رابط التحدي')}else prompt('انسخ رابط التحدي',url)}catch(e){if(e.name!=='AbortError')toast('تعذرت المشاركة الآن')}
+}
+setInterval(()=>{if(!aqxChallengeItems.length)return;const bucket=Math.floor(Date.now()/3600000);if(bucket!==aqxChallengeHour){aqxChallengeHour=bucket;aqxChallengeIndex=bucket%aqxChallengeItems.length;aqxRenderChallenge()}else aqxRenderChallenge()},1000);
+
 function askDidYouKnow(){const cats=getCategories();openModal(`<div style="text-align:center"><div style="font-size:2.1rem;color:#b88724">✦ ✧ ✦</div><h2>انشر معلومة «هل تعرف؟»</h2><p style="color:#77668e;margin:6px 0 14px">شارك اكتشافًا حقيقيًا ومثيرًا بصياغة خبرية واضحة، لتصل المعرفة إلى الجميع.</p></div>${idForm()}<textarea id="factText" maxlength="900" rows="5" placeholder="اكتب المعلومة مباشرة… مثال: هل تعرف أن الأخطبوط يمتلك ثلاثة قلوب؟"></textarea><select id="factCat" aria-label="تصنيف المعلومة">${cats.map(c=>`<option>${esc(c)}</option>`).join('')}</select><input id="factSource" maxlength="2048" type="url" placeholder="رابط المصدر (اختياري)"><button class="main" data-a="factpub">✨ أرسل المعلومة</button>`)}
 function ask(t=''){const cats=getCategories();openModal(`<h2>اطرح سؤالك على العالم</h2>${idForm()}<input id="ti" maxlength="140" placeholder="عنوان السؤال" value="${esc(t)}"><textarea id="ds" maxlength="800" rows="3" placeholder="وصف السؤال"></textarea><select id="qc" aria-label="اختر تصنيفاً">${cats.map(c=>`<option>${esc(c)}</option>`).join('')}</select><input id="qcustom" list="aqx-cat-suggestions" maxlength="40" placeholder="أو اكتب تصنيفاً جديداً (اختياري)"><datalist id="aqx-cat-suggestions">${cats.map(c=>`<option value="${esc(c)}"></option>`).join('')}</datalist><button class="main" data-a="pub">✨ أرسل السؤال</button>`)}
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t.h);t.h=setTimeout(()=>t.style.display='none',2500)}
@@ -237,6 +335,15 @@ if(a=='close'){close();say('ماشي يا سكر')}
 if(a=='new'){ask();say('يلا اسأل يا جميل')}
 if(a=='gen'){const r=x=>x[Math.random()*x.length|0];ask(r(G[0])+' '+r(G[1])+'؟');say('اتفضل سؤال على ذوقي')}
 if(a=='open'){show(id||today.id);say('ورينا شطارتك')}
+if(a=='challenge-answer'){aqxOpenAnswerModal();return}
+if(a=='challenge-next'){if(aqxChallengeItems.length){aqxChallengeIndex=(aqxChallengeIndex+1)%aqxChallengeItems.length;aqxRenderChallenge()}return}
+if(a=='challenge-submit'){aqxOpenChallengeSubmit();return}
+if(a=='challenge-more'){aqxChallengeFeedCount+=5;aqxRenderCommunityChallenges();return}
+if(a=='challenge-start-timer'){aqxStartChallengeTimer();return}
+if(a=='challenge-submit-answer'){await aqxSubmitChallengeAnswer(false);return}
+if(a=='challenge-vote'){b.disabled=true;try{const result=await aqxChallengeCall('vote',{challenge_id:id,reaction:+n});const card=b.closest('.aqx-community-challenge');if(card){const buttons=card.querySelectorAll('[data-a="challenge-vote"]');buttons.forEach(x=>{const span=x.querySelector('span');if(span)span.textContent=String(x.dataset.n==='1'?result.likes:result.dislikes);x.dataset.active=String(x===b)})}}catch(err){toast(err.message||'تعذر تسجيل التقييم')}finally{b.disabled=false}return}
+if(a=='challenge-share'){await aqxShareCommunityChallenge(id,b.dataset.title||'تحدي الذكاء');return}
+if(a=='challenge-publish'){const question=$('#aqx-new-challenge-question')?.value.trim()||'',answer=$('#aqx-new-challenge-answer')?.value.trim()||'';if(!who_ok())return;if(question.length<12)return toast('اكتب سؤالًا واضحًا لا يقل عن 12 حرفًا');if(answer.length<2)return toast('أضف الإجابة أو الحل المقترح');if(Date.now()-store.get('aqx_last',0)<20000)return toast('انتظر قليلًا قبل إرسال مشاركة أخرى');b.disabled=true;const done=await add('q',{id:uid(),u:me.u,name:me.name,av:me.av,t:Date.now(),kind:'تحدي الذكاء',title:question,desc:answer,challenge_answer:answer,cat:$('#aqx-new-challenge-category')?.value||'ألغاز'});b.disabled=false;if(!done)return;store.set('aqx_last',Date.now());close();toast('وصل تحديك إلى فريق المراجعة. سيظهر في مخزن التحديات بعد اعتماده.');return}
 if(a=='av'){me.av=+n;document.querySelectorAll('.avs .av').forEach(x=>x.classList.toggle('sel',x==b));say('شكلك عسل')}
 if(a=='share'){const url=location.href.split('#')[0]+'#q/'+id;say('شاركها مع حبايبك');try{if(navigator.share)await navigator.share({title:'اسأل العالم',url});else{await navigator.clipboard.writeText(url);toast('تم نسخ الرابط')}}catch(x){if(x.name!='AbortError')prompt('انسخ الرابط',url)}}
 if(a=='dyk-sort'){aqxDykCommunitySort=b.dataset.sort||'newest';loadAqxCommunityFacts(true);return}
@@ -309,7 +416,7 @@ $('#sky').onpointerenter=()=>hold=true;$('#sky').onpointerleave=()=>hold=false;
 setInterval(()=>{const n=new Date;$('#clock').textContent=n.toLocaleTimeString('en-GB');$('#date').textContent=n.toLocaleDateString('en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'})},1000);
 fetch('https://ipwho.is/').then(r=>r.json()).then(j=>{const c=j.country_code;if(!/^[A-Z]{2}$/.test(c))return;$('#country').innerHTML=`<img src="https://flagcdn.com/w80/${c.toLowerCase()}.png" alt="" width="60"><br>${esc(new Intl.DisplayNames('ar',{type:'region'}).of(c))}`}).catch(()=>$('#country').textContent='🌍 زائر من العالم');
 setTimeout(()=>{$('#popup').classList.add('open');setTimeout(()=>$('#popup').classList.remove('open'),15000)},6000);
-render();load().then(()=>{const id=location.hash.split('#q/')[1];if(id)show(id)});
+render();load().then(()=>{const id=location.hash.split('#q/')[1];if(id)show(id)});loadAqxChallenges();
 </script><style>
 .fx{position:fixed;z-index:25}#back{left:16px;bottom:92px;width:58px;height:58px;padding:12px;border-radius:12px 50% 50% 50%}
 #fab{right:16px;bottom:72px;width:66px;height:66px;border-radius:50%;padding:0;font:700 1.1rem 'Reem Kufi';animation:flow 3s infinite alternate,bob 3s infinite}
