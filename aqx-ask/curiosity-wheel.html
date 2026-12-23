@@ -74,6 +74,55 @@ button:disabled{cursor:wait}button:focus-visible{outline:3px solid #fff;outline-
 .acts .main{grid-column:1/-1;border:0;color:#2b1200;background:linear-gradient(#fff0b0,#ffbd3d)}
 .x{position:absolute;top:12px;left:14px;width:36px;height:36px;border-radius:50%;border:0;background:#ffffff18;color:#fff;font-size:1.2rem;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important}}
+#saveWrap{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+#save{position:relative;overflow:hidden;height:46px;width:100%;max-width:172px;padding:0 14px;border:0;border-radius:16px;
+  background:linear-gradient(120deg,#6d4bd1 0%,#a05bf0 48%,#ff6fb5 100%);background-size:220% 100%;color:#fff;font-weight:800;font-size:14px;white-space:nowrap;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 8px 20px -6px rgba(109,75,209,.7),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(60,20,140,.18);
+  transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s;animation:aurora 7s ease-in-out infinite}
+#save::after{content:"";position:absolute;top:-30%;bottom:-30%;width:38%;left:-60%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:shine 3.8s ease-in-out infinite}
+#save:hover:not(:disabled){transform:translateY(-2px) scale(1.04);box-shadow:0 14px 26px -8px rgba(109,75,209,.8),inset 0 1px 0 rgba(255,255,255,.55)}
+#save:active:not(:disabled){transform:scale(.95)}
+#save:focus-visible{outline:3px solid #ffd36b;outline-offset:2px}
+#save:disabled{cursor:wait}
+#save.saving{animation:shiver .32s linear infinite,aurora 2s linear infinite}
+#save .heart{width:19px;height:19px;flex:none;filter:drop-shadow(0 1px 2px rgba(60,20,140,.4));animation:beat 2.2s ease-in-out infinite}
+#status{font-size:10.5px;line-height:1.25;color:#f0e8ff;min-height:22px;max-width:172px;text-align:center;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
+@keyframes aurora{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+@keyframes beat{0%,100%{transform:scale(1)}8%{transform:scale(1.22)}16%{transform:scale(1)}24%{transform:scale(1.14)}34%{transform:scale(1)}}
+@keyframes shiver{0%{transform:translate(0,0) rotate(0)}20%{transform:translate(-2px,1px) rotate(-1.6deg)}40%{transform:translate(2px,-1px) rotate(1.6deg)}60%{transform:translate(-2px,-1px) rotate(-1.2deg)}80%{transform:translate(2px,1px) rotate(1.2deg)}100%{transform:translate(0,0) rotate(0)}}
+
+/* success overlay: green fill grows from the button, tick draws itself */
+#done{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;gap:9px;padding:0 8px;border-radius:18px;pointer-events:none;
+  background:radial-gradient(circle at 30% 30%,#f3fff8,#c8f6dc 70%,#a8eecb);
+  box-shadow:inset 0 0 0 1.5px rgba(18,183,106,.45),0 10px 24px -8px rgba(18,183,106,.55);
+  clip-path:circle(0% at 50% 50%);opacity:0}
+#done.show{opacity:1;clip-path:circle(150% at 50% 50%);transition:clip-path .75s cubic-bezier(.2,.8,.2,1)}
+#done.out{opacity:0;transform:scale(.96);transition:opacity .9s ease,transform .9s ease}
+#done .tick{width:40px;height:40px;flex:none;transform:scale(.2);opacity:0}
+#done.show .tick{animation:pop .6s .25s cubic-bezier(.3,1.7,.5,1) forwards}
+#done .c{fill:#12b76a;stroke:none;filter:drop-shadow(0 3px 6px rgba(18,183,106,.55))}
+#done .k{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:44;stroke-dashoffset:44}
+#done.show .k{animation:draw .5s .55s ease-out forwards}
+#done .txt{display:flex;flex-direction:column;direction:ltr;text-align:left;min-width:0;opacity:0;transform:translateX(8px)}
+#done.show .txt{animation:slidein .5s .7s ease-out forwards}
+#done b{font-size:12.5px;color:#0a6a3b;font-weight:900;letter-spacing:.2px;white-space:nowrap}
+#done span{font-size:10px;color:#2f8f61;white-space:nowrap}
+@keyframes pop{to{transform:scale(1);opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes slidein{to{opacity:1;transform:none}}
+.spark{position:absolute;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:6;animation:spark .9s ease-out forwards}
+@keyframes spark{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
+
+
+.favorite-page{width:180px;height:70px;overflow:visible;background:transparent!important;border:0;box-shadow:none}
+#saveWrap{height:70px}
+#save{width:172px;height:46px;max-width:172px;background:linear-gradient(120deg,#6d4bd1 0%,#a05bf0 48%,#ff6fb5 100%);color:#fff}
+#status{color:#f0e8ff}
+
 </style>
 </head>
 <body>
@@ -84,7 +133,18 @@ button:disabled{cursor:wait}button:focus-visible{outline:3px solid #fff;outline-
 <div class="stage" id="stage"></div>
 <button class="spin" id="spin">أدر العجلة</button>
 <div class="aqx-ad-inline" aria-label="إعلان"><div class="aqx-ad-frame" id="aqxAdInline"></div></div>
-<div class="meta"><button class="mute" id="mute">🔊 الصوت</button><div class="favorite-page" id="aqxFavoriteSave" aria-label="إضافة الصفحة إلى مختاراتك"></div></div>
+<div class="meta"><button class="mute" id="mute">🔊 الصوت</button><div class="favorite-page" id="aqxFavoriteSave" aria-label="إضافة الصفحة إلى مختاراتك">
+  <div id="saveWrap">
+    <button id="save" type="button"><span>أضف إلى مختاراتك</span>
+      <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 2.8 5 6.3 5c2 0 3.5 1.1 4.2 2.4h3C14.2 6.1 15.7 5 17.7 5c3.5 0 5.3 3.6 3.9 6.8C19.5 16.4 12 21 12 21z"/></svg>
+    </button>
+    <div id="status" role="status"></div>
+    <div id="done" aria-hidden="true">
+      <svg class="tick" viewBox="0 0 52 52"><circle class="c" cx="26" cy="26" r="24"/><path class="k" d="M14 27l8 8 16-17"/></svg>
+      <div class="txt"><b>Saved Successfully</b><span>Added to your library</span></div>
+    </div>
+  </div>
+</div></div>
 </main>
 <div class="veil" id="veil" hidden>
 <div class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="title">
@@ -220,25 +280,128 @@ $('close').onclick=()=>{close();$('spin').focus()};
 $('veil').onclick=e=>{if(e.target===$('veil'))close()};
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 function mountFavoriteSave(){
- const host=$('aqxFavoriteSave');if(!host||host.dataset.loaded)return;
- host.dataset.loaded='1';
- const frame=document.createElement('iframe');
- const page=new URL('https://favorites.alqurmanix.com/guest/embed.html');
- page.searchParams.set('mode','save');
- page.searchParams.set('url',location.href);
- page.searchParams.set('title',document.title);
- page.searchParams.set('v','23');
- frame.src=page.href;frame.width='180';frame.height='70';
- frame.title='أضف إلى مختاراتك';
- frame.loading='eager';
- frame.style.cssText='display:block;width:180px;height:70px;border:0!important;overflow:hidden;background:transparent!important;color-scheme:dark;';
- frame.setAttribute('allow','storage-access');
- host.appendChild(frame);
- const label=document.createElement('span');
- label.className='favorite-page-label';
- label.textContent='أضف إلى مختاراتك';
- host.appendChild(label);
+ const button=$('save');
+ if(button&&!button.dataset.bound){
+  button.dataset.bound='1';
+  button.addEventListener('click',save);
+ }
 }
+let tokenPromise=null,guestStorage=null,storageAccessPromise=null;
+async function requestGuestStorageAccess(){
+  if(guestStorage)return guestStorage;
+  if(storageAccessPromise)return storageAccessPromise;
+  storageAccessPromise=(async()=>{
+    if(typeof document.requestStorageAccess!=='function')
+      throw new Error('هذا المتصفح لا يدعم منح AQX وصولًا موحدًا للتخزين بين المواقع.');
+    // Must be called directly from the visitor's click/tap. The browser owns
+    // the permission UI; AQX never simulates or silently grants this permission.
+    const handle=await document.requestStorageAccess({localStorage:true});
+    if(!handle||!handle.localStorage)
+      throw new Error('المتصفح لم يمنح وصول التخزين المشترك المطلوب.');
+    guestStorage=handle.localStorage;
+    return guestStorage;
+  })();
+  try{return await storageAccessPromise}finally{storageAccessPromise=null}
+}
+async function unlock(){
+  if(tokenPromise)return tokenPromise;
+  tokenPromise=(async()=>{
+    const storage=await requestGuestStorageAccess();
+    let saved='',recovery='';
+    try{saved=storage.getItem(TOKEN_KEY)||'';recovery=storage.getItem('aqx_favorites_sync_code_v1')||''}
+    catch{throw new Error('تعذر الوصول إلى مكتبة Guest المشتركة.')}
+    if(saved.length>=32){
+      try{await api('/items?limit=1',saved);return saved}catch(e){
+        if(!recovery)throw e;
+      }
+    }
+    if(recovery.length>=32){
+      await api('/items?limit=1',recovery);
+      const trusted=await api('/guest/device/trust',recovery,{method:'POST',body:JSON.stringify({device_label:'متصفح معتمد تلقائيًا'})});
+      if(!trusted.device_token)throw new Error('تعذر تجديد جلسة الجهاز.');
+      storage.setItem(TOKEN_KEY,trusted.device_token);
+      storage.setItem('aqx_favorites_device_trusted_v1','1');
+      return trusted.device_token;
+    }
+    throw new Error('جلسة الضيف غير صالحة ولا يوجد مفتاح استرداد متاح. افتح مكتبتك وأعد تفعيل هذا الجهاز.');
+  })();
+  try{return await tokenPromise}finally{tokenPromise=null}
+}
+async function api(path,token,options={}){
+ const r=await fetch(API+path,{...options,headers:{'Content-Type':'application/json','apikey':API_KEY,'x-aqx-guest-token':token,...(options.headers||{})},cache:'no-store'});
+ const b=await r.json().catch(()=>({}));
+ if(!r.ok){if(r.status===429){const retry=Number(r.headers.get('Retry-After')||b.retry_after_seconds||0);throw new Error(retry>0?'تم تجاوز حد الطلبات مؤقتاً. حاول مجدداً بعد '+retry+' ثانية.':'تم تجاوز حد الطلبات مؤقتاً. حاول بعد قليل.')}throw new Error(b.error||'تعذر الاتصال بالمكتبة')}
+ return b;
+}
+
+/* ---------- success experience (visual + English sound) ---------- */
+let actx=null;
+function prepAudio(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;actx=actx||new A();if(actx.state==='suspended')actx.resume()}catch{}}
+function chime(){
+ try{
+  if(!actx)return;const t=actx.currentTime;
+  [[659.25,0],[880,.12],[1318.51,.26]].forEach(([f,o])=>{
+   const osc=actx.createOscillator(),g=actx.createGain();
+   osc.type='sine';osc.frequency.value=f;
+   g.gain.setValueAtTime(0,t+o);g.gain.linearRampToValueAtTime(.18,t+o+.02);g.gain.exponentialRampToValueAtTime(.0001,t+o+.75);
+   osc.connect(g);g.connect(actx.destination);osc.start(t+o);osc.stop(t+o+.8);
+  });
+ }catch{}
+}
+function speak(){
+ try{
+  const s=window.speechSynthesis;if(!s||typeof SpeechSynthesisUtterance==='undefined')return;
+  s.cancel();const u=new SpeechSynthesisUtterance('Saved successfully');
+  u.lang='en-US';u.rate=.95;u.pitch=1.1;u.volume=.9;
+  setTimeout(()=>{try{s.speak(u)}catch{}},350);
+ }catch{}
+}
+function sparks(){
+ const wrap=$('saveWrap'),colors=['#12b76a','#f5b942','#ff6fb5','#8b5cf6','#5ee0a0'];
+ for(let i=0;i<14;i++){
+  const s=document.createElement('i');s.className='spark';
+  const a=Math.PI*2*i/14,d=38+Math.random()*26;
+  s.style.left='50%';s.style.top='50%';s.style.background=colors[i%colors.length];
+  s.style.setProperty('--dx',Math.cos(a)*d*1.4+'px');s.style.setProperty('--dy',Math.sin(a)*d*.8+'px');
+  wrap.appendChild(s);setTimeout(()=>s.remove(),950);
+ }
+}
+let doneTimers=[];
+function celebrate(){
+ const d=$('done');doneTimers.forEach(clearTimeout);doneTimers=[];
+ d.classList.remove('show','out');void d.offsetWidth;d.classList.add('show');
+ sparks();chime();speak();
+ doneTimers.push(setTimeout(()=>d.classList.add('out'),2700));
+ doneTimers.push(setTimeout(()=>d.classList.remove('show','out'),3700));
+}
+
+async function save(){
+ prepAudio();
+ const button=$('save'),status=$('status');
+ const url=location.href;
+ let parsed;
+ try{parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol)||parsed.username||parsed.password)throw 0}
+ catch{status.textContent='رابط الصفحة غير صالح';return}
+ parsed.hash='';
+ button.disabled=true;button.classList.add('saving');status.textContent='جارٍ حفظ الصفحة في مكتبتك…';status.removeAttribute('title');
+ try{
+  const token=await unlock();
+  const storage=await requestGuestStorageAccess();
+  if(storage.getItem('aqx_favorites_recovery_key_set_v1')!=='1'||
+     !storage.getItem('aqx_favorites_sync_code_v1')||
+     (storage.getItem('aqx_favorites_device_trusted_v1')!=='1'&&sessionStorage.getItem('aqx_favorites_device_session_only_v1')!=='1')){
+    throw new Error('افتح مكتبتك وأكمل إعدادها أولاً قبل الحفظ.');
+  }
+  const title=(document.title||parsed.hostname).trim().slice(0,180)||parsed.hostname;
+  await api('/items',token,{method:'POST',body:JSON.stringify({url:parsed.toString(),title,item_type:'link'})});
+  status.textContent='';celebrate();
+ }catch(error){
+  if(error.message==='FAVORITE_ALREADY_EXISTS'){status.textContent='الصفحة محفوظة بالفعل في مكتبتك 💜';}
+  else status.textContent=error.message||'تعذر حفظ الصفحة. حاول مجددًا.';
+  status.title=status.textContent;
+ }finally{button.disabled=false;button.classList.remove('saving');}
+}
+
 
 $('again').onclick=spin;
 $('reveal').onclick=()=>$('hint').hidden=!$('hint').hidden;
