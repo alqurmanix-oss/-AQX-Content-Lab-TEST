@@ -568,7 +568,89 @@ const calm=()=>{
 };
 const rank=()=>{const n=ev.filter(e=>(e.type=='q'||e.type=='a')&&e.data.u==me.u).length,r=[{e:'🌱',t:'مستكشف',d:'خطوتك الأولى نحو عالم المعرفة'},{e:'🔎',t:'باحث',d:'تبحث وتسأل وتوسّع آفاقك'},{e:'🧠',t:'مفكر',d:'تضيف قيمة وتشارك أفكارك'},{e:'👑',t:'حكيم',d:'خبرة ومساهمات تصنع الفرق'},{e:'✨',t:'أسطورة المعرفة',d:'بصمة معرفية استثنائية'}],l=Math.min(4,Math.floor(n/5)),next=(l===4?0:((l+1)*5-n)),pct=l===4?100:Math.min(100,(n-l*5)/5*100);M(`<div class="aqx-passport" dir="rtl"><style>.aqx-passport{color:#30204b;font-family:inherit}.aqx-passport .ap-cover{position:relative;overflow:hidden;text-align:center;padding:24px 16px 20px;border-radius:25px 25px 10px 25px;background:linear-gradient(130deg,#26104f,#5930a4 58%,#a34a9a);color:#fff;box-shadow:0 15px 35px #43207835}.aqx-passport .ap-cover:before,.aqx-passport .ap-cover:after{content:"";position:absolute;width:160px;height:160px;border:1px solid #ffffff35;border-radius:50%;top:-105px;right:-35px}.aqx-passport .ap-cover:after{top:auto;right:auto;bottom:-115px;left:-35px;width:190px;height:190px}.aqx-passport .ap-mark{font-size:11px;letter-spacing:3px;color:#ffe6ad;font-weight:900}.aqx-passport .ap-emblem{width:76px;height:76px;margin:12px auto 8px;border:1px solid #f5d98d;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#ffffff24,#ffffff08);box-shadow:inset 0 0 0 5px #ffffff12,0 5px 20px #16072c55;font-size:37px}.aqx-passport .ap-cover h2{margin:5px 0;color:#fff;font-size:1.55rem}.aqx-passport .ap-cover p{margin:0;color:#eee2ff;font-size:.9rem}.aqx-passport .ap-number{display:inline-block;margin-top:13px;padding:5px 13px;border:1px solid #ffffff45;border-radius:30px;color:#ffe7ae;font-size:.76rem;letter-spacing:1px}.aqx-passport .ap-current{margin:16px 0;padding:16px;border:1px solid #eadff8;border-radius:19px;background:linear-gradient(135deg,#fff,#f8f3ff);text-align:center}.aqx-passport .ap-current small{color:#806b9e;font-weight:800}.aqx-passport .ap-current strong{display:block;margin:5px 0;color:#4a258b;font-size:1.35rem}.aqx-passport .ap-current p{margin:0;color:#766788;font-size:.86rem}.aqx-passport .ap-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.aqx-passport .ap-stat{padding:12px;border-radius:15px;background:#f7f3fc;border:1px solid #eee5fa;text-align:center}.aqx-passport .ap-stat b{display:block;color:#4b278b;font-size:1.35rem}.aqx-passport .ap-stat span{color:#79698e;font-size:.78rem}.aqx-passport .ap-progress{padding:14px;border-radius:16px;background:#fff;border:1px solid #eee5fa}.aqx-passport .ap-progress-head{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;color:#5c4778;font-weight:800}.aqx-passport .ap-track{height:9px;margin:10px 0 6px;border-radius:20px;background:#ece5f5;overflow:hidden}.aqx-passport .ap-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#5b2bd9,#b84a9c,#e4b34d)}.aqx-passport .ap-hint{font-size:.78rem;color:#887a99}.aqx-passport .ap-stamps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:15px}.aqx-passport .ap-stamp{min-width:0;text-align:center;padding:9px 3px;border:1px solid #eee5f6;border-radius:13px;background:#faf8fd;opacity:.48;filter:grayscale(1)}.aqx-passport .ap-stamp.on{opacity:1;filter:none;background:linear-gradient(145deg,#fff9e9,#f5edff);border-color:#dfc58a;box-shadow:0 4px 12px #6b479414}.aqx-passport .ap-stamp i{display:block;font-style:normal;font-size:1.35rem}.aqx-passport .ap-stamp span{display:block;margin-top:4px;font-size:.65rem;font-weight:800;color:#60477f;overflow-wrap:anywhere}.aqx-passport .ap-foot{text-align:center;color:#988aa8;font-size:.72rem;margin:13px 0 0}@media(max-width:380px){.aqx-passport .ap-stamps{gap:3px}.aqx-passport .ap-stamp{padding:8px 1px}.aqx-passport .ap-stamp span{font-size:.58rem}}</style><div class="ap-cover"><div class="ap-mark">AQX • KNOWLEDGE PASSPORT</div><div class="ap-emblem">🏅</div><h2>جواز المعرفة</h2><p>رحلتك المعرفية… تُكتب بمساهماتك</p><div class="ap-number">AQX · KNOWLEDGE ID</div></div><div class="ap-current"><small>رتبتك الحالية</small><strong>${r[l].e} ${r[l].t}</strong><p>${r[l].d}</p></div><div class="ap-stats"><div class="ap-stat"><b>${n}</b><span>إجمالي المساهمات</span></div><div class="ap-stat"><b>${l+1} / 5</b><span>مستوى الإنجاز</span></div></div><div class="ap-progress"><div class="ap-progress-head"><span>التقدم نحو الختم التالي</span><span>${l===4?'مكتمل':(5-next)+' / 5'}</span></div><div class="ap-track"><div class="ap-fill" style="width:${pct}%"></div></div><div class="ap-hint">${l===4?'وصلت إلى أعلى رتبة في جواز المعرفة.':`باقي لك ${next} مساهمة للحصول على الختم التالي.`}</div></div><div class="ap-stamps">${r.map((x,i)=>`<div class="ap-stamp ${i<=l?'on':''}"><i>${x.e}</i><span>${x.t}</span></div>`).join('')}</div><div class="ap-foot">كل سؤال وكل إجابة يضيفان صفحة جديدة إلى رحلتك ✦</div></div>`)};
 const quiz=()=>{M(`<iframe title="تحدي البرق AQX" src="true-false.html" style="display:block;width:100%;height:min(78vh,760px);border:0;border-radius:22px;background:#27307f"></iframe>`)};
-const notes=()=>{M(`<h2>📓 دفتر أفكاري</h2><textarea id="g" rows="7" placeholder="فكرة قبل ما تطير">${esc(store.get('aqx_note',''))}</textarea><p>يُحفظ تلقائياً على جهازك</p>`);$('#g').oninput=e=>save('note',e.target.value)};
+const ideaEndpoint=(window.aqxCapsuleConfig?.url||'https://uwsqbpwukkbcmtedamwc.supabase.co')+'/functions/v1/aqx-ideas-notebook';
+const ideaRequest=async(payload)=>{
+ const cfg=window.aqxCapsuleConfig||{};
+ if(!cfg.key||!cfg.guestToken)throw new Error('تعذر تجهيز هوية دفتر الأفكار');
+ const response=await fetch(ideaEndpoint,{method:'POST',headers:{apikey:cfg.key,'Content-Type':'application/json','x-aqx-guest-token':cfg.guestToken},body:JSON.stringify(payload),cache:'no-store'});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.error||'تعذر الاتصال بدفتر الأفكار');
+ return data;
+};
+const ideaDate=value=>{try{return new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'short',year:'numeric'}).format(new Date(value))}catch{return ''}};
+const notes=()=>{
+ let ideas=[],filter='active',term='';
+ const categories=['فكرة مشروع','إبداع','سؤال','هدف','ملاحظة','أخرى'];
+ const shell=(content)=>M(`<div dir="rtl" style="text-align:right;color:#39265f">
+  <div style="padding:17px 16px;border-radius:20px;background:linear-gradient(135deg,#f8f2ff,#fffaf0);border:1px solid #eadcf8;margin-bottom:14px">
+   <div style="font-size:12px;letter-spacing:1.5px;color:#9a762c;font-weight:800">AQX • PERSONAL IDEAS</div>
+   <h2 style="margin:6px 0;color:#48277d;font-size:24px">📓 دفتر أفكاري</h2>
+   <p style="margin:0;color:#78698b;font-size:13px;line-height:1.8">مساحتك الخاصة لالتقاط الأفكار وترتيبها والعودة إليها في أي وقت.</p>
+  </div>${content}</div>`);
+ const render=()=>{
+  const filtered=ideas.filter(x=>(filter==='all'||(filter==='archived'?x.is_archived:!x.is_archived))&&(!term||(x.title+' '+x.content+' '+x.category).toLowerCase().includes(term.toLowerCase())));
+  const list=filtered.length?filtered.map(x=>`<article style="padding:13px;margin:10px 0;border:1px solid #eee5f7;border-radius:16px;background:#fff;box-shadow:0 5px 18px #41236a0b">
+   <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><b style="color:#48277d;font-size:15px">${esc(x.title)}</b><span style="font-size:11px;color:#98732e;background:#fbf5e8;padding:5px 9px;border-radius:20px">${esc(x.category)}</span></div>
+   <p style="white-space:pre-wrap;line-height:1.8;color:#665a75;font-size:13px;margin:9px 0">${esc(x.content.length>190?x.content.slice(0,190)+'…':x.content)}</p>
+   <div style="font-size:11px;color:#9a91a4;margin-bottom:10px">آخر تحديث: ${ideaDate(x.updated_at)}</div>
+   <div style="display:flex;gap:7px;flex-wrap:wrap"><button type="button" data-idea-edit="${x.id}" style="border:0;border-radius:10px;padding:8px 13px;background:#eee7fa;color:#4c2c7e">✏️ تعديل</button><button type="button" data-idea-archive="${x.id}" style="border:0;border-radius:10px;padding:8px 13px;background:#fbf3e3;color:#86611d">${x.is_archived?'↩️ استعادة':'أرشفة'}</button><button type="button" data-idea-delete="${x.id}" style="border:0;border-radius:10px;padding:8px 13px;background:#fff0f0;color:#a43d48">حذف</button></div>
+  </article>`).join(''):'<div style="padding:25px 12px;text-align:center;border:1px dashed #d9c9e9;border-radius:16px;color:#877997">لا توجد أفكار هنا بعد.<br>ابدأ بتسجيل أول فكرة قبل أن تفلت منك ✨</div>';
+  const target=document.querySelector('#ideaEntries');if(target)target.innerHTML=list;
+  const count=document.querySelector('#ideaCount');if(count)count.textContent=ideas.length+' فكرة محفوظة';
+ };
+ const showList=()=>{
+  shell(`<div style="display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px"><span id="ideaCount" style="font-size:12px;color:#857894">جارٍ تحميل أفكارك…</span><button id="ideaNew" type="button" style="border:0;border-radius:12px;padding:11px 15px;background:linear-gradient(135deg,#6841a0,#452477);color:#fff;font-weight:700">＋ فكرة جديدة</button></div>
+  <input id="ideaSearch" type="search" placeholder="ابحث داخل دفتر أفكارك…" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #e5d9ef;border-radius:12px;margin-bottom:9px;background:#fff;color:#39265f">
+  <select id="ideaFilter" style="width:100%;padding:11px;border:1px solid #e5d9ef;border-radius:12px;background:#fff;color:#39265f;margin-bottom:12px"><option value="active">الأفكار الحالية</option><option value="archived">الأرشيف</option><option value="all">كل الأفكار</option></select>
+  <div id="ideaEntries"><div style="text-align:center;padding:20px;color:#857894">جارٍ تحميل دفتر أفكارك…</div></div>`);
+  document.querySelector('#ideaNew')?.addEventListener('click',()=>showEditor(null));
+  document.querySelector('#ideaSearch')?.addEventListener('input',e=>{term=e.target.value;render()});
+  document.querySelector('#ideaFilter')?.addEventListener('change',e=>{filter=e.target.value;render()});
+  document.querySelector('#ideaEntries')?.addEventListener('click',async e=>{
+   const edit=e.target.closest('[data-idea-edit]'),archive=e.target.closest('[data-idea-archive]'),del=e.target.closest('[data-idea-delete]');
+   try{
+    if(edit){const item=ideas.find(x=>x.id===edit.dataset.ideaEdit);if(item)showEditor(item);return}
+    if(archive){const item=ideas.find(x=>x.id===archive.dataset.ideaArchive);if(!item)return;await ideaRequest({action:'update',id:item.id,is_archived:!item.is_archived});await refresh();return}
+    if(del){const item=ideas.find(x=>x.id===del.dataset.ideaDelete);if(!item||!confirm('هل تريد حذف هذه الفكرة نهائياً؟'))return;await ideaRequest({action:'delete',id:item.id});await refresh()}
+   }catch(err){toast('تعذر تنفيذ العملية: '+err.message)}
+  });
+  render();
+ };
+ const showEditor=(item)=>{
+  shell(`<div style="padding:5px 0"><button id="ideaBack" type="button" style="border:0;background:transparent;color:#76559a;padding:7px 0">← العودة إلى الدفتر</button>
+  <h3 style="margin:10px 0;color:#48277d">${item?'تعديل الفكرة':'اكتب فكرة جديدة'}</h3>
+  <label style="display:block;font-size:12px;color:#766887;margin:10px 0 6px">عنوان الفكرة</label><input id="ideaTitle" maxlength="140" value="${esc(item?.title||'')}" placeholder="عنوان مختصر يذكّرك بالفكرة" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #e5d9ef;border-radius:12px;background:#fff;color:#39265f">
+  <label style="display:block;font-size:12px;color:#766887;margin:12px 0 6px">تصنيف الفكرة</label><select id="ideaCategory" style="width:100%;padding:12px;border:1px solid #e5d9ef;border-radius:12px;background:#fff;color:#39265f">${categories.map(c=>`<option ${item?.category===c?'selected':''}>${c}</option>`).join('')}</select>
+  <label style="display:block;font-size:12px;color:#766887;margin:12px 0 6px">تفاصيل الفكرة</label><textarea id="ideaContent" maxlength="15000" rows="8" placeholder="اكتب كل ما يدور في بالك… لا تدع الفكرة تضيع." style="width:100%;box-sizing:border-box;padding:13px;border:1px solid #e5d9ef;border-radius:12px;background:#fff;color:#39265f;line-height:1.8;resize:vertical">${esc(item?.content||'')}</textarea>
+  <div style="display:flex;gap:9px;margin-top:13px"><button id="ideaSave" type="button" style="flex:1;border:0;border-radius:12px;padding:13px;background:linear-gradient(135deg,#6841a0,#452477);color:#fff;font-weight:800">حفظ الفكرة</button><button id="ideaCancel" type="button" style="border:1px solid #e5d9ef;border-radius:12px;padding:13px;background:#fff;color:#654b82">إلغاء</button></div>
+  </div>`);
+  document.querySelector('#ideaBack')?.addEventListener('click',showList);
+  document.querySelector('#ideaCancel')?.addEventListener('click',showList);
+  document.querySelector('#ideaSave')?.addEventListener('click',async()=>{
+   const button=document.querySelector('#ideaSave'),title=document.querySelector('#ideaTitle').value.trim(),content=document.querySelector('#ideaContent').value.trim(),category=document.querySelector('#ideaCategory').value;
+   if(!content){toast('اكتب تفاصيل الفكرة أولاً');return}
+   button.disabled=true;button.textContent='جارٍ الحفظ…';
+   try{await ideaRequest(item?{action:'update',id:item.id,title:title||content.split(/\r?\n/)[0].slice(0,80)||'فكرة جديدة',content,category}:{action:'create',title,content,category});await refresh();showList();toast('تم حفظ فكرتك في قاعدة بيانات اسأل العالم')}
+   catch(err){button.disabled=false;button.textContent='حفظ الفكرة';toast('تعذر الحفظ: '+err.message)}
+  });
+ };
+ const refresh=async()=>{
+  const data=await ideaRequest({action:'list',archived:'all'});ideas=data.items||[];
+  if(!localStorage.getItem('aqx_ideas_legacy_migrated')){
+   const legacy=store.get('aqx_note','');
+   if(typeof legacy==='string'&&legacy.trim()){
+    const title=legacy.trim().split(/\r?\n/)[0].slice(0,80)||'فكرة سابقة';
+    await ideaRequest({action:'create',title,content:legacy.trim(),category:'ملاحظة'});
+   }
+   localStorage.setItem('aqx_ideas_legacy_migrated','1');
+   const latest=await ideaRequest({action:'list',archived:'all'});ideas=latest.items||[];
+   localStorage.removeItem('aqx_note');
+  }
+  render();
+ };
+ showList();
+ refresh().catch(err=>{const target=document.querySelector('#ideaEntries');if(target)target.innerHTML='<p style="text-align:center;color:#a34b55;padding:15px">تعذر تحميل دفتر الأفكار من قاعدة البيانات. حاول مرة أخرى بعد قليل.</p><button id="ideaRetry" type="button" style="width:100%;padding:11px;border:0;border-radius:12px;background:#eee7fa;color:#4c2c7e">إعادة المحاولة</button>';document.querySelector('#ideaRetry')?.addEventListener('click',()=>refresh().catch(()=>toast('تعذر الاتصال بالخادم')));toast('تعذر الاتصال بدفتر الأفكار: '+err.message)});
+};
 const poster=()=>{
  M('<div class="aqx-art-gate" style="text-align:center;padding:8px 2px"><div style="font-size:2.5rem;color:#b88724;text-shadow:0 4px 18px #e8c66a">✦ 🎨 ✦</div><h2 style="color:#43217f;margin:5px 0 10px">بطاقتي الفنية القرمانية</h2><p style="max-width:440px;margin:0 auto;color:#68577e;line-height:1.9">اكتشف مساحتك الإبداعية، واصنع بطاقة فنية تعبّر عن هويتك وذوقك، واجمع لمساتك في تجربة تصميم أنيقة تحمل بصمتك الخاصة.</p><div style="height:9px;border-radius:20px;background:#e9e0f6;overflow:hidden;margin:18px 4px 4px"><i style="display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#5b2bd9,#ff4f93,#ffb627);animation:aqxArtGateFill 7s linear forwards"></i></div></div>');
  const body=$('#body');
