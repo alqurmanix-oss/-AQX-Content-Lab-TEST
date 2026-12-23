@@ -687,8 +687,9 @@ const stars=()=>{
   <div id="dreamEntries"><div style="padding:22px;text-align:center;color:#89799e">جارٍ رسم سمائك…</div></div>
  </div>`);
  const body=$('#body');if(!body)return;
+ if(window.aqxDreamSkyAbort)window.aqxDreamSkyAbort.abort();
+ const controller=new AbortController();window.aqxDreamSkyAbort=controller;
  let dreams=[],busy=false;
- const escapeAttr=s=>esc(s);
  const render=()=>{
   const count=$('#dreamCount'),done=$('#dreamDone'),target=$('#dreamEntries');
   if(count)count.textContent='⭐ '+dreams.length+' نجمة';
@@ -714,7 +715,10 @@ const stars=()=>{
    if(Array.isArray(legacy)&&legacy.length){
     for(const value of legacy.slice(0,25)){
      const title=String(value||'').trim().slice(0,140);
-     if(title)await dreamRequest({action:'create',title,details:'حلم سابق محفوظ قبل تطوير سماء أحلامي',category:'شخصي',status:'جديد'});
+     if(title&&!dreams.some(d=>d.title===title)){
+      const created=await dreamRequest({action:'create',title,details:'حلم سابق محفوظ قبل تطوير سماء أحلامي',category:'شخصي',status:'جديد'});
+      if(created.item)dreams.push(created.item);
+     }
     }
     save('stars',[]);
    }
@@ -740,14 +744,14 @@ const stars=()=>{
    try{await dreamRequest({action:'delete',id:del.dataset.dreamDelete});await refresh();toast('تم حذف الحلم');}
    catch(err){toast('تعذر الحذف: '+err.message);}
   }
- });
+ },{signal:controller.signal});
  body.addEventListener('change',async e=>{
   const select=e.target.closest('[data-dream-status]');if(!select)return;
   select.disabled=true;
   try{await dreamRequest({action:'update',id:select.dataset.dreamStatus,status:select.value});await refresh();toast(select.value==='تحقق'?'مبروك! أصبحت النجمة ذهبية 🌟':'تم تحديث تقدم حلمك');}
   catch(err){toast('تعذر تحديث الحلم: '+err.message);select.disabled=false;}
- });
- refresh().catch(err=>{const target=$('#dreamEntries');if(target)target.innerHTML='<div style="padding:18px;text-align:center;color:#a34b55">تعذر تحميل سماء أحلامك من قاعدة البيانات.<br><button id="dreamRetry" type="button" style="margin-top:10px;padding:10px 15px;border:0;border-radius:11px;background:#eee7fa;color:#4c2c7e">إعادة المحاولة</button></div>';body.addEventListener('click',e=>{if(e.target.closest('#dreamRetry'))refresh().catch(()=>toast('تعذر الاتصال بالخادم'))});toast('تعذر الاتصال بسماء أحلامي: '+err.message)});
+ },{signal:controller.signal});
+ refresh().catch(err=>{const target=$('#dreamEntries');if(target)target.innerHTML='<div style="padding:18px;text-align:center;color:#a34b55">تعذر تحميل سماء أحلامك من قاعدة البيانات.<br><button id="dreamRetry" type="button" style="margin-top:10px;padding:10px 15px;border:0;border-radius:11px;background:#eee7fa;color:#4c2c7e">إعادة المحاولة</button></div>';body.addEventListener('click',e=>{if(e.target.closest('#dreamRetry'))refresh().catch(()=>toast('تعذر الاتصال بالخادم'))},{signal:controller.signal});toast('تعذر الاتصال بسماء أحلامي: '+err.message)});
 };
 TOOLS.length=0;TOOLS.push(sound,duaT,['⏳','كبسولة الزمن',capsule],['🎡','عجلة الفضول',wheel],['🧘','دقيقة صفاء',calm],['🏅','جواز المعرفة',rank],['⚡','تحدي البرق',quiz],['📓','دفتر أفكاري',notes],['🎴','بطاقتي الفنية',poster],['🌌','سماء أحلامي',stars]);
 $('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-label="${t[1]}" title="${t[1]}">${t[0]}</button>`).join('');
