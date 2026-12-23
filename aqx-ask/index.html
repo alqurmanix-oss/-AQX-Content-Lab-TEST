@@ -1096,7 +1096,7 @@ $('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-lab
  let questionClock=null;
  const startQuestionClock=()=>{
   clearInterval(questionClock);let t=60;const el=document.getElementById('sec');if(el)el.textContent=t;
-  questionClock=setInterval(()=>{const node=document.getElementById('sec');if(!node){clearInterval(questionClock);questionClock=null;return}if(t>0)t--;node.textContent=t;},1000);
+  questionClock=setInterval(()=>{const node=document.getElementById('sec');if(!node){clearInterval(questionClock);questionClock=null;return}if(t>0)t--;node.textContent=t;if(t===0){clearInterval(questionClock);questionClock=null;advanceChallenge();}},1000);
  };
  const showCurrent=()=>{
   const x=current();const q=document.getElementById('aqx-intel-question');const by=document.getElementById('aqx-intel-question-by');
