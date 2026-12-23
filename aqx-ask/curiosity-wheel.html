@@ -59,7 +59,7 @@ button:disabled{cursor:wait}button:focus-visible{outline:3px solid #fff;outline-
 .aqx-ad-progress span{display:block;width:100%;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff4fa3,#ffcf5c);transform-origin:right;animation:aqxAdCountdown 10s linear forwards}
 @keyframes aqxAdCountdown{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 @media(prefers-reduced-motion:reduce){.aqx-ad-progress span{animation-duration:10s}}
-.meta{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;color:#d8caf7;font-size:.92rem}.favorite-page{display:flex;align-items:center;gap:7px;padding:5px 10px;border:1px solid #ffcf5c66;border-radius:18px;background:transparent!important;box-shadow:none}.favorite-page-label{color:#ffe6a0;font-weight:800;font-size:.88rem;white-space:nowrap}.favorite-page iframe{display:block;width:180px;height:70px;border:0!important;overflow:hidden;background:transparent!important;color-scheme:dark}
+.meta{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;color:#d8caf7;font-size:.92rem}.favorite-page{position:relative;display:block;width:180px;height:70px;padding:0;border:0;border-radius:0;background:transparent!important;box-shadow:none;overflow:hidden}.favorite-page iframe{position:absolute;inset:0;z-index:1;display:block;width:180px;height:70px;border:0!important;overflow:hidden;background:transparent!important;color-scheme:dark}.favorite-page-label{position:absolute;z-index:2;left:4px;top:12px;width:172px;height:46px;display:flex;align-items:center;justify-content:center;border:0;border-radius:16px;background:linear-gradient(120deg,#6d4bd1 0%,#a05bf0 48%,#ff6fb5 100%);background-size:220% 100%;box-shadow:0 8px 20px -6px rgba(109,75,209,.7),inset 0 1px 0 rgba(255,255,255,.5);color:#fff;font-weight:800;font-size:14px;white-space:nowrap;pointer-events:none}
 .mute{background:none;border:1px solid #ffffff38;color:inherit;border-radius:30px;padding:5px 12px;font:inherit;cursor:pointer}
 .veil{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:18px;background:#05011599;backdrop-filter:blur(12px);overflow:auto}
 .veil[hidden]{display:none}
@@ -84,7 +84,7 @@ button:disabled{cursor:wait}button:focus-visible{outline:3px solid #fff;outline-
 <div class="stage" id="stage"></div>
 <button class="spin" id="spin">أدر العجلة</button>
 <div class="aqx-ad-inline" aria-label="إعلان"><div class="aqx-ad-frame" id="aqxAdInline"></div></div>
-<div class="meta"><button class="mute" id="mute">🔊 الصوت</button><div class="favorite-page" id="aqxFavoriteSave" aria-label="إضافة الصفحة إلى مختاراتك"><span class="favorite-page-label">أضف إلى مختاراتك</span></div></div>
+<div class="meta"><button class="mute" id="mute">🔊 الصوت</button><div class="favorite-page" id="aqxFavoriteSave" aria-label="إضافة الصفحة إلى مختاراتك"></div></div>
 </main>
 <div class="veil" id="veil" hidden>
 <div class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="title">
@@ -234,6 +234,10 @@ function mountFavoriteSave(){
  frame.style.cssText='display:block;width:180px;height:70px;border:0!important;overflow:hidden;background:transparent!important;color-scheme:dark;';
  frame.setAttribute('allow','storage-access');
  host.appendChild(frame);
+ const label=document.createElement('span');
+ label.className='favorite-page-label';
+ label.textContent='أضف إلى مختاراتك';
+ host.appendChild(label);
 }
 
 $('again').onclick=spin;
