@@ -68,7 +68,7 @@ Deno.serve(async (req: Request) => {
   const hour = Math.floor(Date.now() / 3600000);
   const offset = hour % count;
   const { data, error } = await db.from("aqx_did_you_know_entries")
-    .select("id,title,fact_text,category,source_url,source_label,origin")
+    .select("id,title,fact_text,category,source_url,source_label,origin,author_name,author_avatar,published_at")
     .eq("approved", true).order("id", { ascending: true }).range(offset, offset);
   if (error || !data?.length) return json({ error: "fact_load_failed" }, 503);
 
@@ -76,7 +76,7 @@ Deno.serve(async (req: Request) => {
   // The page polls this endpoint, so an approval appears without a page reload.
   const hourStart = new Date(hour * 3600000).toISOString();
   const { data: freshCommunity } = await db.from("aqx_did_you_know_entries")
-    .select("id,title,fact_text,category,source_url,source_label,origin")
+    .select("id,title,fact_text,category,source_url,source_label,origin,author_name,author_avatar,published_at")
     .eq("approved", true).eq("origin", "community")
     .gte("created_at", hourStart)
     .order("created_at", { ascending: false }).limit(1).maybeSingle();
