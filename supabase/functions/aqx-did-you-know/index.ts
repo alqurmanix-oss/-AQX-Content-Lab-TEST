@@ -91,20 +91,12 @@ Deno.serve(async (req: Request) => {
     .eq("approved", true).order("id", { ascending: true }).range(offset, offset);
   if (error || !data?.length) return json({ error: "fact_load_failed" }, 503);
 
-  // Newly approved community facts take priority immediately for the rest of the current hour.
-  // The page polls this endpoint, so an approval appears without a page reload.
-  const hourStart = new Date(hour * 3600000).toISOString();
-  const { data: freshCommunity } = await db.from("aqx_did_you_know_entries")
-    .select("id,title,fact_text,category,source_url,source_label,origin,author_name,author_avatar,published_at")
-    .eq("approved", true).eq("origin", "community")
-    .gte("created_at", hourStart)
-    .order("created_at", { ascending: false }).limit(1).maybeSingle();
-  const selectedFact = freshCommunity || data[0];
+  // Community contributions stay in the bank and join the regular hourly rotation.
+  const selectedFact = data[0];
 
   return json({
     ok: true,
     fact: selectedFact,
-    priority: Boolean(freshCommunity),
     rotation: { hour_bucket: hour, changes_at: (hour + 1) * 3600000, total: count }
   });
 });
