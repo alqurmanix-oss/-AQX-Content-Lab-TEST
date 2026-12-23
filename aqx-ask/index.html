@@ -551,7 +551,7 @@ const capsule=async()=>{
   catch(error){console.error(error);toast('لم يتم حفظ الكبسولة؛ تحقق من الاتصال وحاول مجدداً')}
  });
 };
-const wheel=()=>{M('<h2>🎡 عجلة الفضول</h2><div class="big" id="w" style="transition:rotate 2s cubic-bezier(.1,.8,.2,1)">🎡</div><h3 id="r">لف العجلة وخد مهمتك</h3><button class="main" id="sp">لف</button>');let d=0;on('#sp',()=>{d+=1440;$('#w').style.rotate=d+'deg';setTimeout(()=>{if($('#r'))say2('#r',pick(['اسأل شخصاً كبيراً عن درس تعلمه','اقرأ عن بلد لا تعرفه','علّم أحداً معلومة اليوم','اكتب ثلاثة أشياء تشكر عليها','جرّب تشرح فكرة صعبة بجملة']))},2000)})};
+const wheel=()=>{location.href='curiosity-wheel.html'};
 const calm=()=>{
  M('<div style="text-align:center;padding:8px 2px"><div style="font-size:3.2rem;filter:drop-shadow(0 0 14px #b98aff)">🧘</div><h2>دقيقة صفاء</h2><p>اترك ضجيج العالم خلفك… وخذ لحظة هدوء تستحقها.</p><div class="orb"></div><p style="margin-top:14px;font-weight:800;color:#5b2bd9">نفتح لك الآن عالم دقيقة صفاء</p><div style="height:9px;border-radius:20px;background:#e8defa;overflow:hidden;margin:16px 4px 4px"><i style="display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#5b2bd9,#ff4f93,#ffb627);animation:fill 5s linear forwards"></i></div><p style="font-size:.82rem;color:#88799e;margin-top:8px">استعد للحظة هدوء…</p></div>');
  window.setTimeout(()=>{location.href="https://alqurmanix-oss.github.io/aqx-main-website/calm.html"},5000);
