@@ -1165,8 +1165,8 @@ $('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-lab
    const category='تحدي المجتمع',duration_seconds=Number(document.getElementById('aqxIntelDuration')?.value||60),author_avatar=Number(document.getElementById('aqxIntelAvatar')?.value||0),answer=document.getElementById('aqxIntelExpectedAnswer')?.value.trim()||'';
    if(question.length<8){toast('اكتب تحديًا من 8 أحرف على الأقل');return;}
    publish.disabled=true;publish.textContent='جارٍ نشر التحدي…';
-   try{await request('create',{question,author_name:name,author_avatar,category,duration_seconds,answer});if(name){me.name=name;me.av=author_avatar;store.set('aqx_me',me);}close();await load();toast('تم نشر تحديك في مجتمع AQX ✨');}
-   catch(err){toast(err.message==='publish_rate_limited'?'انتظر قليلًا قبل نشر تحدٍ جديد': 'تعذر نشر التحدي؛ حاول مرة أخرى');publish.disabled=false;publish.textContent='انشر التحدي ✨';console.error(err);}
+   try{await request('create',{question,author_name:name,author_avatar,category,duration_seconds,answer});if(name){me.name=name;me.av=author_avatar;store.set('aqx_me',me);}close();toast('وصل تحديك إلى فريق المراجعة، وسيظهر في المجتمع بعد اعتماده ✨');}
+   catch(err){toast(err.message==='publish_rate_limited'?'انتظر قليلًا قبل نشر تحدٍ جديد':err.message==='rate_limited'?'تم إرسال مشاركات كثيرة؛ حاول لاحقًا':'تعذر إرسال التحدي للمراجعة؛ حاول مرة أخرى');publish.disabled=false;publish.textContent='انشر التحدي ✨';console.error(err);}
    return;
   }
   const answerSend=e.target.closest('#aqxIntelAnswerSend');if(answerSend){
