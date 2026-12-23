@@ -657,7 +657,98 @@ const poster=()=>{
  if(body){const style=document.createElement('style');style.textContent='@keyframes aqxArtGateFill{from{width:0}to{width:100%}}';body.appendChild(style);}
  window.setTimeout(()=>{if(document.querySelector('#modal.open')&&document.querySelector('#body .aqx-art-gate'))location.href='https://aqx-alqurmani.blogspot.com/2026/12/artist-profile-biography-aqx.html?m=1'},7000);
 };
-const stars=()=>{const L=get('stars');M('<h2>🌌 سماء أحلامي</h2><div id="sk" style="position:relative;height:260px;border-radius:30px;background:linear-gradient(#6c4bd8,#ff9ac1);color:#fff">'+L.map((w,i)=>`<span style="position:absolute;top:${(i*67)%85}%;right:${(i*41)%75}%">⭐ ${esc(w)}</span>`).join('')+'</div><input id="g" maxlength="20" placeholder="حلم في كلمة"><button class="main" id="ad">أضئ نجمة</button>');on('#ad',()=>{const w=$('#g').value.trim();if(w){save('stars',[...L,w].slice(-25));stars()}})};
+const dreamEndpoint=(window.aqxCapsuleConfig?.url||'https://uwsqbpwukkbcmtedamwc.supabase.co')+'/functions/v1/aqx-dream-sky';
+const dreamRequest=async(payload)=>{
+ const cfg=window.aqxCapsuleConfig||{};
+ if(!cfg.key||!cfg.guestToken)throw new Error('تعذر تجهيز هوية صاحب الأحلام');
+ const response=await fetch(dreamEndpoint,{method:'POST',headers:{apikey:cfg.key,'Content-Type':'application/json','x-aqx-guest-token':cfg.guestToken},body:JSON.stringify(payload),cache:'no-store'});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.error||'تعذر الاتصال بسماء أحلامي');
+ return data;
+};
+const stars=()=>{
+ const categories=['شخصي','مشاريع','سفر','تعلم','إنجازات','أخرى'];
+ const statuses=['جديد','أعمل عليه','اقتربت','تحقق'];
+ M(`<div id="dreamSkyApp" dir="rtl" style="text-align:right;color:#3d2864">
+  <div style="position:relative;overflow:hidden;padding:20px 17px;border-radius:23px;background:radial-gradient(circle at 15% 20%,#fff8d9 0 2px,transparent 3px),radial-gradient(circle at 82% 35%,#fff 0 1.5px,transparent 3px),linear-gradient(135deg,#4f3b91 0%,#8064c4 48%,#e6a6c9 100%);color:#fff;box-shadow:0 12px 30px #6b4b9b24">
+   <div style="font-size:11px;letter-spacing:2px;color:#ffe9ad;font-weight:800">AQX • DREAM SKY</div>
+   <h2 style="margin:7px 0 4px;color:#fff;font-size:25px">🌌 سماء أحلامي</h2>
+   <p style="margin:0;color:#f7edff;font-size:13px;line-height:1.8">كل حلم تكتبه نجمة، وكل خطوة تقرّبك من سمائك الخاصة.</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:13px"><span id="dreamCount" style="padding:6px 11px;border-radius:20px;background:#ffffff24;font-size:12px">⭐ 0 نجمة</span><span id="dreamDone" style="padding:6px 11px;border-radius:20px;background:#ffffff24;font-size:12px">✨ 0 أحلام تحققت</span></div>
+  </div>
+  <div style="margin:14px 0;padding:15px;border:1px solid #eadff5;border-radius:19px;background:linear-gradient(145deg,#fff,#fbf7ff)">
+   <h3 style="margin:0 0 10px;color:#523783;font-size:17px">أضف حلماً إلى سمائك</h3>
+   <input id="dreamTitle" maxlength="140" placeholder="ما الحلم الذي تريد تحقيقه؟" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #e3d8ef;border-radius:12px;background:#fff;color:#3d2864;margin-bottom:9px">
+   <textarea id="dreamDetails" maxlength="5000" rows="3" placeholder="اكتب تفاصيل حلمك أو أول خطوة نحوه…" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #e3d8ef;border-radius:12px;background:#fff;color:#3d2864;resize:vertical;line-height:1.8"></textarea>
+   <select id="dreamCategory" style="width:100%;box-sizing:border-box;padding:11px;margin-top:9px;border:1px solid #e3d8ef;border-radius:12px;background:#fff;color:#503779">${categories.map(x=>`<option value="${x}">${x}</option>`).join('')}</select>
+   <button id="dreamAdd" type="button" style="width:100%;margin-top:11px;padding:12px;border:0;border-radius:13px;background:linear-gradient(110deg,#6a4aa5,#a36ab5);color:#fff;font-weight:800">✨ أضئ نجمة جديدة</button>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 2px 9px"><h3 style="margin:0;color:#523783;font-size:17px">خريطة أحلامك</h3><span style="font-size:11px;color:#9686a8">تتحدث مع كل خطوة</span></div>
+  <div id="dreamEntries"><div style="padding:22px;text-align:center;color:#89799e">جارٍ رسم سمائك…</div></div>
+ </div>`);
+ const body=$('#body');if(!body)return;
+ let dreams=[],busy=false;
+ const escapeAttr=s=>esc(s);
+ const render=()=>{
+  const count=$('#dreamCount'),done=$('#dreamDone'),target=$('#dreamEntries');
+  if(count)count.textContent='⭐ '+dreams.length+' نجمة';
+  if(done)done.textContent='✨ '+dreams.filter(x=>x.status==='تحقق').length+' أحلام تحققت';
+  if(!target)return;
+  if(!dreams.length){target.innerHTML='<div style="padding:25px 13px;text-align:center;border:1px dashed #d9c9e9;border-radius:17px;color:#877997;background:#fff">سماءك ما زالت تنتظر أول نجمة…<br>اكتب أول حلم ودعه يبدأ رحلته ✨</div>';return;}
+  target.innerHTML=dreams.map((d,i)=>`<article style="position:relative;overflow:hidden;padding:14px;margin:10px 0;border:1px solid #eadff5;border-radius:17px;background:${d.status==='تحقق'?'linear-gradient(135deg,#fff9e8,#fff)':'linear-gradient(135deg,#fff,#fbf8ff)'};box-shadow:0 6px 18px #5237830b">
+   <div style="display:flex;align-items:flex-start;gap:10px">
+    <div style="flex:0 0 37px;height:37px;display:grid;place-items:center;border-radius:50%;background:${d.status==='تحقق'?'#fff0bd':'#f0e8fb'};font-size:21px">${d.status==='تحقق'?'🌟':'⭐'}</div>
+    <div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:7px;align-items:center;flex-wrap:wrap"><b style="color:#4c3379;font-size:15px">${esc(d.title)}</b><span style="font-size:11px;color:#8c6a2d;background:#fbf3df;padding:5px 9px;border-radius:20px">${esc(d.category)}</span></div>
+     ${d.details?`<p style="white-space:pre-wrap;line-height:1.8;color:#71627f;font-size:13px;margin:8px 0">${esc(d.details)}</p>`:''}
+     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px"><label style="font-size:11px;color:#8a7a9d">رحلة الحلم</label><select data-dream-status="${d.id}" style="flex:1;min-width:120px;padding:8px;border:1px solid #e7ddef;border-radius:10px;background:#fff;color:#533b7c;font-size:12px">${statuses.map(st=>`<option value="${st}" ${d.status===st?'selected':''}>${st}</option>`).join('')}</select></div>
+     ${d.status==='تحقق'&&d.completed_at?`<div style="margin-top:8px;color:#a27a22;font-size:11px">🏆 تحقق هذا الحلم</div>`:''}
+     <div style="display:flex;justify-content:flex-end;margin-top:8px"><button type="button" data-dream-delete="${d.id}" style="border:0;background:#fff0f1;color:#a64a5b;border-radius:9px;padding:7px 11px;font-size:11px">حذف الحلم</button></div>
+    </div>
+   </div>
+  </article>`).join('');
+ };
+ const refresh=async()=>{
+  const data=await dreamRequest({action:'list'});dreams=data.items||[];
+  if(!localStorage.getItem('aqx_dream_sky_legacy_migrated')){
+   const legacy=get('stars');
+   if(Array.isArray(legacy)&&legacy.length){
+    for(const value of legacy.slice(0,25)){
+     const title=String(value||'').trim().slice(0,140);
+     if(title)await dreamRequest({action:'create',title,details:'حلم سابق محفوظ قبل تطوير سماء أحلامي',category:'شخصي',status:'جديد'});
+    }
+    save('stars',[]);
+   }
+   localStorage.setItem('aqx_dream_sky_legacy_migrated','1');
+   const latest=await dreamRequest({action:'list'});dreams=latest.items||[];
+  }
+  render();
+ };
+ body.addEventListener('click',async e=>{
+  const add=e.target.closest('#dreamAdd');
+  const del=e.target.closest('[data-dream-delete]');
+  if(add){
+   if(busy)return;
+   const title=$('#dreamTitle')?.value.trim(),details=$('#dreamDetails')?.value.trim()||'',category=$('#dreamCategory')?.value||'شخصي';
+   if(!title){toast('اكتب اسم الحلم أولاً');return;}
+   busy=true;add.disabled=true;add.textContent='جارٍ إضاءة النجمة…';
+   try{await dreamRequest({action:'create',title,details,category,status:'جديد'});$('#dreamTitle').value='';$('#dreamDetails').value='';await refresh();toast('أُضيئت نجمة جديدة في سمائك ✨');}
+   catch(err){toast('تعذر حفظ الحلم: '+err.message);}
+   finally{busy=false;if($('#dreamAdd')){$('#dreamAdd').disabled=false;$('#dreamAdd').textContent='✨ أضئ نجمة جديدة';}}
+  }
+  if(del){
+   if(!confirm('هل تريد حذف هذا الحلم من سمائك؟'))return;
+   try{await dreamRequest({action:'delete',id:del.dataset.dreamDelete});await refresh();toast('تم حذف الحلم');}
+   catch(err){toast('تعذر الحذف: '+err.message);}
+  }
+ });
+ body.addEventListener('change',async e=>{
+  const select=e.target.closest('[data-dream-status]');if(!select)return;
+  select.disabled=true;
+  try{await dreamRequest({action:'update',id:select.dataset.dreamStatus,status:select.value});await refresh();toast(select.value==='تحقق'?'مبروك! أصبحت النجمة ذهبية 🌟':'تم تحديث تقدم حلمك');}
+  catch(err){toast('تعذر تحديث الحلم: '+err.message);select.disabled=false;}
+ });
+ refresh().catch(err=>{const target=$('#dreamEntries');if(target)target.innerHTML='<div style="padding:18px;text-align:center;color:#a34b55">تعذر تحميل سماء أحلامك من قاعدة البيانات.<br><button id="dreamRetry" type="button" style="margin-top:10px;padding:10px 15px;border:0;border-radius:11px;background:#eee7fa;color:#4c2c7e">إعادة المحاولة</button></div>';body.addEventListener('click',e=>{if(e.target.closest('#dreamRetry'))refresh().catch(()=>toast('تعذر الاتصال بالخادم'))});toast('تعذر الاتصال بسماء أحلامي: '+err.message)});
+};
 TOOLS.length=0;TOOLS.push(sound,duaT,['⏳','كبسولة الزمن',capsule],['🎡','عجلة الفضول',wheel],['🧘','دقيقة صفاء',calm],['🏅','جواز المعرفة',rank],['⚡','تحدي البرق',quiz],['📓','دفتر أفكاري',notes],['🎴','بطاقتي الفنية',poster],['🌌','سماء أحلامي',stars]);
 $('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-label="${t[1]}" title="${t[1]}">${t[0]}</button>`).join('');
 </script>
