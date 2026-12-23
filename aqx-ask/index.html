@@ -1079,7 +1079,7 @@ $('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-lab
  const intel={items:[],visible:2,loading:false};
  const avatar=i=>['🦊','🐼','🦁','🐱','🦉','🐬','🦄','🐝','🌸','🚀','🌙','⭐','🍀','🔥','💎','🎨'][Math.max(0,Math.min(15,Number(i)||0))];
  const request=async(action,extra={})=>{
-  const r=await fetch(endpoint,{method:'POST',headers:{apikey:cfg.key||'${SB_KEY}',Authorization:'Bearer '+(cfg.key||'${SB_KEY}'),'Content-Type':'application/json'},body:JSON.stringify({action,guest_token:cfg.guestToken||'${guestToken}',...extra})});
+  const r=await fetch(endpoint,{method:'POST',headers:{apikey:cfg.key||'',Authorization:'Bearer '+(cfg.key||''),'Content-Type':'application/json'},body:JSON.stringify({action,guest_token:cfg.guestToken||'',...extra})});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.ok)throw new Error(j.error||'تعذر تنفيذ العملية');
   return j;
