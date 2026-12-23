@@ -95,7 +95,6 @@ button:disabled{cursor:wait}button:focus-visible{outline:3px solid #fff;outline-
 </div>
 <div class="aqx-ad-overlay" id="aqxAdOverlay" hidden>
   <div class="aqx-ad-popup" role="dialog" aria-modal="true" aria-label="إعلان">
-    <button class="aqx-ad-close" id="aqxAdClose" aria-label="إغلاق">×</button>
     <div class="aqx-ad-frame" id="aqxAdPopup"></div>
     <div class="aqx-ad-progress"><span id="aqxAdProgress"></span></div>
   </div>
@@ -128,7 +127,6 @@ function showAqxAd(){
  $('aqxAdProgress').style.animation='aqxAdCountdown 10s linear forwards';
  window.aqxAdTimer=setTimeout(closeAqxAd,10000);
 }
-$('aqxAdClose').onclick=closeAqxAd;
 mountAqxAd('aqxAdInline');
 setTimeout(showAqxAd,1200);
 const SUPABASE_URL='https://uwsqbpwukkbcmtedamwc.supabase.co';
