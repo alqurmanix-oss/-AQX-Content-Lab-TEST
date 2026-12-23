@@ -279,6 +279,9 @@ $('spin').onclick=spin;
 $('close').onclick=()=>{close();$('spin').focus()};
 $('veil').onclick=e=>{if(e.target===$('veil'))close()};
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const API='https://xbraxyhqniykvgrtcfkh.supabase.co/functions/v1/aqx-favorites-guest';
+const API_KEY='sb_publishable_n9SyjhXYWVPiyl8MD67Rg_yDN3mcxN';
+const TOKEN_KEY='aqx_favorites_guest_token_v1';
 function mountFavoriteSave(){
  const button=$('save');
  if(button&&!button.dataset.bound){
