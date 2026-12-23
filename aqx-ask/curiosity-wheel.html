@@ -24,14 +24,15 @@
 <style>
 :root{--night:#0b0424;--gold:#ffcf5c;--pink:#ff4fa3;--text:#f6efff;--c:#ffcf5c}
 *{box-sizing:border-box}
+html,body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 body{margin:0;min-height:100svh;font-family:Tajawal,sans-serif;color:var(--text);background:radial-gradient(circle at 50% 46%,#43209a 0,#1b0a52 32%,var(--night) 70%);overflow-x:hidden}
 #sky,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #fx{z-index:30}
-main{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:max(16px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom));text-align:center}
+main{position:relative;width:100%;max-width:100%;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:max(16px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom));text-align:center}
 h1{margin:0;font:700 clamp(2.3rem,9vw,4.2rem)/1.35 'Reem Kufi',sans-serif;background:linear-gradient(100deg,#b9832c,#fff0b8,#ffc247,#fff6d5,#b9832c);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
 .sub{margin:-16px 0 0;color:#c9b8ee}
 @keyframes shine{to{background-position:250%}}
-.stage{position:relative;width:min(94vw,560px,68svh);aspect-ratio:1}
+.stage{position:relative;flex:0 0 auto;width:min(94vw,560px,68svh);max-width:100%;aspect-ratio:1;contain:layout paint}
 .stage:before{content:"";position:absolute;inset:-9%;border-radius:50%;background:repeating-conic-gradient(#ffd76a22 0 5deg,transparent 5deg 18deg);-webkit-mask:radial-gradient(transparent 55%,#000 60%,transparent 72%);mask:radial-gradient(transparent 55%,#000 60%,transparent 72%);animation:turn 40s linear infinite}
 @keyframes turn{to{transform:rotate(1turn)}}
 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -67,8 +68,8 @@ button:disabled{cursor:wait}button:focus-visible{outline:3px solid #fff;outline-
 <canvas id="sky" aria-hidden="true"></canvas>
 <main id="app">
 <h1>عجلة الفضول</h1>
-<div class="stage" id="stage"></div>
 <p class="sub">لفّة واحدة، وباب جديد للدهشة</p>
+<div class="stage" id="stage"></div>
 <button class="spin" id="spin">أدر العجلة</button>
 <div class="meta"><button class="mute" id="mute">🔊 الصوت</button></div>
 </main>
