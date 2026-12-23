@@ -79,7 +79,7 @@ details p{font-weight:400}
 <h2>خمسة نماذج ملكية</h2><div class="row" id="themes"></div>
 <h2>المقاس</h2><div class="row" id="sizes"></div>
 <h2>أطلق تحفتك</h2>
-<div class="row"><button class="main" id="share">📤 مشاركة البطاقة</button><button class="main" id="down">⬇️ تنزيل صورة</button><button id="video">🎬 فيديو متحرك</button><button id="link">🔗 رابط البيانات</button><button id="surprise">🎲 فاجئني</button><button id="reset">🗑️ مسح</button></div>
+<div class="row"><button class="main" id="share">📤 مشاركة البطاقة</button><button class="main" id="down">⬇️ تنزيل صورة</button><button id="video">🎬 فيديو متحرك</button><button class="main" id="cloudsave">☁️ حفظ سحابي ومشاركة</button><button id="link">🔗 رابط البيانات</button><button id="surprise">🎲 فاجئني</button><button id="reset">🗑️ مسح</button></div>
 <p id="status" role="status"></p>
 </section>
 <section class="stage"><canvas id="cv" width="1080" height="1500" role="img" aria-label="معاينة البطاقة"></canvas></section>
@@ -90,8 +90,8 @@ details p{font-weight:400}
 <div class="row"><button class="main" id="gshare">📤 مشاركة المعرض</button><button class="main" id="gdown">⬇️ تنزيل المعرض</button></div></section>
 <section class="panel gal"><h2>🔥 تحدي اليوم الفني</h2><p id="task"></p><div class="row"><button class="main" id="done">أنجزت التحدي (+20)</button></div><h2>🏅 أوسمتك</h2><p id="badges"></p></section>
 <h2>أسئلة شائعة</h2>
-<details><summary>هل تُرفع صوري إلى خادم؟</summary><p>لا، تتم معالجة الصور داخل متصفحك فقط.</p></details>
-<details><summary>كيف أشارك بطاقتي؟</summary><p>اضغط «مشاركة البطاقة» لإرسالها كصورة، أو نزّلها على جهازك. رابط البيانات ينقل النصوص والطراز دون الصور.</p></details>
+<details><summary>هل تُرفع صوري إلى خادم؟</summary><p>عند اختيار الحفظ السحابي تُرفع صور البطاقة إلى مساحة AQX لتظهر في رابط المشاركة.</p></details>
+<details><summary>كيف أشارك بطاقتي؟</summary><p>اضغط «مشاركة البطاقة» لإرسالها كصورة، أو نزّلها على جهازك. الحفظ السحابي ينشئ رابطًا عامًا للبطاقة وصورها، ويمكن فتحه من أي جهاز.</p></details>
 </main>
 <footer>AQX · القرماني إكس</footer>
 <div id="qr"></div>
@@ -102,6 +102,8 @@ details p{font-weight:400}
 let x;
 const $=id=>document.getElementById(id),cv=$('cv'),KEY='aqx_art_id_v2';
 const F=['name','title','bio','skills','handle'];
+const CLOUD='https://uwsqbpwukkbcmtedamwc.supabase.co/functions/v1/aqx-art-id',TOKEN_KEY='aqx_art_owner_token_v1';
+let cloudSlug=new URLSearchParams(location.search).get('card')||'',cloudLoaded=false;
 const T=['👑 عاج ملكي','🕌 قصر الأندلس','𓂀 كنز فرعوني','💎 ماسة قزحية','🖼️ تحفة المتحف'],C=['#f6edd5','#0f3f9e','#dcae55','#e9f3ff','#0d5a47'],Z=['بطاقة','ستوري'];
 const IDEAS=['أرسم ما تعجز الكلمات عن قوله.','أحوّل الفكرة الصغيرة إلى أثر كبير.','بين الضوء والظل أبحث عن حكايتي.','أصمم لأن الجمال لغة يفهمها الجميع.','كل عمل عندي نافذة على عالم جديد.'];
 let s={th:0,sz:0},pts=0,day='',img=Array(7).fill(''),pics=[],qrImg=null;
@@ -186,6 +188,21 @@ function drawG(){const main=x;x=$('gv').getContext('2d');x.textAlign='center';x.
 function progress(){const n=F.slice(0,4).filter(i=>$(i).value.trim()).length+(img[0]?1:0)+(img.slice(1).some(Boolean)?1:0)+($('handle').value.trim()?1:0);$('bar').value=n;$('pct').textContent=n===7?'👑 بطاقتك مكتملة':'اكتمال البطاقة '+Math.round(n/7*100)+'%'}
 function data(){const d={...s,gtitle:$('gtitle').value};F.forEach(i=>d[i]=$(i).value);return d}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({...data(),img}))}catch{say('مساحة الحفظ ممتلئة، نزّل بطاقتك كصورة.')}}
+async function saveCloud(){
+ const button=$('cloudsave');button.disabled=true;say('جارٍ حفظ البطاقة والصور في قاعدة بيانات AQX…');
+ try{
+  const owner=localStorage.getItem(TOKEN_KEY)||'';
+  const response=await fetch(CLOUD,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'save',owner_token:owner,card:data(),images:img})});
+  const result=await response.json();if(!response.ok)throw new Error(result.error||'save_failed');
+  if(result.owner_token)localStorage.setItem(TOKEN_KEY,result.owner_token);
+  cloudSlug=result.slug;history.replaceState(null,'',location.pathname+'?card='+cloudSlug);
+  const shareUrl=location.href.split('#')[0];
+  try{await navigator.clipboard.writeText(shareUrl);say('تم الحفظ السحابي ونسخ رابط بطاقتك بنجاح ✨')}
+  catch{say('تم الحفظ السحابي. رابط بطاقتك: '+shareUrl)}
+ }catch(error){console.error(error);say('تعذر الحفظ السحابي. تأكد من الاتصال وحاول مرة أخرى.')}
+ finally{button.disabled=false}
+}
+$('cloudsave').onclick=saveCloud;
 let timer;function update(){draw();drawG();progress();badges();clearTimeout(timer);timer=setTimeout(save,400)}
 
 function group(id,list,key){list.forEach((v,i)=>{const b=document.createElement('button');b.type='button';
@@ -235,10 +252,15 @@ cv.onpointerleave=()=>cv.style.transform='';
 async function start(){
  group('themes',T,'th');group('sizes',Z,'sz');
  let d=null,shared=false;
- try{const h=location.hash.match(/^#card=([\w=-]{1,4000})$/);if(h){d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));shared=true}
-  else d=JSON.parse(localStorage.getItem(KEY))}catch{}
+ if(cloudSlug){
+  try{const response=await fetch(CLOUD+'?slug='+encodeURIComponent(cloudSlug),{cache:'no-store'});if(!response.ok)throw new Error('not_found');const remote=await response.json();d=remote.card;cloudLoaded=true;shared=true;}
+  catch{say('تعذر تحميل البطاقة السحابية. تحقق من الرابط أو الاتصال.');}
+ }
+ if(!d){try{const h=location.hash.match(/^#card=([\\w=-]{1,4000})$/);if(h){d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));shared=true}
+  else d=JSON.parse(localStorage.getItem(KEY))}catch{}}
  if(d){F.forEach(i=>$(i).value=String(d[i]||'').slice(0,$(i).maxLength));[['th',T],['sz',Z]].forEach(([k,l])=>s[k]=l[d[k]]?+d[k]:0);
-  if(!shared&&Array.isArray(d.img))for(let i=0;i<7;i++)if(safe(d.img[i]))await setImg(i,d.img[i])}
+  if(cloudLoaded&&Array.isArray(d.image_urls)){for(let i=0;i<7;i++)if(typeof d.image_urls[i]==='string'&&d.image_urls[i])await setImg(i,d.image_urls[i])}
+  else if(!shared&&Array.isArray(d.img))for(let i=0;i<7;i++)if(safe(d.img[i]))await setImg(i,d.img[i])}
  if(d)$('gtitle').value=String(d.gtitle||'').slice(0,30);
  try{const p=JSON.parse(localStorage.getItem('aqx_art_pts'));if(p){pts=+p[0]||0;day=String(p[1])}}catch{}
  const page=location.href.split('#')[0];
@@ -246,7 +268,7 @@ async function start(){
  if(window.QRCode){new QRCode($('qr'),{text:page.slice(0,200),width:224,height:224});const q=$('qr').querySelector('canvas');if(q)qrImg=q}
  marks();draw();drawG();progress();badges();
  try{await Promise.all([document.fonts.load('700 80px "Amiri"','ا'),document.fonts.load('800 40px "El Messiri"','ا'),document.fonts.load('700 36px "Reem Kufi"','ا')])}catch{}
- draw();drawG();if(shared)say('تعرض الآن بطاقة تمت مشاركتها معك، وتعديلك عليها يحل محل مسودتك المحفوظة.');
+ draw();drawG();if(shared)say(cloudLoaded?'تم تحميل البطاقة الفنية من قاعدة بيانات AQX.':'تعرض الآن بطاقة تمت مشاركتها معك.');
 }
 start();
 })();
