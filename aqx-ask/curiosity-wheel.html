@@ -75,69 +75,120 @@ button:disabled{cursor:wait}button:focus-visible{outline:3px solid #fff;outline-
 <div class="veil" id="veil" hidden>
 <div class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="title">
 <button class="x" id="close" aria-label="إغلاق">×</button>
-<div class="icon" id="icon"></div><div class="tag" id="tag"></div><h2 id="title"></h2><p id="body"></p><p class="hint" id="hint" hidden></p>
+<div class="icon" id="icon"></div><div class="tag" id="tag"></div><h2 id="title"></h2><p id="body"></p><p id="details" style="margin-top:12px;color:#e2d7fa;line-height:1.9"></p><p class="hint" id="hint" hidden></p>
 <div class="acts"><button class="main" id="again">لفّة جديدة</button><button id="reveal">اكشف الإجابة أو الفكرة</button><button id="share">شارك الاكتشاف</button></div>
 </div>
 </div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <script>
-const C=[
-['لغز','🧩','#6e45d9',['لغز الأرقام|ما العدد الموجب الذي إذا ضربته في نفسه ثم أضفت إليه العدد نفسه كان الناتج 12؟|العدد هو 3، لأن 9 + 3 = 12.','المسافر الثابت|شيء يسافر حول العالم ويبقى في زاويته، ما هو؟|طابع البريد.','كلما أخذت منه|ما الشيء الذي كلما أخذت منه كبر؟|الحفرة.']],
-['حقيقة','🌍','#e8468f',['لغة النحل|يدلّ نحل العسل رفاقه على مكان الطعام بحركات تشبه الرقص.|ابحث عن «رقصة الاهتزاز» وكيف تحدد الاتجاه.','أعماق المحيط|لا يزال جزء كبير من قاع المحيط غير مرسوم بالتفصيل.|اكتشف كيف ترسم المركبات الآلية خرائط الأعماق.','أذرع تفكر|نحو ثلثي الخلايا العصبية للأخطبوط توجد في أذرعه.|ابحث عن طريقة حل الأخطبوط للمشكلات.']],
-['تجربة','🧪','#0fa3b4',['الفلفل الهارب|رش فلفلاً على سطح ماء، ثم المسه بإصبع عليه صابون.|يهرب الفلفل لأن الصابون يغيّر التوتر السطحي. لا تشرب الماء.','ألوان تمشي|صِل بمناديل ورقية بين كوب ماء ملوّن وكوب فارغ.|ينتقل الماء عبر الألياف. سجّل الزمن والنتيجة.','ظل الشمس|ثبّت جسماً وارسم ظله في أوقات مختلفة من اليوم.|قارن اتجاه الظل وطوله، ولا تنظر إلى الشمس.']],
-['سؤال عميق','💭','#d98a12',['رسالة عبر الزمن|لو أرسلت رسالة واحدة إلى نفسك قبل خمس سنوات، ماذا ستقول؟|اكتبها في جملة صادقة واحدة.','معنى النجاح|هل النجاح في بلوغ الهدف أم في استمرار التعلم؟|فكّر في مثال من حياتك.','ثمن الحقيقة|هل تفضّل معرفة الحقيقة دائماً ولو كانت صعبة؟|وازن بين قيمة المعرفة وأثرها.']],
-['تحدي','🧠','#7a4be0',['ثلاثة استخدامات|اختر شيئاً قريباً واكتب له ثلاثة استخدامات غير معتادة.|أمامك دقيقة واحدة.','اقلب القاعدة|اختر مشكلة يومية وحلّها بعكس طريقتك المعتادة.|اقلب افتراضاً واحداً فقط.','عشر كلمات|اشرح موضوعاً تعرفه في عشر كلمات.|احذف كل كلمة لا تضيف معنى.']],
-['سر غامض','🔎','#d9486a',['وجوه في كل مكان|لماذا نرى وجوهاً في الغيوم والأشياء؟|إنها الباريدوليا: ميل الدماغ لرؤية أنماط مألوفة.','زرقة السماء|لماذا تبدو السماء زرقاء نهاراً؟|تشتت رايلي: الغلاف الجوي يبعثر الضوء الأزرق أكثر.','صوت الصمت|حتى في أهدأ مكان قد تسمع أصواتاً خافتة.|أنصت دقيقة وصِف ما تسمعه.']],
-['إبداع','🎨','#0e9c84',['ثلاث كلمات|ابتكر عنواناً لكتاب لم يُكتب بعد من ثلاث كلمات.|اجعله يثير الفضول ولا يشرح.','ارسم المستقبل|حوّل كلمة «المستقبل» إلى رسمة خلال دقيقتين.|ركّز على الفكرة لا الجمال.','قصة خاطفة|ابدأ قصة بعبارة: «لم يكن الباب هناك أمس…»|أنهها في أربعة أسطر.']],
-['نقاش','🗣️','#9a55d6',['معلم المستقبل|هل يمكن أن يكون الإنترنت معلماً أفضل من الفصل؟|اذكر ميزة وتحدياً لكل منهما.','المدينة الأجمل|ما التغيير الواحد الذي يجعل مدينتك أريح للعيش؟|فكّر في النقل والأشجار.','حدود الآلة|ما القرار الذي يجب أن يبقى للإنسان لا للذكاء الاصطناعي؟|استمع لرأي شخص آخر.']],
-['الفضاء','🪐','#3b63e0',['يوم أطول من سنة|يدور الزهرة حول نفسه أبطأ مما يدور حول الشمس.|يومه النجمي نحو 243 يوماً أرضياً وسنته نحو 225.','ضوء من الماضي|ضوء الشمس الذي تراه غادرها قبل نحو 8 دقائق.|فماذا عن ضوء النجوم البعيدة؟']],
-['التاريخ','🏺','#b8652a',['أعجوبة صامدة|من عجائب العالم القديم السبع، واحدة ما زالت قائمة. ما هي؟|الهرم الأكبر في الجيزة.','منارة العلم|أي مدينة ساحلية احتضنت أشهر مكتبة في العالم القديم؟|الإسكندرية.']],
-['جسمك','🫀','#c93c56',['أصغر عظمة|أين توجد أصغر عظمة في جسمك؟|في الأذن الوسطى، واسمها الرِّكاب.','بصمة اللسان|للسانك نمط سطحي يميّزك، مثل بصمة إصبعك.|يدرسه الباحثون كوسيلة محتملة للتعرف على الأشخاص.']],
-['الكنز','👑','#c99412',[]]
-];
-const $=id=>document.getElementById(id),N=C.length,S=360/N,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const P=(a,r)=>[r*Math.sin(a*Math.PI/180),-r*Math.cos(a*Math.PI/180)].map(v=>v.toFixed(1)).join(' ');
-let disc='',bulbs='';
-C.forEach(([n,e,c],i)=>{const a=i*S;disc+=`<path d="M0 0L${P(a-S/2,172)}A172 172 0 0 1 ${P(a+S/2,172)}Z" fill="${c}" stroke="#ffe7a0" stroke-width="1.5"/><g transform="rotate(${a-90})"><text x="108" y="5" text-anchor="middle">${n}</text><text x="153" y="6" text-anchor="middle" transform="rotate(90 153 0)">${e}</text></g>`});
-for(let i=0;i<24;i++){const[x,y]=P(i*15,183).split(' ');bulbs+=`<circle class="bulb" cx="${x}" cy="${y}" r="4"/>`}
-$('stage').innerHTML=`<svg viewBox="-200 -200 400 400" role="img" aria-label="عجلة الفضول"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2b8"/><stop offset=".35" stop-color="#b9832c"/><stop offset=".65" stop-color="#ffe291"/><stop offset="1" stop-color="#8a5a12"/></linearGradient><radialGradient id="s"><stop offset=".3" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient></defs><circle r="183" fill="none" stroke="url(#g)" stroke-width="22"/><g id="disc">${disc}</g><circle r="172" fill="url(#s)" pointer-events="none"/>${bulbs}<path id="pin" d="M-17-199H17L0-158Z" fill="url(#g)" stroke="#fff" stroke-width="2"/></svg><button class="hub" id="hub" aria-label="أدر العجلة">AQX</button>`;
-
+const SUPABASE_URL='https://uwsqbpwukkbcmtedamwc.supabase.co';
+const SUPABASE_KEY='sb_publishable_PYvbVR-wbqEVXorD0dc-EA_NQyaeN1_';
+const $=id=>document.getElementById(id),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let C=[],items=[],rot=0,busy=false,found,ac;
 let store={k:0,seen:[],mute:false};
 try{Object.assign(store,JSON.parse(localStorage.getItem('aqx_wheel_v2')))}catch(e){}
 const save=()=>{try{localStorage.setItem('aqx_wheel_v2',JSON.stringify(store))}catch(e){}};
-function stats(){const r=store.k<10?'مستكشف':store.k<30?'باحث':store.k<70?'حكيم':'أسطورة';$('stats').textContent=`🗝️ ${store.k} مفتاح، رتبتك: ${r}`;$('mute').textContent=store.mute?'🔇 صامت':'🔊 الصوت'}
-let ac;
-function tone(f,d=.05,t=0,v=.08){if(store.mute||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}
-
-let rot=0,busy=false,found;
-function pick(i){let j=i,gold=i===N-1;if(gold)j=Math.floor(Math.random()*(N-1));const[n,e,,list]=C[j];let ids=list.map((_,x)=>j+'-'+x),fresh=ids.filter(x=>!store.seen.includes(x));if(!fresh.length){store.seen=store.seen.filter(x=>!ids.includes(x));fresh=ids}const id=fresh[Math.floor(Math.random()*fresh.length)];store.seen.push(id);const[t,b,h]=list[id.split('-')[1]].split('|');return{n,e,t,b,h,gold,c:gold?'#ffcf5c':C[j][2],pts:gold?5:1}}
-function spin(){if(busy)return;busy=true;close();$('spin').disabled=$('hub').disabled=true;$('spin').textContent='العجلة تدور…';$('stage').classList.add('spinning');
-try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
-const i=Math.floor(Math.random()*N),from=rot,jit=(Math.random()-.5)*S*.7;
-const to=from+360*(calm?1:7)+((360-i*S+jit-from)%360+360)%360,dur=calm?900:6200,t0=performance.now();let last=Math.floor((from+S/2)/S);
-requestAnimationFrame(function step(now){const p=Math.min(Math.max((now-t0)/dur,0),1);rot=from+(to-from)*(1-Math.pow(1-p,4));$('disc').style.transform=`rotate(${rot}deg)`;
-const tick=Math.floor((rot+S/2)/S);if(tick!==last){last=tick;tone(900);$('pin').animate?.([{transform:'rotate(-18deg)'},{transform:'rotate(0)'}],110)}
-if(p<1)return requestAnimationFrame(step);
-found=pick(i);store.k+=found.pts;save();stats();setTimeout(open,450)})}
-function open(){const f=found;$('card').style.setProperty('--c',f.c);$('icon').textContent=f.gold?'👑':f.e;$('tag').textContent=(f.gold?'كنز ذهبي: ':'')+f.n+` (+${f.pts} 🗝️)`;$('title').textContent=f.t;$('body').textContent=f.b;$('hint').textContent=f.h;$('hint').hidden=true;$('share').textContent='شارك الاكتشاف';
-$('veil').hidden=false;$('app').inert=true;$('again').focus();[523,659,784,1047].forEach((n,x)=>tone(n,.5,x*.11));boom(f.gold?260:130,f.c);
-busy=false;$('spin').disabled=$('hub').disabled=false;$('spin').textContent='أدر العجلة';$('stage').classList.remove('spinning')}
+async function api(path){
+ const res=await fetch(SUPABASE_URL+'/rest/v1/'+path,{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});
+ if(!res.ok)throw new Error('تعذر تحميل المحتوى ('+res.status+')');
+ return res.json();
+}
+async function loadContent(){
+ $('stats').textContent='جارٍ الاتصال بقاعدة المعرفة…';
+ $('spin').disabled=true;$('spin').textContent='تحميل المحتوى…';
+ try{
+  const data=await Promise.all([
+   api('aqx_curiosity_sectors?select=id,sector_key,name,icon,color,description,sort_order&is_active=eq.true&order=sort_order.asc'),
+   api('aqx_curiosity_items?select=id,sector_id,title,intro,details,reveal,difficulty,tags&is_published=eq.true&order=created_at.asc')
+  ]);
+  C=data[0];items=data[1];
+  C=C.filter(s=>items.some(x=>x.sector_id===s.id));
+  if(C.length<2||!items.length)throw new Error('لا يوجد محتوى منشور كافٍ في قاعدة المعرفة.');
+  drawWheel();stats();
+  $('spin').disabled=false;$('spin').textContent='أدر العجلة';
+  $('stats').textContent='متصل بقاعدة المعرفة • '+items.length+' اكتشافاً';
+ }catch(err){
+  $('stats').textContent='تعذر الاتصال بقاعدة المعرفة';
+  $('spin').textContent='إعادة المحاولة';
+  $('spin').disabled=false;
+  $('spin').onclick=()=>{ $('spin').onclick=null;loadContent() };
+  console.error(err);
+ }
+}
+function point(a,r){return [r*Math.sin(a*Math.PI/180),-r*Math.cos(a*Math.PI/180)].map(v=>v.toFixed(1)).join(' ')}
+function drawWheel(){
+ const N=C.length,S=360/N;let wedges='',bulbs='';
+ C.forEach((sector,i)=>{
+  const a=i*S;
+  wedges+='<path d="M0 0L'+point(a-S/2,172)+'A172 172 0 0 1 '+point(a+S/2,172)+'Z" fill="'+sector.color+'" stroke="#ffe7a0" stroke-width="1.5"/><g transform="rotate('+(a-90)+')"><text x="108" y="5" text-anchor="middle">'+escapeHtml(sector.name)+'</text><text x="153" y="6" text-anchor="middle" transform="rotate(90 153 0)">'+escapeHtml(sector.icon)+'</text></g>';
+ });
+ for(let i=0;i<24;i++){const p=point(i*15,183).split(' ');bulbs+='<circle class="bulb" cx="'+p[0]+'" cy="'+p[1]+'" r="4"/>'}
+ $('stage').innerHTML='<svg viewBox="-200 -200 400 400" role="img" aria-label="عجلة الفضول"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2b8"/><stop offset=".35" stop-color="#b9832c"/><stop offset=".65" stop-color="#ffe291"/><stop offset="1" stop-color="#8a5a12"/></linearGradient><radialGradient id="s"><stop offset=".3" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient></defs><circle r="183" fill="none" stroke="url(#g)" stroke-width="22"/><g id="disc">'+wedges+'</g><circle r="172" fill="url(#s)" pointer-events="none"/>'+bulbs+'<path id="pin" d="M-17-199H17L0-158Z" fill="url(#g)" stroke="#fff" stroke-width="2"/></svg><button class="hub" id="hub" aria-label="أدر العجلة">AQX</button>';
+ $('hub').onclick=spin;$('disc').onclick=spin;
+}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function stats(){
+ const rank=store.k<10?'مستكشف':store.k<30?'باحث':store.k<70?'حكيم':'أسطورة';
+ $('stats').textContent='🗝️ '+store.k+' مفتاح • '+rank+' • '+items.length+' اكتشافاً في القاعدة';
+ $('mute').textContent=store.mute?'🔇 صامت':'🔊 الصوت';
+}
+function tone(f,d,t,v){if(store.mute||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),start=ac.currentTime+(t||0);o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(v||.08,start);g.gain.exponentialRampToValueAtTime(.001,start+(d||.05));o.connect(g).connect(ac.destination);o.start(start);o.stop(start+(d||.05))}
+function chooseItem(sector){
+ const pool=items.filter(x=>x.sector_id===sector.id);
+ let fresh=pool.filter(x=>!store.seen.includes(x.id));
+ if(!fresh.length){store.seen=store.seen.filter(id=>!pool.some(x=>x.id===id));fresh=pool}
+ return fresh[Math.floor(Math.random()*fresh.length)];
+}
+function spin(){
+ if(busy||!C.length)return;
+ busy=true;close();$('spin').disabled=true;$('hub').disabled=true;$('spin').textContent='العجلة تدور…';$('stage').classList.add('spinning');
+ try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+ const N=C.length,S=360/N,i=Math.floor(Math.random()*N),from=rot,jit=(Math.random()-.5)*S*.7;
+ const to=from+360*(calm?1:7)+((360-i*S+jit-from)%360+360)%360,dur=calm?900:6200,t0=performance.now();let last=Math.floor((from+S/2)/S);
+ requestAnimationFrame(function step(now){
+  const p=Math.min(Math.max((now-t0)/dur,0),1);rot=from+(to-from)*(1-Math.pow(1-p,4));$('disc').style.transform='rotate('+rot+'deg)';
+  const tick=Math.floor((rot+S/2)/S);if(tick!==last){last=tick;tone(900);$('pin').animate?.([{transform:'rotate(-18deg)'},{transform:'rotate(0)'}],110)}
+  if(p<1)return requestAnimationFrame(step);
+  const sector=C[i],item=chooseItem(sector);
+  found={sector:sector,item:item,gold:sector.sector_key==='treasure',pts:sector.sector_key==='treasure'?5:1};
+  store.seen.push(item.id);store.k+=found.pts;save();stats();setTimeout(open,450);
+ });
+}
+function open(){
+ const f=found,s=f.sector,x=f.item;
+ $('card').style.setProperty('--c',s.color);
+ $('icon').textContent=s.icon;
+ $('tag').textContent=s.name+' • '+(x.difficulty||'متوسط')+' • +'+f.pts+' 🗝️';
+ $('title').textContent=x.title;
+ $('body').textContent=x.intro;
+ $('details').textContent=x.details;
+ $('hint').textContent=x.reveal||'اكتشاف جديد من قاعدة عجلة الفضول.';
+ $('hint').hidden=true;
+ $('share').textContent='شارك الاكتشاف';
+ $('veil').hidden=false;$('app').inert=true;$('again').focus();
+ [523,659,784,1047].forEach((n,i)=>tone(n,.5,i*.11));
+ boom(f.gold?260:130,s.color);
+ busy=false;$('spin').disabled=$('hub').disabled=false;$('spin').textContent='أدر العجلة';$('stage').classList.remove('spinning');
+}
 function close(){$('veil').hidden=true;$('app').inert=false}
-
-const fx=$('fx').getContext('2d'),sky=$('sky').getContext('2d');let bits=[],raf;
-function size(){for(const id of['fx','sky']){$(id).width=innerWidth;$(id).height=innerHeight}for(let i=0;i<140;i++){sky.fillStyle=`rgba(255,240,200,${Math.random()*.8})`;sky.fillRect(Math.random()*innerWidth,Math.random()*innerHeight,2,2)}}
-function boom(n,c){if(calm)return;cancelAnimationFrame(raf);bits=Array.from({length:n},()=>{const a=Math.random()*6.28,v=3+Math.random()*11;return{x:innerWidth/2,y:innerHeight*.4,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,l:70+Math.random()*60,c:[c,'#ffcf5c','#fff','#ff4fa3'][Math.random()*4|0],s:3+Math.random()*6}});draw()}
-function draw(){fx.clearRect(0,0,innerWidth,innerHeight);bits=bits.filter(b=>b.l-->0);for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vx*=.97;b.vy=b.vy*.97+.25;fx.fillStyle=b.c;fx.globalAlpha=Math.min(1,b.l/40);fx.fillRect(b.x,b.y,b.s,b.s*Math.abs(Math.sin(b.l/6))+1)}if(bits.length)raf=requestAnimationFrame(draw)}
-
-$('spin').onclick=$('hub').onclick=$('again').onclick=spin;
-$('disc').onclick=spin;
+$('spin').onclick=spin;
 $('close').onclick=()=>{close();$('spin').focus()};
 $('veil').onclick=e=>{if(e.target===$('veil'))close()};
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('again').onclick=spin;
 $('reveal').onclick=()=>$('hint').hidden=!$('hint').hidden;
-$('share').onclick=async()=>{const text=`${found.e} ${found.t}\n${found.b}\n\nاكتشفتها في عجلة الفضول AQX`;try{if(navigator.share)await navigator.share({text,url:location.href});else{await navigator.clipboard.writeText(text+'\n'+location.href);$('share').textContent='تم النسخ'}}catch(e){if(e.name!=='AbortError')$('share').textContent='تعذّرت المشاركة'}};
+$('share').onclick=async()=>{
+ const f=found,s=f.sector,x=f.item;
+ const text=s.icon+' '+x.title+'\n'+x.intro+'\n'+x.details+'\n\nاكتشفتها في عجلة الفضول AQX';
+ try{if(navigator.share)await navigator.share({text:text,url:location.href});else{await navigator.clipboard.writeText(text+'\n'+location.href);$('share').textContent='تم النسخ'}}catch(e){if(e.name!=='AbortError')$('share').textContent='تعذّرت المشاركة'}
+};
 $('mute').onclick=()=>{store.mute=!store.mute;save();stats()};
-addEventListener('resize',size);size();stats();
+const fx=$('fx').getContext('2d'),sky=$('sky').getContext('2d');let bits=[],raf;
+function size(){for(const id of ['fx','sky']){$(id).width=innerWidth;$(id).height=innerHeight}for(let i=0;i<140;i++){sky.fillStyle='rgba(255,240,200,'+(Math.random()*.8)+')';sky.fillRect(Math.random()*innerWidth,Math.random()*innerHeight,2,2)}}
+function boom(n,c){if(calm)return;cancelAnimationFrame(raf);bits=Array.from({length:n},()=>{const a=Math.random()*6.28,v=3+Math.random()*11;return{x:innerWidth/2,y:innerHeight*.4,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,l:70+Math.random()*60,c:[c,'#ffcf5c','#fff','#ff4fa3'][Math.random()*4|0],s:3+Math.random()*6}});draw()}
+function draw(){fx.clearRect(0,0,innerWidth,innerHeight);bits=bits.filter(b=>b.l-->0);for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vx*=.97;b.vy=b.vy*.97+.25;fx.fillStyle=b.c;fx.globalAlpha=Math.min(1,b.l/40);fx.fillRect(b.x,b.y,b.s,b.s*Math.abs(Math.sin(b.l/6))+1)}if(bits.length)raf=requestAnimationFrame(draw)}
+addEventListener('resize',size);size();loadContent();
+
 </script>
 </body>
 </html>
