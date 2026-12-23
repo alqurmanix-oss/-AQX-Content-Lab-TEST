@@ -323,11 +323,11 @@ render();load().then(()=>{const id=location.hash.split('#q/')[1];if(id)show(id)}
 .aqx-dyk-contribute b{display:block;color:#52318b;font-size:1rem}.aqx-dyk-contribute small{display:block;color:#817092;margin-top:4px}
 .aqx-dyk-articles-title{margin:18px 0 12px;color:#4e2b8c;font-weight:900;font-size:1.05rem}.aqx-dyk-articles-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 /* AQX Did You Know: article cards support posts without thumbnails. */
-.aqx-dyk-article{overflow:hidden;border:1px solid #e7dcf8;border-radius:18px;background:#fff;box-shadow:0 8px 22px #4b2b8512;display:flex;flex-direction:column}
-.aqx-dyk-article img,.aqx-dyk-no-image{width:100%;height:112px;object-fit:cover;background:#f4effb}.aqx-dyk-no-image{display:grid;place-items:center;color:#9b72d6;font-size:2rem;background:radial-gradient(circle at 30% 20%,#fff,#f1eaff 55%,#fff5dc)}.aqx-dyk-article h4{font-size:.88rem;line-height:1.55;padding:10px 10px 4px;color:#38225f;flex:1}
-.aqx-dyk-article a{display:block;margin:8px 10px 11px;padding:8px 10px;border-radius:14px;text-align:center;text-decoration:none;color:white;font-weight:900;font-size:.8rem;background:linear-gradient(110deg,#5b2bd9,#bd4fc8,#e6a92e)}
+.aqx-dyk-article{overflow:hidden;border:1px solid #e7dcf8;border-radius:18px;background:linear-gradient(110deg,#fff,#fbf8ff);box-shadow:0 8px 22px #4b2b8512;display:flex;flex-direction:row;align-items:stretch;min-height:116px}
+.aqx-dyk-article img,.aqx-dyk-no-image{width:126px;height:116px;flex:0 0 126px;object-fit:cover;background:#f4effb}.aqx-dyk-no-image{display:grid;place-items:center;color:#9b72d6;font-size:2rem;background:radial-gradient(circle at 30% 20%,#fff,#f1eaff 55%,#fff5dc)}.aqx-dyk-article h4{font-size:.9rem;line-height:1.6;padding:12px 12px 5px;color:#38225f;flex:1;min-width:0;margin:0}
+.aqx-dyk-article a{align-self:flex-end;display:block;margin:8px 12px 12px;padding:8px 13px;border-radius:12px;text-align:center;text-decoration:none;color:white;font-weight:900;font-size:.8rem;white-space:nowrap;background:linear-gradient(110deg,#5b2bd9,#bd4fc8,#e6a92e)}
 .aqx-dyk-loading{padding:12px;color:#76658f;text-align:center;font-size:.88rem}
-@media(max-width:620px){.aqx-dyk-articles-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.aqx-dyk-article img,.aqx-dyk-no-image{height:100px}.aqx-dyk-contribute{align-items:stretch}.aqx-dyk-contribute button{width:100%}}
+@media(max-width:620px){.aqx-dyk-articles-grid{grid-template-columns:1fr}.aqx-dyk-article{min-height:102px}.aqx-dyk-article img,.aqx-dyk-no-image{width:104px;height:102px;flex-basis:104px}.aqx-dyk-article h4{font-size:.84rem;padding:10px 8px 4px}.aqx-dyk-article a{margin:8px 8px 10px;padding:7px 9px;font-size:.74rem}.aqx-dyk-contribute{align-items:stretch}.aqx-dyk-contribute button{width:100%}}
 
 </style>
 <button class="fx main" id="fab" aria-label="أدوات AQX">AQX</button><div class="fx" id="dial"></div>
@@ -494,7 +494,7 @@ async function loadAqxDidYouKnow(){
  const host=$('#aqx-dyk-fact');if(!host)return;
  try{const response=await fetch(AQX_DYK_API,{cache:'no-store',headers:{Accept:'application/json'}});
  const payload=await response.json();if(!response.ok||!payload.ok||!payload.fact)throw new Error(payload.error||'fact_unavailable');
- const f=payload.fact;host.innerHTML=`<article class="aqx-dyk-fact"><div class="aqx-dyk-kicker">✦ معلومة الساعة · AQX</div><h3>${esc(f.title)}</h3><p>${esc(f.fact_text)}</p><div class="aqx-dyk-foot"><span>${esc(f.category||'معلومات متنوعة')}</span>${f.source_url?`<a href="${esc(f.source_url)}" target="_blank" rel="noopener noreferrer">المصدر: ${esc(f.source_label||'اقرأ المصدر')}</a>`:''}</div></article>`;
+ const f=payload.fact;host.innerHTML=`<article class="aqx-dyk-fact"><div class="aqx-dyk-kicker">✦ معلومة الساعة · AQX</div><h3>${esc(f.title)}</h3><p>${esc(f.fact_text)}</p><div class="aqx-dyk-foot"><span>${esc(f.category||'معلومات متنوعة')}</span></div></article>`;
  clearTimeout(aqxDidYouKnowTimer);aqxDidYouKnowTimer=setTimeout(()=>{if($('#aqx-dyk-fact'))loadAqxDidYouKnow()},Math.max(1000,Number(payload.rotation?.changes_at||0)-Date.now()+1200));
  }catch(error){host.innerHTML='<article class="aqx-dyk-fact"><div class="aqx-dyk-kicker">✦ معلومة الساعة · AQX</div><p>نجهّز لك معلومة جديدة… حاول تحديث القسم بعد لحظات.</p></article>';console.warn('AQX Did You Know load failed',error)}
 }
@@ -506,7 +506,7 @@ async function loadAqxBloggerDidYouKnow(){
   const payload=await response.json();if(!response.ok||!payload.ok)throw new Error(payload.error||'blogger_feed_failed');
   const chosen=Array.isArray(payload.items)?payload.items.slice(0,3):[];
   if(!chosen.length)throw new Error('no_labeled_posts');
-  host.innerHTML='<div class="aqx-dyk-articles-title">اكتشف المزيد من مقالات «هل تعرف؟»</div><div class="aqx-dyk-articles-grid">'+chosen.map(x=>`<article class="aqx-dyk-article">${/^https?:\/\//i.test(x.image||'')?'<img src="'+esc(x.image)+'" alt="" loading="lazy">':'<div class="aqx-dyk-no-image" aria-hidden="true">✦</div>'}<h4>${esc(x.title)}</h4><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">اكتشف المعلومة</a></article>`).join('')+'</div>';
+  host.innerHTML='<div class="aqx-dyk-articles-title">مختارات معرفية تستحق الاكتشاف</div><div class="aqx-dyk-articles-grid">'+chosen.map(x=>`<article class="aqx-dyk-article">${/^https?:\/\//i.test(x.image||'')?'<img src="'+esc(x.image)+'" alt="" loading="lazy">':'<div class="aqx-dyk-no-image" aria-hidden="true">✦</div>'}<h4>${esc(x.title)}</h4><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">اكتشف المعلومة</a></article>`).join('')+'</div>';
  }catch(error){
   host.innerHTML='<div class="aqx-dyk-articles-title">مقالات «هل تعرف؟»</div><p class="aqx-dyk-loading">تعذر تحميل مقالات التصنيف الآن. تأكد من وجود مقالات منشورة بتصنيف «هل تعرف؟» في المدونة.</p>';
   console.warn('AQX Blogger label feed failed',error);
