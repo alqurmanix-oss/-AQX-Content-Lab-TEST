@@ -145,7 +145,7 @@ footer{text-align:center;padding:25px 0 90px}
 .aqx-intel-feed-head small{display:block;color:#88799c;margin-top:4px}
 .aqx-intel-feed button{cursor:pointer;font:inherit}
 .aqx-intel-feed-head button,#aqx-intel-more{border:1px solid #dfd0f2;border-radius:13px;padding:10px 14px;background:linear-gradient(120deg,#5b2bd9,#9d50c9);color:#fff;font-weight:900}
-.aqx-intel-community-card{margin:12px 0;padding:16px;border:1px solid #e9def6;border-radius:18px;background:#fff;box-shadow:0 7px 18px #40236d0c}
+.aqx-intel-sort-tabs{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}.aqx-intel-sort-tabs button{flex:1 0 auto;min-width:92px;border:1px solid #e6daf3;border-radius:999px;padding:9px 13px;background:#fff;color:#715b8b;font:inherit;font-size:.86rem;font-weight:850;white-space:nowrap;cursor:pointer;transition:.2s}.aqx-intel-sort-tabs button.on{border-color:#7441c5;background:linear-gradient(120deg,#5b2bd9,#a04fc9);color:#fff;box-shadow:0 5px 14px #7042b526}.aqx-intel-community-card{margin:12px 0;padding:16px;border:1px solid #e9def6;border-radius:18px;background:#fff;box-shadow:0 7px 18px #40236d0c}
 .aqx-intel-community-meta{display:flex;align-items:center;gap:9px;color:#79678f;font-size:.82rem}
 .aqx-intel-community-avatar{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(140deg,#f1eaff,#fff0f5);font-size:1.25rem}
 .aqx-intel-community-meta strong{display:block;color:#4c3270;font-size:.9rem}
@@ -604,7 +604,7 @@ async function loadAqxBloggerDidYouKnow(){
 function zone(i){clearInterval(tm);K=Z[i][0];render();document.querySelectorAll('[data-z]').forEach(b=>b.classList.toggle('on',b.dataset.z==i));const st=$('#stage');st.className='z'+i;if(!i)return st.innerHTML='';
 const S=state(),head=`<h2>${Z[i][1]} ${Z[i][2]}</h2>`,go=i===1?`<div class="aqx-dyk-contribute"><div><b>لديك معلومة مدهشة؟</b><small>انشرها بصياغة خبرية، وبعد اعتمادها ستظهر تلقائيًا للجميع.</small></div><button class="main" id="zq">انشر معلومة ✨</button></div>`:i===2?'':`<br><button class="main" id="zq">انشر في هذه المنطقة</button>`;let h='';
 if(i==1)h='<div id="aqx-dyk-fact"></div><section id="aqx-dyk-community"></section><div id="aqx-dyk-articles"></div>';
-if(i==2)h='<div class="aqx-intel-original-card"><h3 id="aqx-intel-question">جارٍ اختيار تحدٍ من المخزن…</h3><small id="aqx-intel-question-by" style="display:block;margin:0 0 8px;color:#496b70"></small><div class="big" id="sec">60</div><input id="g" placeholder="حلك"><button id="ck">تحقق</button><p id="r"></p><button type="button" id="aqx-intel-create" style="margin-top:12px;border:1px solid #168b96;border-radius:13px;padding:10px 16px;background:#fff;color:#126b75;font-weight:900">＋ انشر تحديًا</button></div><section id="aqx-intel-community" class="aqx-intel-feed"><div class="aqx-intel-feed-head"><div><b>تحديات المجتمع</b><small>تحديات الأعضاء تظهر هنا بالدور، وكل تحدٍّ في كرت مستقل.</small></div></div><div id="aqx-intel-cards"><p class="aqx-intel-loading">جارٍ تحميل تحديات المجتمع…</p></div><button type="button" id="aqx-intel-more" hidden>عرض المزيد</button></section>';
+if(i==2)h='<div class="aqx-intel-original-card"><h3 id="aqx-intel-question">جارٍ اختيار تحدٍ من المخزن…</h3><small id="aqx-intel-question-by" style="display:block;margin:0 0 8px;color:#496b70"></small><div class="big" id="sec">60</div><input id="g" placeholder="حلك"><button id="ck">تحقق</button><p id="r"></p><button type="button" id="aqx-intel-create" style="margin-top:12px;border:1px solid #168b96;border-radius:13px;padding:10px 16px;background:#fff;color:#126b75;font-weight:900">＋ انشر تحديًا</button></div><section id="aqx-intel-community" class="aqx-intel-feed"><div class="aqx-intel-feed-head"><div><b>تحديات المجتمع</b><small>كل تحدٍّ حكاية ذكاء جديدة… اكتشف إبداعات الأعضاء، واختر التحدي الذي يشعل فضولك ويختبر سرعة تفكيرك.</small></div></div><div class="aqx-intel-sort-tabs" role="tablist" aria-label="ترتيب تحديات المجتمع"><button type="button" data-intel-sort="newest" class="on" role="tab" aria-selected="true">الأحدث</button><button type="button" data-intel-sort="oldest" role="tab" aria-selected="false">الأقدم</button><button type="button" data-intel-sort="engaged" role="tab" aria-selected="false">الأكثر تفاعلاً</button></div><div id="aqx-intel-cards"><p class="aqx-intel-loading">جارٍ تحميل تحديات المجتمع…</p></div><button type="button" id="aqx-intel-more" hidden>عرض المزيد</button></section>';
 if(i==3){const ids=S.Q.filter(q=>q.kind==Z[3][0]).map(q=>q.id),A=S.A.filter(a=>ids.includes(a.q));h=`<p>كل إجابة تصبح صفحة في ملف واحد</p><div class="big">📚 ${A.length}</div>`+A.slice(-5).map(a=>`<div class="ans">${esc(a.text)}<br><small>${esc(a.name)}</small></div>`).join('')}
 if(i==4){const v=Object.values(S.V.lab||{}),y=v.filter(n=>n==1).length,n=v.length-y;h=`<h3>هل الذكاء الاصطناعي سيجعل التعليم أفضل؟</h3><div class="big" style="rotate:${Math.max(-25,Math.min(25,(n-y)*5))}deg">⚖️</div><button id="yes">مع ${y}</button> <button id="no">ضد ${n}</button>`}
 if(i==5)h='<p>غرفة مغلقة، على الأرض ماء وزجاج مكسور، وسمكة لا تتنفس. ماذا حدث؟</p><p id="cl"></p><button id="more">🔦 دليل جديد</button><input id="g" placeholder="تفسيرك"><button id="ck">أغلق القضية</button><p id="r"></p>';
@@ -1082,7 +1082,7 @@ $('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-lab
 (()=>{
  const endpoint=(window.aqxCapsuleConfig?.url||'https://uwsqbpwukkbcmtedamwc.supabase.co')+'/functions/v1/aqx-intelligence-challenge';
  const cfg=window.aqxCapsuleConfig||{};
- const intel={items:[],visible:2,loading:false,queue:[],currentIndex:0};
+ const intel={items:[],visible:2,loading:false,queue:[],currentIndex:0,sort:"newest"};
  const avatar=i=>['🦊','🐼','🦁','🐱','🦉','🐬','🦄','🐝','🌸','🚀','🌙','⭐','🍀','🔥','💎','🎨'][Math.max(0,Math.min(15,Number(i)||0))];
  const request=async(action,extra={})=>{
   const r=await fetch(endpoint,{method:'POST',headers:{apikey:cfg.key||'',Authorization:'Bearer '+(cfg.key||''),'Content-Type':'application/json'},body:JSON.stringify({action,guest_token:cfg.guestToken||'',...extra})});
@@ -1121,9 +1121,19 @@ $('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-lab
  };
  const render=()=>{
   const host=document.getElementById('aqx-intel-cards');if(!host)return;
-  const community=intel.items.filter(x=>x.origin==='community'&&!x.is_seed);
+  let community=intel.items.filter(x=>x.origin==='community'&&!x.is_seed);
+  community.sort((a,b)=>{
+   const da=new Date(a.published_at||a.created_at||0).getTime()||0,db=new Date(b.published_at||b.created_at||0).getTime()||0;
+   if(intel.sort==='oldest')return da-db;
+   if(intel.sort==='engaged'){
+    const score=x=>Number(x.likes||0)+Number(x.dislikes||0)+(Array.isArray(x.answers)?x.answers.length:0);
+    return score(b)-score(a)||db-da;
+   }
+   return db-da;
+  });
   if(!community.length){host.innerHTML='<p class="aqx-intel-loading">بانتظار أول تحدٍّ من أعضاء المجتمع ✨</p>';}
   else host.innerHTML=community.slice(0,intel.visible).map(card).join('');
+  document.querySelectorAll('[data-intel-sort]').forEach(tab=>{const active=tab.dataset.intelSort===intel.sort;tab.classList.toggle('on',active);tab.setAttribute('aria-selected',String(active));});
   const more=document.getElementById('aqx-intel-more');if(more){more.hidden=intel.visible>=community.length;more.textContent='عرض المزيد ('+(community.length-intel.visible)+')';}
  };
  const load=async(silent=false)=>{
@@ -1160,6 +1170,7 @@ $('#dial').innerHTML=TOOLS.map((t,i)=>`<button data-x="t" data-i="${i}" aria-lab
    return;
   }
   const create=e.target.closest('#aqx-intel-create');if(create){openCreate();return;}
+  const sortTab=e.target.closest('[data-intel-sort]');if(sortTab){intel.sort=sortTab.dataset.intelSort;intel.visible=2;render();return;}
   const more=e.target.closest('#aqx-intel-more');if(more){intel.visible+=2;render();return;}
   const publish=e.target.closest('#aqxIntelPublish');if(publish){
    const question=document.getElementById('aqxIntelQuestion')?.value.trim()||'';
