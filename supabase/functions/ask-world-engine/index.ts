@@ -250,6 +250,9 @@ Deno.serve(async (req) => {
             category: clean(oldData.cat, 80) || "معلومات متنوعة",
             source_url: factLink.startsWith("https://") ? factLink : null,
             source_label: clean(oldData.lt, 120) || "مشاركة زائر معتمدة",
+            author_name: clean(oldData.name, 100) || "مشارك من مجتمع AQX",
+            author_avatar: String(oldData.av ?? "11").slice(0, 200000),
+            published_at: nextData.moderation_decided_at || new Date().toISOString(),
             origin: "community",
             source_event_id: eventId,
             approved: true
