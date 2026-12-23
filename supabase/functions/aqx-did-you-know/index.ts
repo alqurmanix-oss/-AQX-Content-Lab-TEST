@@ -62,6 +62,25 @@ Deno.serve(async (req: Request) => {
   const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!url || !key) return json({ error: "server_not_configured" }, 500);
   const db = createClient(url, key, { auth: { persistSession: false } });
+  const params = new URL(req.url).searchParams;
+  if (params.get("community") === "1") {
+    const offset = Math.max(0, Math.min(100000, Number(params.get("offset") || 0)));
+    const limit = Math.max(1, Math.min(5, Number(params.get("limit") || 5)));
+    const ascending = params.get("sort") === "oldest";
+    const { data: items, error: listError, count: total } = await db.from("aqx_did_you_know_entries")
+      .select("id,title,fact_text,category,author_name,author_avatar,published_at,created_at,source_event_id", { count: "exact" })
+      .eq("approved", true).eq("origin", "community")
+      .order("published_at", { ascending }).range(offset, offset + limit - 1);
+    if (listError) return json({ error: "community_facts_load_failed" }, 503);
+    const ids = (items || []).map((item: any) => String(item.source_event_id || ""));
+    const { data: voteRows } = await db.from("ask_legacy_events").select("data").eq("event_type", "v").limit(10000);
+    const votes = (voteRows || []).map((row: any) => row.data || {}).filter((v: any) => ids.includes(String(v.to || "")));
+    const enriched = (items || []).map((item: any) => {
+      const related = votes.filter((v: any) => String(v.to) === String(item.source_event_id));
+      return { ...item, likes: related.filter((v: any) => Number(v.n) === 1).length, dislikes: related.filter((v: any) => Number(v.n) === -1).length };
+    });
+    return json({ ok: true, items: enriched, total: total || 0, offset, limit, has_more: offset + enriched.length < (total || 0) });
+  }
   const { count, error: countError } = await db.from("aqx_did_you_know_entries")
     .select("id", { count: "exact", head: true }).eq("approved", true);
   if (countError || !count) return json({ error: "fact_bank_empty" }, 503);
