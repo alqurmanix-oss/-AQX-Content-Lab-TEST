@@ -43,6 +43,22 @@ textarea{width:100%;min-height:95px;font:inherit;padding:14px;border-radius:18px
 input{font:inherit;padding:10px 16px;border-radius:30px;border:2px solid #e2bd62;max-width:100%}
 @media(max-width:640px){.files{gap:7px}.file{font-size:13px}.stats b{font-size:18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* AQX ad placements */
+.aqx-ad-frame{width:100%;max-width:340px;min-height:270px;margin:26px auto;padding:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #dfc77f;border-radius:22px;background:linear-gradient(145deg,#fff,#f6effb);box-shadow:0 14px 34px #4b1d6b18}
+.aqx-ad-frame iframe{max-width:100%;border:0}
+.ad-modal{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:18px;background:#180d27c9;backdrop-filter:blur(8px)}
+.ad-modal-card{width:min(100%,390px);overflow:hidden;border:2px solid #e2bd62;border-radius:28px;background:linear-gradient(150deg,#fffdf7,#f3eafa);box-shadow:0 30px 90px #08031188;text-align:center;animation:adAppear .45s cubic-bezier(.2,1.3,.4,1)}
+.ad-modal-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:linear-gradient(110deg,#4d1b72,#0d5c50);color:#fff;font-weight:700}
+.ad-modal-tag{padding:2px 11px;border:1px solid #e2bd62;border-radius:30px;color:#f7e3a1;font-size:12px}
+.ad-modal-body{padding:14px 8px 8px}
+.ad-modal-body .aqx-ad-frame{margin:0 auto;border:0;box-shadow:none;background:transparent;padding:0}
+.ad-count-track{height:7px;margin:10px 18px 0;border-radius:20px;background:#e8dff0;overflow:hidden}
+.ad-count-track span{display:block;width:100%;height:100%;transform-origin:right center;background:linear-gradient(90deg,#0d5c50,#e2bd62);animation:adCountdown 10s linear forwards}
+.ad-modal-foot{margin:8px 12px 13px;color:#6d5879;font-size:13px}
+@keyframes adCountdown{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes adAppear{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ad-count-track span{animation-duration:10s}}
 </style>
 </head>
 <body>
@@ -50,6 +66,16 @@ input{font:inherit;padding:10px 16px;border-radius:30px;border:2px solid #e2bd62
 <nav><button class="round" id="back" aria-label="رجوع للصفحة السابقة">➜</button><b class="kufi">AQX MYSTERY</b><button class="round" id="mute" aria-label="تشغيل أو كتم الصوت">🔊</button></nav>
 <header><div style="font-size:54px">🕵️‍♂️</div><h1 class="gold">ملفات الغموض</h1><p>أكثر من ستمئة قضية. بعض المشتبه بهم صادقون وبعضهم يكذب، وجانٍ واحد فقط. هل تكشفه؟</p><button class="btn" id="start">ابدأ التحقيق</button></header>
 <div class="stats"><div>رصيدك<b id="score">0</b></div><div>رتبتك<b id="rank"></b></div><div>سلسلة الانتصارات<b id="streak"></b></div></div>
+<div class="aqx-ad-frame" aria-label="إعلان"><script>
+  atOptions = {
+    'key' : 'f58a7c9dcb0bff77ad7aa431c5fadd9c',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/f58a7c9dcb0bff77ad7aa431c5fadd9c"></script></div>
 <div class="row" id="levels"></div>
 <div class="pager"><button class="btn alt" id="prev">← السابق</button><button class="btn alt" id="nextp">التالي →</button></div><div class="random-row"><button class="btn alt" id="rand">🎲 لغز عشوائي</button></div>
 <div class="row" id="tabs"></div>
@@ -145,6 +171,34 @@ let turns=0;$('up').onclick=()=>{$('up').style.transform=`rotate(${++turns*360}d
 addEventListener('scroll',()=>$('up').classList.toggle('show',scrollY>300),{passive:true});
 setInterval(()=>{if(solved())return;const s=(Date.now()-t0)/1000|0;$('time').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
 load(0);syncMysteryProfile();
+</script>
+<section class="ad-modal" id="adModal" aria-label="إعلان" aria-modal="true" role="dialog">
+  <div class="ad-modal-card">
+    <div class="ad-modal-head"><span>✨ مساحة إعلانية</span><span class="ad-modal-tag">AQX</span></div>
+    <div class="ad-modal-body"><div class="aqx-ad-frame" aria-label="إعلان"><script>
+  atOptions = {
+    'key' : 'f58a7c9dcb0bff77ad7aa431c5fadd9c',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/f58a7c9dcb0bff77ad7aa431c5fadd9c"></script></div></div>
+    <div class="ad-count-track" aria-hidden="true"><span id="adProgress"></span></div>
+    <p class="ad-modal-foot">ستُغلق النافذة تلقائيًا بعد اكتمال الشريط</p>
+  </div>
+</section>
+<script>
+(function(){
+  const modal=document.getElementById('adModal');
+  if(!modal)return;
+  window.setTimeout(function(){
+    modal.style.transition='opacity .35s ease';
+    modal.style.opacity='0';
+    window.setTimeout(function(){modal.remove()},380);
+  },10000);
+})();
 </script>
 </body>
 </html>
