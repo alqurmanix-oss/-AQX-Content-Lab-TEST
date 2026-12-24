@@ -88,6 +88,15 @@ try{Object.assign(DB,JSON.parse(localStorage.getItem('aqxMystery2')))}catch(e){}
 let S,lv=0,no=0,page=0,cur,pick,used,miss,t0,ac;
 const me=()=>{S=DB.players[DB.who]=DB.players[DB.who]||{score:0,done:[],streak:0,best:0,clean:0};DB.mute=!!DB.mute};me();
 const save=()=>{try{localStorage.setItem('aqxMystery2',JSON.stringify(DB))}catch(e){}};
+const API='https://vuszqzgldbsscuxdfhdz.supabase.co/functions/v1/aqx-mystery-api';
+let cloudPlayers=[];
+let playerId=localStorage.getItem('aqxMysteryPlayerId');
+if(!playerId){playerId=crypto.randomUUID();localStorage.setItem('aqxMysteryPlayerId',playerId)}
+async function mysteryApi(payload){try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,player_id:playerId})});return await r.json()}catch(e){return {ok:false,error:String(e)}}}
+async function syncMysteryProfile(){await mysteryApi({action:'profile',display_name:DB.who||'محقق'});refreshMysteryBoard()}
+async function syncMysteryProgress(solved){mysteryApi({action:'progress',level_no:lv,case_no:no,attempts:miss+1,hints_used:used,solved,points_awarded:solved?worth():0});if(solved)refreshMysteryBoard()}
+async function refreshMysteryBoard(){const d=await mysteryApi({action:'leaderboard'});if(d.ok){cloudPlayers=d.players||[];const all=cloudPlayers;$('podium').innerHTML=[1,0,2].map(i=>'<div class="step p'+(i+1)+'"><i>'+['👑','🥈','🥉'][i]+'</i>'+(all[i]?String(all[i].display_name).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')+'<br>'+all[i].score:'مكان شاغر')+'</div>').join('');$('list').innerHTML=all.slice(3,10).map((p,i)=>'<li><span>'+(i+4)+'. '+String(p.display_name).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')+'</span><b>'+p.score+'</b></li>').join('')}}
+
 function ctx(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();return ac}
 function tone(f,d=0){if(S.mute)return;try{const a=ctx(),o=a.createOscillator(),g=a.createGain(),t=a.currentTime+d;o.frequency.value=f;g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.4)}catch(e){}}
 function cloud(){if(S.mute)return;try{const a=ctx(),n=a.sampleRate*1.4,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n);const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime;s.buffer=b;f.type='lowpass';f.frequency.setValueAtTime(250,t);f.frequency.exponentialRampToValueAtTime(1800,t+.7);f.frequency.exponentialRampToValueAtTime(200,t+1.4);g.gain.value=.3;s.connect(f).connect(g).connect(a.destination);s.start()}catch(e){}}
@@ -120,13 +129,13 @@ $('sus').innerHTML=cur.p.map(x=>story?`<div class="sus"><i>${x[0]}</i><b>${x[1]}
 const go=()=>$('sheet').scrollIntoView({behavior:'smooth'});
 $('hint').onclick=()=>{if(used||solved())return;used=1;if(lv==5){const c=$('clues').children[cur.k];c.classList.add('open','hint')}else{const j=(cur.a+1)%cur.p.length;$('out').textContent=`تلميح: ${cur.p[j][0]} ${cur.truth[j]?'صادق':'كاذب'}.`}stats()};
 $('judge').onclick=()=>{const o=$('out');if(pick<0){o.textContent='اختر من تتهمه أولًا.';return}
-if(pick!=cur.a){if(!solved()){miss++;S.streak=0;S.clean=0;save()}tone(150);o.textContent='اتهام خاطئ. أعد عدّ الصادقين وحاول مرة أخرى.';stats();return}
-if(!solved()){S.score+=worth();S.done.push(key());S.streak++;S.best=Math.max(S.best,S.streak);S.clean=miss+used?0:S.clean+1;save()}
+if(pick!=cur.a){if(!solved()){miss++;S.streak=0;S.clean=0;save();syncMysteryProgress(false)}tone(150);o.textContent='اتهام خاطئ. أعد عدّ الصادقين وحاول مرة أخرى.';stats();return}
+if(!solved()){S.score+=worth();S.done.push(key());S.streak++;S.best=Math.max(S.best,S.streak);S.clean=miss+used?0:S.clean+1;save();syncMysteryProgress(true)}
 o.innerHTML=`<div class="seal">تم الحل</div><p>${lv==5?cur.w:'الصادقون: '+cur.p.filter((_,j)=>cur.truth[j]).map(x=>x[0]).join('، ')}</p><button class="btn" id="nx">القضية التالية</button>`;
 $('nx').onclick=()=>{load((no+1)%count());go()};[523,659,784,1047].forEach((f,i)=>tone(f,i*.13));for(let i=0;i<40;i++){const x=document.createElement('span');x.className='spark';x.textContent=['✨','🏅','💎'][i%3];x.style.left=Math.random()*95+'%';x.style.animationDelay=Math.random()+'s';document.body.append(x);setTimeout(()=>x.remove(),4000)}stats()};
 const turn=d=>{page=Math.min(Math.ceil(count()/10)-1,Math.max(0,page+d));stats()};
 $('prev').onclick=()=>turn(-1);$('nextp').onclick=()=>turn(1);$('rand').onclick=()=>{load(Math.random()*count()|0);go()};
-$('join').onclick=()=>{const n=$('name').value.trim();if(!n||n=='__proto__')return;DB.who=n;me();save();load(no);tone(784)};
+$('join').onclick=()=>{const n=$('name').value.trim();if(!n||n=='__proto__')return;DB.who=n;me();save();syncMysteryProfile();load(no);tone(784)};
 $('share').onclick=async()=>{const text=`هل تحل «${cur.n}» (${L[lv][0]})؟ رصيدي ${S.score} في ملفات الغموض`,url=location.href;try{if(navigator.share)await navigator.share({text,url});else{await navigator.clipboard.writeText(text+' '+url);$('out').textContent='تم نسخ التحدي.'}}catch(e){}};
 $('start').onclick=()=>{tone(660);go()};
 $('mute').onclick=()=>{DB.mute=!DB.mute;save();stats()};
@@ -134,7 +143,7 @@ $('back').onclick=()=>{if(history.length>1)history.back();else location.href=doc
 let turns=0;$('up').onclick=()=>{$('up').style.transform=`rotate(${++turns*360}deg)`;cloud();scrollTo({top:0,behavior:'smooth'})};
 addEventListener('scroll',()=>$('up').classList.toggle('show',scrollY>300),{passive:true});
 setInterval(()=>{if(solved())return;const s=(Date.now()-t0)/1000|0;$('time').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
-load(0);
+load(0);syncMysteryProfile();
 </script>
 </body>
 </html>
