@@ -59,13 +59,22 @@ input{font:inherit;padding:10px 16px;border-radius:30px;border:2px solid #e2bd62
 @keyframes adCountdown{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 @keyframes adAppear{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.ad-count-track span{animation-duration:10s}}
+
+/* Responsive AdSense placements */
+.adsense-wrap{width:100%;max-width:970px;margin:30px auto;padding:12px 14px;border:1px solid #dfc77f;border-radius:22px;background:linear-gradient(145deg,#fff,#f6effb);box-shadow:0 14px 34px #4b1d6b14;overflow:hidden;text-align:center}
+.adsense-label{display:block;margin:0 0 8px;color:#806b8e;font-size:12px;letter-spacing:.04em}
+.adsense-wrap .adsbygoogle{display:block;width:100%;min-height:90px}
+@media(max-width:640px){.adsense-wrap{margin:22px auto;padding:8px;border-radius:16px}}
 </style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2824609624742379" crossorigin="anonymous"></script>
 </head>
 <body>
 <div class="wrap">
 <nav><button class="round" id="back" aria-label="رجوع للصفحة السابقة">➜</button><b class="kufi">AQX MYSTERY</b><button class="round" id="mute" aria-label="تشغيل أو كتم الصوت">🔊</button></nav>
 <header><div style="font-size:54px">🕵️‍♂️</div><h1 class="gold">ملفات الغموض</h1><p>أكثر من ستمئة قضية. بعض المشتبه بهم صادقون وبعضهم يكذب، وجانٍ واحد فقط. هل تكشفه؟</p><button class="btn" id="start">ابدأ التحقيق</button></header>
 <div class="stats"><div>رصيدك<b id="score">0</b></div><div>رتبتك<b id="rank"></b></div><div>سلسلة الانتصارات<b id="streak"></b></div></div>
+<div class="adsense-wrap" aria-label="إعلان"><span class="adsense-label">إعلان مقترح</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2824609624742379" data-ad-slot="6362385750" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+
 <div class="aqx-ad-frame" aria-label="إعلان"><script>
   atOptions = {
     'key' : 'f58a7c9dcb0bff77ad7aa431c5fadd9c',
@@ -88,9 +97,11 @@ input{font:inherit;padding:10px 16px;border-radius:30px;border:2px solid #e2bd62
 <div class="acts"><button class="btn" id="judge">⚖️ أعلن الحكم</button><button class="btn alt" id="hint">💡 تلميح</button><button class="btn alt" id="share">📤 تحدَّ صديقك</button></div>
 <div id="out" aria-live="polite"></div>
 </main>
+<div class="adsense-wrap" aria-label="إعلان"><span class="adsense-label">اكتشف المزيد</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2824609624742379" data-ad-slot="6362385750" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 <section class="board"><h2 class="gold">قاعة المتصدرين</h2><p>متصدرو AQX — أفضل المحققين على مستوى المنصة</p>
 <input id="name" maxlength="18" placeholder="اسم المحقق"> <button class="btn" id="join">ادخل باسمك</button>
 <div class="podium" id="podium"></div><ol id="list"></ol><h3 class="gold">أوسمتك</h3><div class="badges" id="badges"></div></section>
+<div class="adsense-wrap" aria-label="إعلان"><span class="adsense-label">مساحة إعلانية</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2824609624742379" data-ad-slot="6362385750" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 </div>
 <button class="round" id="up" aria-label="اصعد للأعلى">⬆</button>
 <script>
