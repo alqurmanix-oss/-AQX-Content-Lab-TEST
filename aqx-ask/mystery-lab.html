@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17132f">
+<title>ملفات الغموض | AQX MYSTERY</title>
+<style>
+:root{--ink:#211b3b;--muted:#817b99;--gold:#e7bd72;--violet:#7557c8;--paper:#fffdf8;--line:#e9e1d3}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 5%,#514078 0,transparent 30%),linear-gradient(145deg,#17132f,#292044 58%,#17132f);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}.shell{max-width:1050px;margin:auto;padding:22px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;color:#fff;gap:12px}.brand{font-weight:900;letter-spacing:.4px}.brand small{display:block;color:#c7bddf;font-size:11px;letter-spacing:3px;margin-top:4px}.back{color:#fff;background:#ffffff15;border:1px solid #ffffff30;padding:9px 15px;border-radius:30px;text-decoration:none}
+.hero{text-align:center;color:#fff;padding:40px 10px 28px}.seal{width:84px;height:84px;margin:auto auto 16px;border:1px solid #e7bd72aa;border-radius:26px;display:grid;place-items:center;font-size:42px;background:linear-gradient(145deg,#ffffff1c,#ffffff05);box-shadow:0 0 40px #e7bd7220}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px;font-weight:bold}.hero h1{font-size:clamp(32px,7vw,56px);margin:10px 0}.hero p{max-width:620px;margin:0 auto;color:#d2cce1;line-height:1.9}
+.case{background:var(--paper);border:1px solid #e8d8b6;border-radius:26px;overflow:hidden;box-shadow:0 28px 90px #08051488}.casehead{padding:22px 25px;background:linear-gradient(100deg,#30254c,#4b3a69);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.caseid{color:#e8c985;font-size:12px;letter-spacing:2px}.status{border:1px solid #e8c98577;border-radius:30px;padding:6px 12px;color:#f2d99f;font-size:12px}.casebody{padding:clamp(18px,4vw,34px)}.casebody h2{font-size:clamp(22px,4vw,30px);margin:0 0 10px}.intro{color:#655d73;line-height:2;margin:0 0 22px}.scene{border-radius:18px;background:linear-gradient(120deg,#eee8df,#f8f3eb);padding:20px;margin-bottom:22px;border:1px solid #e4dacb}.scene strong{display:block;margin-bottom:8px}.scene p{margin:0;line-height:1.9;color:#554c63}
+.section-title{display:flex;align-items:center;gap:10px;margin:26px 0 14px;font-weight:900}.section-title:after{content:"";height:1px;background:var(--line);flex:1}
+.clues{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.clue{min-height:130px;text-align:right;padding:16px;border:1px solid #e6deef;border-radius:17px;background:#fff;box-shadow:0 6px 18px #2d1b5010;transition:.2s}.clue:hover{transform:translateY(-3px);border-color:#b9a5df}.clue .num{font-size:11px;color:#8b7aa8;letter-spacing:1px}.clue .lock{font-size:25px;display:block;margin:8px 0}.clue b{display:block}.clue small{color:var(--muted)}.clue.open{background:#f6f1ff;border-color:#bca9e5}.clue.open .lock{color:#6d50b3}
+.evidence{display:none;margin-top:12px;padding-top:10px;border-top:1px dashed #cfc2e2;line-height:1.8;color:#504660}.clue.open .evidence{display:block}
+.suspects{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.suspect{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px;text-align:center}.portrait{width:58px;height:58px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:#eee8f7;font-size:28px}.suspect p{font-size:13px;line-height:1.7;color:#777086;min-height:44px}.suspect button{background:#f0ebf8;color:#4f397c;padding:8px 13px;border-radius:22px;font-weight:bold}.suspect.selected{border:2px solid var(--violet);background:#f8f5ff}
+.verdict{margin-top:26px;padding:20px;border-radius:18px;background:#f8f4ec;border:1px solid #eadfc9}.verdict label{font-weight:bold;display:block;margin-bottom:9px}.verdict textarea{width:100%;min-height:90px;border:1px solid #ddd2c0;border-radius:13px;padding:12px;font:inherit;resize:vertical;background:#fff}.submit{display:block;width:100%;margin-top:12px;padding:13px;border-radius:30px;color:#2b2044;background:linear-gradient(100deg,#e7bd72,#f4dfad);font-weight:900}.result{display:none;margin-top:16px;padding:17px;border-radius:14px;background:#eee9f7;line-height:1.9}.result.show{display:block}.note{text-align:center;color:#c6bdd9;font-size:12px;margin:18px 0 0}
+@media(max-width:680px){.clues,.suspects{grid-template-columns:1fr}.clue{min-height:0}.suspect p{min-height:0}.casehead{align-items:flex-start}.hero{padding-top:30px}}
+</style>
+</head>
+<body><div class="shell">
+<header class="top"><div class="brand">AQX <span style="color:#e7bd72">MYSTERY</span><small>THE CASE FILES</small></div><a class="back" href="https://alqurmanix-oss.github.io/-AQX-Content-Lab-TEST/aqx-ask/">العودة إلى اسأل العالم ↩</a></header>
+<section class="hero"><div class="seal">🕵️</div><div class="eyebrow">YOUR MIND IS THE KEY</div><h1>ملفات الغموض</h1><p>كل تفصيلة قد تغيّر مجرى القضية. افتح الأدلة، اربط الأحداث، ثم قدّم استنتاجك. الحقيقة لا تظهر لمن يتعجل.</p></section>
+<main class="case">
+<div class="casehead"><div><div class="caseid">CASE FILE · 001</div><strong>لغز اللوحة التي اختفت</strong></div><span class="status">قضية تجريبية · غير متصلة بقاعدة البيانات</span></div>
+<div class="casebody">
+<h2>اختفاء في وضح النهار</h2>
+<p class="intro">اختفت لوحة صغيرة ثمينة من قاعة عرض مغلقة. لم يُكسر الباب، ولم تعمل أجهزة الإنذار. كان في المبنى ثلاثة أشخاص فقط، وكل واحد منهم يروي جزءًا من الحقيقة.</p>
+<div class="scene"><strong>ملخص المحقق</strong><p>تؤكد السجلات أن اللوحة كانت في مكانها عند العاشرة صباحًا، واكتُشف اختفاؤها بعد نصف ساعة. لا توجد آثار اقتحام. مهمتك أن تجمع القرائن قبل اتهام أي شخص.</p></div>
+<div class="section-title">① افحص الأدلة <span style="color:#8b7aa8;font-size:12px;font-weight:normal">افتح كل بطاقة على حدة</span></div>
+<div class="clues" id="clues">
+<button class="clue" type="button"><span class="num">EVIDENCE 01</span><span class="lock">🔒</span><b>سجل الباب</b><small>اضغط لكشف الدليل</small><div class="evidence">سجل القفل يؤكد أن الباب لم يُفتح من الخارج بين العاشرة والعاشرة والنصف.</div></button>
+<button class="clue" type="button"><span class="num">EVIDENCE 02</span><span class="lock">🔒</span><b>كوب القهوة</b><small>اضغط لكشف الدليل</small><div class="evidence">عُثر على كوب قهوة دافئ قرب القاعدة، وعليه أثر أحمر من أحمر الشفاه.</div></button>
+<button class="clue" type="button"><span class="num">EVIDENCE 03</span><span class="lock">🔒</span><b>صورة الممر</b><small>اضغط لكشف الدليل</small><div class="evidence">تُظهر الصورة انعكاس شخص يحمل إطارًا مستطيلًا، لكن وجهه خارج نطاق الكاميرا.</div></button>
+<button class="clue" type="button"><span class="num">EVIDENCE 04</span><span class="lock">🔒</span><b>ملاحظة الحارس</b><small>اضغط لكشف الدليل</small><div class="evidence">ذكر الحارس أنه سمع صوتًا يشبه سقوط شيء زجاجي، لكنه لم يغادر مكتبه.</div></button>
+<button class="clue" type="button"><span class="num">EVIDENCE 05</span><span class="lock">🔒</span><b>موعد التسليم</b><small>اضغط لكشف الدليل</small><div class="evidence">كانت هناك عملية نقل إطارات مقررة في اليوم نفسه، لكن اسم اللوحة غير مدرج في القائمة.</div></button>
+<button class="clue" type="button"><span class="num">EVIDENCE 06</span><span class="lock">🔒</span><b>أثر على القاعدة</b><small>اضغط لكشف الدليل</small><div class="evidence">الغبار حول القاعدة متصل من جهة واحدة فقط، ما يشير إلى أن اللوحة رُفعت بحذر ولم تُسحب.</div></button>
+</div>
+<div class="section-title">② اختر فرضيتك</div>
+<div class="suspects" id="suspects">
+<div class="suspect"><div class="portrait">👩🏻‍🎨</div><b>ليلى · مرممة اللوحات</b><p>كانت تعمل في القاعة قبل موعد الاختفاء.</p><button type="button">أشتبه بها</button></div>
+<div class="suspect"><div class="portrait">👨🏻‍💼</div><b>آدم · منسق المعرض</b><p>يعرف مواعيد النقل ومواقع القطع.</p><button type="button">أشتبه به</button></div>
+<div class="suspect"><div class="portrait">🧑🏻‍✈️</div><b>سامي · حارس القاعة</b><p>كان مسؤولًا عن متابعة المدخل.</p><button type="button">أشتبه به</button></div>
+</div>
+<div class="verdict"><label for="reason">③ ما دليلك؟ اكتب تفسيرك</label><textarea id="reason" placeholder="اربط بين الأدلة واشرح لماذا اخترت هذه الفرضية..."></textarea><button class="submit" id="submit">🔎 تثبيت استنتاجي</button><div class="result" id="result" aria-live="polite"></div></div>
+<p class="note">نسخة تصميم أولية للنقاش · لا تُرسل إجابات ولا تحفظ بيانات حاليًا</p>
+</div></main></div>
+<script>
+const clues=[...document.querySelectorAll('.clue')];clues.forEach(c=>c.addEventListener('click',()=>{c.classList.toggle('open');c.querySelector('.lock').textContent=c.classList.contains('open')?'📜':'🔒';c.querySelector('small').textContent=c.classList.contains('open')?'تم كشف الدليل':'اضغط لكشف الدليل'}));
+let chosen=-1;const suspects=[...document.querySelectorAll('.suspect')];suspects.forEach((s,i)=>s.querySelector('button').addEventListener('click',()=>{chosen=i;suspects.forEach(x=>x.classList.remove('selected'));s.classList.add('selected')}));
+document.querySelector('#submit').addEventListener('click',()=>{const open=clues.filter(c=>c.classList.contains('open')).length;const reason=document.querySelector('#reason').value.trim();const out=document.querySelector('#result');out.classList.add('show');if(chosen<0||!reason){out.textContent='اختر فرضية واكتب تفسيرك أولًا. افتح الأدلة التي تحتاجها قبل إصدار الحكم.';return}out.innerHTML='تم تسجيل استنتاجك داخل هذه المعاينة فقط. فتحت '+open+' من 6 أدلة. في النسخة النهائية يمكن إضافة مراجعة منطق الاستنتاج، ثم كشف الحل الرسمي بعد تثبيت الإجابة.';});
+</script></body></html>
