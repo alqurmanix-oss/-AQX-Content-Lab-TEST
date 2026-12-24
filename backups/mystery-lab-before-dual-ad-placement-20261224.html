@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3b1459">
+<meta name="description" content="ملفات الغموض من AQX: قضايا تحقيق تفاعلية، اجمع الأدلة واكشف الجاني وارتقِ في رتب المحققين.">
+<meta property="og:title" content="ملفات الغموض | AQX MYSTERY">
+<title>ملفات الغموض | AQX MYSTERY</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%233b1459'/%3E%3Ccircle cx='28' cy='28' r='13' fill='none' stroke='%23e9c46a' stroke-width='6'/%3E%3Cpath d='M38 38l13 13' stroke='%23e9c46a' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#3b1459;--emerald:#0d5c50;--ruby:#8c1c3f;--ink:#2a1b38;--pearl:#fbf7ff;--gold:linear-gradient(110deg,#a97c25,#f7e3a1 35%,#c99b38 55%,#fff0b8 75%,#a97c25)}
+*{box-sizing:border-box}body{margin:0;font:16px/1.9 Tajawal,Tahoma,sans-serif;color:var(--ink);min-height:100vh;background:radial-gradient(circle at 90% 0,#e8d4fb,transparent 40%),radial-gradient(circle at 0 40%,#cdeee4,transparent 40%),radial-gradient(circle at 80% 100%,#fbe3c4,transparent 45%),var(--pearl);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background:repeating-conic-gradient(from 45deg,#b8892f 0 2deg,transparent 2deg 45deg);background-size:74px 74px;z-index:-1}
+button{font:inherit;cursor:pointer;border:0;color:inherit}button:focus-visible,textarea:focus-visible{outline:3px solid var(--emerald);outline-offset:3px}
+h1,h2,h3,.kufi{font-family:'Reem Kufi',Tahoma,sans-serif;line-height:1.5;margin:0}
+.wrap{max-width:1040px;margin:auto;padding:16px 16px 100px}
+nav{display:flex;justify-content:space-between;align-items:center}
+.round{width:48px;height:48px;border-radius:50%;background:#fff;border:2px solid #d5ad52;box-shadow:0 8px 20px #5a2a7a22;font-size:22px;color:var(--plum)}
+header{margin:22px auto;max-width:720px;text-align:center;padding:44px 20px 28px;border-radius:360px 360px 30px 30px;background:linear-gradient(160deg,#4d1b72,#2f1a70 55%,#0d5c50);color:#fff;border:5px solid #e2bd62;outline:1px solid #b8892f;outline-offset:7px;box-shadow:0 30px 70px #4b1d6b55}
+.gold{background:var(--gold);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}@keyframes shine{to{background-position:250% 0}}
+h1{font-size:clamp(40px,11vw,80px)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:28px 0}.stats div{background:#ffffffcc;border:1px solid #dcc07a;border-radius:18px;text-align:center;padding:10px}.stats b{display:block;font-size:22px;color:var(--plum)}
+.files{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.file{padding:18px 12px;border-radius:70px 70px 18px 18px;background:#fff;border:2px solid #e6d3a3;transition:.3s}.file i{font-style:normal;font-size:40px;display:block}.file.on{background:linear-gradient(150deg,var(--plum),var(--ruby));color:#fff;border-color:#e2bd62;transform:translateY(-6px);box-shadow:0 18px 35px #8c1c3f44}
+.sheet{margin-top:26px;background:#fffefcee;border:2px solid #d5ad52;border-radius:28px;padding:clamp(18px,4vw,38px);box-shadow:inset 0 0 0 7px #fff,inset 0 0 0 8px #ead9a9,0 30px 70px #5a2a7a26}
+.bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;color:var(--emerald);font-weight:700}
+h2{font-size:clamp(25px,5vw,36px);color:var(--plum);text-align:center;margin:18px 0 6px}h3{color:var(--ruby);font-size:23px;margin:32px 0 12px}
+.meter{height:10px;background:#eee4f4;border-radius:9px;overflow:hidden}.meter span{display:block;height:100%;width:0;background:var(--gold);transition:.5s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:13px;margin-top:14px}
+.clue,.sus{border-radius:20px;padding:18px;background:linear-gradient(145deg,#fff,#f5eefb);border:1px solid #d9c38a;text-align:center;transition:.3s}.clue b{display:block;color:var(--plum)}.clue p{display:none;margin:8px 0 0}.clue.open{background:linear-gradient(145deg,#f1fffa,#fff8e3);border-color:var(--emerald)}.clue.open p{display:block;animation:rise .5s}.clue.hint{box-shadow:0 0 0 4px #e2bd62,0 0 30px #e2bd62}@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.sus i{font-style:normal;font-size:38px;width:68px;height:68px;margin:0 auto 10px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(145deg,#fff8e7,#eadcf7);border:1px solid #d9c38a;box-shadow:0 7px 18px #4b1d6b18}.sus.on{background:linear-gradient(145deg,var(--emerald),#153f66);color:#fff;transform:scale(1.03)}
+textarea{width:100%;min-height:95px;font:inherit;padding:14px;border-radius:18px;border:2px solid #e2d2ab;background:#fff}
+.btn{padding:12px 22px;border-radius:40px;background:var(--gold);color:#35180f;font-weight:700;box-shadow:0 10px 22px #a97c2544}.alt{background:#fff;border:1px solid #c9a24d}.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+#out{margin-top:18px;text-align:center;font-weight:700}.seal{width:130px;height:130px;margin:12px auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#b52b55,var(--ruby) 65%,#5c0e27);color:#f7e3a1;border:6px double #f7e3a1;font:700 22px 'Reem Kufi';animation:stamp .6s cubic-bezier(.2,1.6,.4,1)}@keyframes stamp{from{transform:scale(3) rotate(-30deg);opacity:0}}
+#up{position:fixed;left:18px;bottom:22px;width:58px;height:58px;background:var(--gold);opacity:0;pointer-events:none;transition:opacity .3s,transform .8s;z-index:5}#up.show{opacity:1;pointer-events:auto}
+.spark{position:fixed;top:-20px;pointer-events:none;animation:fall 2.8s ease-in forwards;z-index:9}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.row{display:flex;gap:9px;overflow-x:auto;padding:10px 3px;scroll-snap-type:x mandatory}.pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 6px;padding:10px;border:1px solid #e6d3a3;border-radius:22px;background:#ffffffc9}.pager button{flex:1;min-width:0;white-space:nowrap}.pager button:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}.random-row{display:flex;justify-content:center;margin:8px 0 2px}.tab{flex:0 0 auto;min-width:86px;scroll-snap-align:start;padding:10px 14px;border-radius:40px 40px 14px 14px;background:#fff;border:2px solid #e6d3a3;font-weight:700}.tab small{display:block;font-weight:400}.tab.on{background:linear-gradient(150deg,var(--plum),var(--ruby));color:#fff;border-color:#e2bd62;box-shadow:0 8px 18px #8c1c3f44}.tab.ok{border-color:var(--emerald);background:#e9fbf4}.tab.ok.on{background:var(--emerald)}
+.mark{display:inline-block;margin-top:8px;padding:2px 14px;border-radius:20px;border:1px solid #c9a24d;background:#fff;color:var(--ink);cursor:pointer}
+.board{margin-top:30px;border-radius:30px;padding:24px 14px;background:linear-gradient(160deg,#4d1b72,#1d2a6e 55%,#0d5c50);color:#fff;border:4px solid #e2bd62;text-align:center;box-shadow:0 30px 60px #4b1d6b55}.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin-top:20px}.step{flex:1;max-width:180px;border-radius:90px 90px 12px 12px;background:var(--gold);color:#35180f;padding:14px 6px;overflow-wrap:anywhere;font-weight:700}.step i{font-style:normal;font-size:38px;display:block}.p1{min-height:210px;box-shadow:0 0 45px #f7e3a188}.p2{min-height:170px;filter:saturate(.15) brightness(1.12)}.p3{min-height:140px;filter:hue-rotate(-20deg) brightness(.92)}
+.board li{display:flex;justify-content:space-between;gap:10px;padding:8px 16px;margin:7px 0;border-radius:30px;background:#ffffff18}.board ol{padding:0}
+.badges span{display:inline-block;margin:4px;padding:6px 14px;border-radius:30px;background:#ffffff18;opacity:.4}.badges span.got{opacity:1;background:var(--gold);color:#35180f}
+input{font:inherit;padding:10px 16px;border-radius:30px;border:2px solid #e2bd62;max-width:100%}
+@media(max-width:640px){.files{gap:7px}.file{font-size:13px}.stats b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><button class="round" id="back" aria-label="رجوع للصفحة السابقة">➜</button><b class="kufi">AQX MYSTERY</b><button class="round" id="mute" aria-label="تشغيل أو كتم الصوت">🔊</button></nav>
+<header><div style="font-size:54px">🕵️‍♂️</div><h1 class="gold">ملفات الغموض</h1><p>أكثر من ستمئة قضية. بعض المشتبه بهم صادقون وبعضهم يكذب، وجانٍ واحد فقط. هل تكشفه؟</p><button class="btn" id="start">ابدأ التحقيق</button></header>
+<div class="stats"><div>رصيدك<b id="score">0</b></div><div>رتبتك<b id="rank"></b></div><div>سلسلة الانتصارات<b id="streak"></b></div></div>
+<div class="row" id="levels"></div>
+<div class="pager"><button class="btn alt" id="prev">← السابق</button><button class="btn alt" id="nextp">التالي →</button></div><div class="random-row"><button class="btn alt" id="rand">🎲 لغز عشوائي</button></div>
+<div class="row" id="tabs"></div>
+<main class="sheet" id="sheet">
+<div class="bar"><span id="level"></span><span>⏱ <span id="time">00:00</span></span><span id="worth"></span></div>
+<h2 id="title"></h2><p id="story" style="text-align:center"></p>
+<div id="evbox"><h3>الأدلة</h3><div class="grid" id="clues"></div></div>
+<h3>المشتبه بهم</h3><p id="tip"></p><div class="grid" id="sus"></div>
+<h3>دفتر المحقق</h3><textarea id="note" placeholder="افترض أن أحدهم هو الجاني، ثم عدّ الصادقين"></textarea>
+<div class="acts"><button class="btn" id="judge">⚖️ أعلن الحكم</button><button class="btn alt" id="hint">💡 تلميح</button><button class="btn alt" id="share">📤 تحدَّ صديقك</button></div>
+<div id="out" aria-live="polite"></div>
+</main>
+<section class="board"><h2 class="gold">قاعة المتصدرين</h2><p>متصدرو AQX — أفضل المحققين على مستوى المنصة</p>
+<input id="name" maxlength="18" placeholder="اسم المحقق"> <button class="btn" id="join">ادخل باسمك</button>
+<div class="podium" id="podium"></div><ol id="list"></ol><h3 class="gold">أوسمتك</h3><div class="badges" id="badges"></div></section>
+</div>
+<button class="round" id="up" aria-label="اصعد للأعلى">⬆</button>
+<script>
+
+const C=[
+{i:'🖼️',n:'اللوحة المختفية',l:'مبتدئ',s:'اختفت لوحة ثمينة من قاعة مغلقة بين العاشرة والعاشرة والنصف، دون كسر أو إنذار. في المبنى ثلاثة فقط.',
+c:[['سجل الباب','لم يُفتح الباب من الخارج طوال نصف الساعة.'],['كوب القهوة','كوب دافئ عليه أثر أحمر شفاه. ليلى تقول إنها شربته قبل العاشرة.'],['صورة الممر','انعكاس لشخص ببدلة رسمية يحمل شيئًا مستطيلًا.'],['ملاحظة الحارس','سمع صوت زجاج ولم يغادر مكتبه.'],['قائمة النقل','في 10:05 أضيف صندوق فارغ للقائمة من حساب منسق المعرض.'],['أثر القاعدة','اللوحة رُفعت بحذر على يد من يعرف طريقة تثبيتها.']],
+p:[['👩🏻‍🎨','ليلى','مرممة اللوحات'],['👨🏻‍💼','آدم','منسق المعرض'],['💂','سامي','حارس القاعة']],a:1,k:4,w:'آدم أضاف صندوقًا فارغًا بعد بدء الواقعة ليخرج اللوحة ضمن عملية النقل. أثر أحمر الشفاه كان تمويهًا بريئًا.'},
+{i:'📜',n:'المخطوطة النادرة',l:'متوسط',s:'انقطعت الكهرباء تسع دقائق في مكتبة أثرية بلا نوافذ، وعند عودتها كانت المخطوطة قد اختفت.',
+c:[['لوحة الكهرباء','الفني كان عند اللوحة في القبو، وسجل الإصلاح يؤكد ذلك.'],['شهادة الباحث','قال: لم أتحرك، وظللت أقرأ الصفحة الأربعين طوال الانقطاع.'],['شهادة الأمينة','كانت في مكتبها تتحدث بالهاتف، وسجل المكالمة يطابق.'],['عربة الإرجاع','تحركت من جوار طاولة الباحث إلى الباب.'],['حقيبة الباحث','فُتشت ووُجدت فارغة.']],
+p:[['👩🏽‍💼','هدى','أمينة المكتبة'],['🧔🏻','مراد','الباحث'],['👨🏽‍🔧','كريم','فني الكهرباء']],a:1,k:1,w:'لا يمكن القراءة في ظلام تام. مراد كذب، وأخفى المخطوطة في عربة الإرجاع بدل حقيبته.'},
+{i:'📿',n:'عقد اللؤلؤ',l:'محترف',s:'في حفل ممطر على سطح قصر، اختفى عقد لؤلؤ من غرفة العرض في التاسعة والربع.',
+c:[['آخر صورة','العقد في مكانه الساعة 9:00.'],['أقوال المنظمة','قالت إنها وقفت في الشرفة المكشوفة من 9:05 حتى 9:30.'],['حالة الطقس','مطر غزير متواصل من 8:50 حتى 9:40.'],['صور الحفل','فستان المنظمة وشعرها جافان تمامًا في 9:32.'],['النادل','قفازه مبلل لأنه كان يحمل دلاء الثلج.'],['المصور','كاميرته تسجل صورًا متتالية من قاعة الطعام.']],
+p:[['📸','طارق','المصور'],['💃','نادين','منظمة الحفل'],['🤵','يوسف','النادل']],a:1,k:3,w:'من يقف تحت المطر ٢٥ دقيقة لا يبقى جافًا. نادين اختلقت مكانها لأنها كانت في غرفة العرض.'}];
+const $=id=>document.getElementById(id);
+const L=[['مبتدئ',3,100],['متوسط',4,200],['صعب',5,300],['خبير',6,400],['أسطوري',7,600],['قصصية',3,150]],PER=120;
+const AVATARS={ليلى:"👩🏻‍🎨",آدم:"🧑🏻‍💼",سامي:"💂",هدى:"👩🏻‍💼",مراد:"🧔🏻",كريم:"👨🏽‍🔧",نادين:"💃",طارق:"📸",يوسف:"🤵",سلمى:"👩🏻‍🔬",فارس:"🕵️‍♂️",جنى:"👩🏻‍⚖️",رامي:"🧑🏻‍💻",دينا:"👩🏻‍💼"};const avatarFor=name=>AVATARS[name]||"🕵️";
+const NAMES=['ليلى','آدم','سامي','هدى','مراد','كريم','نادين','طارق','يوسف','سلمى','فارس','جنى','رامي','دينا'];
+const ITEMS=['تاج الملكة','الماسة الزرقاء','خريطة الكنز','الساعة الذهبية','الختم الملكي','الكمان النادر','المفتاح الفضي','صندوق الزمرد','رسالة السفير','العملة الأثرية'],PLACES=['قصر المنيل','متحف المدينة','قطار الشرق','سفينة اللؤلؤ','مكتبة الأسرار','فندق النخيل','دار المزاد','قلعة الجبل'];
+let DB={who:'محقق',players:{},mute:false};
+try{Object.assign(DB,JSON.parse(localStorage.getItem('aqxMystery2')))}catch(e){}
+let S,lv=0,no=0,page=0,cur,pick,used,miss,t0,ac;
+const me=()=>{S=DB.players[DB.who]=DB.players[DB.who]||{score:0,done:[],streak:0,best:0,clean:0};DB.mute=!!DB.mute};me();
+const save=()=>{try{localStorage.setItem('aqxMystery2',JSON.stringify(DB))}catch(e){}};
+const API='https://vuszqzgldbsscuxdfhdz.supabase.co/functions/v1/aqx-mystery-api';
+let cloudPlayers=[];
+let playerId=localStorage.getItem('aqxMysteryPlayerId');
+if(!playerId){playerId=crypto.randomUUID();localStorage.setItem('aqxMysteryPlayerId',playerId)}
+async function mysteryApi(payload){try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,player_id:playerId})});return await r.json()}catch(e){return {ok:false,error:String(e)}}}
+async function syncMysteryProfile(){await mysteryApi({action:'profile',display_name:DB.who||'محقق'});refreshMysteryBoard()}
+async function syncMysteryProgress(solved){const result=await mysteryApi({action:'progress',level_no:lv,case_no:no,attempts:miss+1,hints_used:used,selected_index:pick,solved});if(solved&&result.ok&&result.solved)await refreshMysteryBoard();return result}
+function renderMysteryBoard(){const all=cloudPlayers,esc=t=>String(t||'محقق').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');$('podium').innerHTML=[1,0,2].map(i=>'<div class="step p'+(i+1)+'"><i>'+['👑','🥈','🥉'][i]+'</i>'+(all[i]?esc(all[i].display_name)+'<br>'+Number(all[i].score||0):'مكان شاغر')+'</div>').join('');$('list').innerHTML=all.slice(3,10).map((p,i)=>'<li><span>'+(i+4)+'. '+esc(p.display_name)+'</span><b>'+Number(p.score||0)+'</b></li>').join('')}
+async function refreshMysteryBoard(){const d=await mysteryApi({action:'leaderboard'});if(d.ok){cloudPlayers=Array.isArray(d.players)?d.players:[];renderMysteryBoard()}}
+
+function ctx(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();return ac}
+function tone(f,d=0){if(S.mute)return;try{const a=ctx(),o=a.createOscillator(),g=a.createGain(),t=a.currentTime+d;o.frequency.value=f;g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.4)}catch(e){}}
+function cloud(){if(S.mute)return;try{const a=ctx(),n=a.sampleRate*1.4,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n);const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime;s.buffer=b;f.type='lowpass';f.frequency.setValueAtTime(250,t);f.frequency.exponentialRampToValueAtTime(1800,t+.7);f.frequency.exponentialRampToValueAtTime(200,t+1.4);g.gain.value=.3;s.connect(f).connect(g).connect(a.destination);s.start()}catch(e){}}
+function rng(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296}}
+function val(s,g,T){const[k,a,b]=s;return k==0?g==a:k==1?g!=a:k==2?g==a||g==b:k==3?g!=a&&g!=b:k==4?!!T[a]:k==5?!T[a]:!!T[a]==(g==b)}
+function make(l,i){const R=rng(l*1000+i*7919+13),r=n=>R()*n|0,n=L[l][1],pool=[...NAMES],p=[];while(p.length<n)p.push(pool.splice(r(pool.length),1)[0]);
+for(;;){const k=1+r(n-1),st=p.map((_,me)=>{const t=r(l==0?4:l<3?6:7);let a=r(n),b=r(n);while(t>3&&t<6&&a==me||t==6&&a==me)a=r(n);while((t==2||t==3)&&b==a)b=r(n);return[t,a,b]});
+const sols=[];let truth;for(let g=0;g<n;g++)for(let m=0;m<1<<n;m++){const T=p.map((_,j)=>m>>j&1);if(T.reduce((x,y)=>x+y)==k&&st.every((s,j)=>val(s,g,T)==!!T[j])){if(!sols.includes(g))sols.push(g);truth=T}}
+if(sols.length!=1)continue;const g=sols[0],nm=(x,me)=>x==me?'أنا':p[x];
+const say=([t,a,b],me)=>t==0?(a==me?'أنا من فعلها.':`الجاني هو ${p[a]}.`):t==1?(a==me?'أنا بريء.':`${p[a]} لم يفعلها.`):t==2?`الجاني إما ${nm(a,me)} أو ${nm(b,me)}.`:t==3?`لا ${nm(a,me)} ولا ${nm(b,me)} فعلها.`:t==4?`كلام ${p[a]} صحيح.`:t==5?`${p[a]} يكذب.`:`صدق ${p[a]} مرهون تمامًا بأن يكون الجاني ${nm(b,me)}: إما الأمران معًا أو لا شيء منهما.`;
+return{n:`لغز ${String(i+1).padStart(3,"0")}: ${ITEMS[r(ITEMS.length)]}`,s:`اختفى الأثر من ${PLACES[r(PLACES.length)]}. الجاني واحد من ${n}، وعدد الصادقين بينهم بالضبط ${k}، والباقون يكذبون.`,p:p.map((x,j)=>[x,say(st[j],j)]),a:g,truth}}}
+const key=()=>lv+'-'+no,count=()=>lv==5?C.length:PER,solved=()=>S.done.includes(key());
+const worth=()=>Math.round(L[lv][2]*Math.max(.1,1-miss*.3-used*.3));
+const inLv=l=>S.done.filter(k=>k.startsWith(l+'-')).length;
+function stats(){const d=S.done.length;$('score').textContent=S.score;$('streak').textContent='🔥 '+S.streak;$('rank').textContent=['متدرب','محقق','مفتش','كبير المفتشين','أسطورة'][d<3?0:d<15?1:d<50?2:d<150?3:4];$('worth').textContent=solved()?'✅ محلولة':'قيمتها: '+worth();$('mute').textContent=DB.mute?'🔇':'🔊';
+$('levels').innerHTML=L.map((x,i)=>`<button class="tab${i==lv?' on':''}">${x[0]}<small>${inLv(i)} / ${i==5?C.length:PER}</small></button>`).join('');
+[...$('levels').children].forEach((b,i)=>b.onclick=()=>{lv=i;load(0);tone(660)});
+$('tabs').innerHTML='';for(let i=page*10;i<Math.min(count(),page*10+10);i++){const b=document.createElement('button');b.className='tab'+(i==no?' on':'')+(S.done.includes(lv+'-'+i)?' ok':'');b.textContent='لغز '+String(i+1).padStart(2,'0');b.onclick=()=>{load(i);tone(520)};$('tabs').append(b)}
+$('prev').disabled=page===0;$('nextp').disabled=(page+1)*10>=count();
+renderMysteryBoard();
+$('badges').innerHTML=[['🔍 أول قضية',d>0],['🔥 خمس متتالية',S.best>=5],['🎯 عشر بلا خطأ ولا تلميح',S.clean>=10],['🧠 قاهر الخبير',inLv(3)>=10],['🐉 صائد الأساطير',inLv(4)>=10],['💯 مئة قضية',d>=100]].map(x=>`<span class="${x[1]?'got':''}">${x[0]}</span>`).join('')}
+function load(i){no=i;page=i/10|0;pick=-1;used=miss=0;t0=Date.now();const story=lv==5;cur=story?C[i]:make(lv,i);
+$('level').textContent='المستوى: '+L[lv][0];$('title').textContent=cur.n;$('story').textContent=cur.s;$('out').innerHTML='';$('note').value='';$('evbox').hidden=!story;
+$('tip').textContent=story?'':'اضغط على علامة كل مشتبه لتسجّل ظنك: صادق أم كاذب.';
+$('clues').innerHTML=story?cur.c.map(x=>`<button class="clue"><b>🔐 ${x[0]}</b><p>${x[1]}</p></button>`).join(''):'';
+[...$('clues').children].forEach((b,j)=>b.onclick=()=>{b.classList.add('open');tone(520+j*60)});
+$('sus').innerHTML=cur.p.map(x=>story?`<div class="sus"><i>${x[0]}</i><b>${x[1]}</b><br>${x[2]}<br><button class="mark pk">أتهمه</button></div>`:`<div class="sus"><i>${avatarFor(x[0])}</i><b>${x[0]}</b><p>${x[1]}</p><button class="mark mk">❔ لم أحدد</button> <button class="mark pk">أتهمه</button></div>`).join('');
+[...$('sus').children].forEach((d,j)=>{d.querySelector('.pk').onclick=()=>{pick=j;[...$('sus').children].forEach((x,k)=>x.classList.toggle('on',j==k));tone(392)};const m=d.querySelector('.mk');if(m){let v=0;m.onclick=()=>{v=(v+1)%3;m.textContent=['❔ لم أحدد','✅ صادق','❌ كاذب'][v]}}});stats()}
+const go=()=>$('sheet').scrollIntoView({behavior:'smooth'});
+$('hint').onclick=()=>{if(used||solved())return;used=1;if(lv==5){const c=$('clues').children[cur.k];c.classList.add('open','hint')}else{const j=(cur.a+1)%cur.p.length;$('out').textContent=`تلميح: ${cur.p[j][0]} ${cur.truth[j]?'صادق':'كاذب'}.`}stats()};
+$('judge').onclick=()=>{const o=$('out');if(pick<0){o.textContent='اختر من تتهمه أولًا.';return}
+if(pick!=cur.a){if(!solved()){miss++;S.streak=0;S.clean=0;save();syncMysteryProgress(false)}tone(150);o.textContent='اتهام خاطئ. أعد عدّ الصادقين وحاول مرة أخرى.';stats();return}
+if(!solved()){S.score+=worth();S.done.push(key());S.streak++;S.best=Math.max(S.best,S.streak);S.clean=miss+used?0:S.clean+1;save();syncMysteryProgress(true)}
+o.innerHTML=`<div class="seal">تم الحل</div><p>${lv==5?cur.w:'الصادقون: '+cur.p.filter((_,j)=>cur.truth[j]).map(x=>x[0]).join('، ')}</p><button class="btn" id="nx">القضية التالية</button>`;
+$('nx').onclick=()=>{load((no+1)%count());go()};[523,659,784,1047].forEach((f,i)=>tone(f,i*.13));for(let i=0;i<40;i++){const x=document.createElement('span');x.className='spark';x.textContent=['✨','🏅','💎'][i%3];x.style.left=Math.random()*95+'%';x.style.animationDelay=Math.random()+'s';document.body.append(x);setTimeout(()=>x.remove(),4000)}stats()};
+const turn=d=>{page=Math.min(Math.ceil(count()/10)-1,Math.max(0,page+d));stats()};
+$('prev').onclick=()=>turn(-1);$('nextp').onclick=()=>turn(1);$('rand').onclick=()=>{load(Math.random()*count()|0);go()};
+$('join').onclick=()=>{const n=$('name').value.trim();if(!n||n=='__proto__')return;DB.who=n;me();save();syncMysteryProfile();load(no);tone(784)};
+$('share').onclick=async()=>{const text=`هل تحل «${cur.n}» (${L[lv][0]})؟ رصيدي ${S.score} في ملفات الغموض`,url=location.href;try{if(navigator.share)await navigator.share({text,url});else{await navigator.clipboard.writeText(text+' '+url);$('out').textContent='تم نسخ التحدي.'}}catch(e){}};
+$('start').onclick=()=>{tone(660);go()};
+$('mute').onclick=()=>{DB.mute=!DB.mute;save();stats()};
+$('back').onclick=()=>{if(history.length>1)history.back();else location.href=document.referrer||'https://alqurmanix.com'};
+let turns=0;$('up').onclick=()=>{$('up').style.transform=`rotate(${++turns*360}deg)`;cloud();scrollTo({top:0,behavior:'smooth'})};
+addEventListener('scroll',()=>$('up').classList.toggle('show',scrollY>300),{passive:true});
+setInterval(()=>{if(solved())return;const s=(Date.now()-t0)/1000|0;$('time').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
+load(0);syncMysteryProfile();
+</script>
+</body>
+</html>
