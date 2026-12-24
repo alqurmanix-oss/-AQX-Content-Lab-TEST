@@ -62,7 +62,7 @@ input{font:inherit;padding:10px 16px;border-radius:30px;border:2px solid #e2bd62
 <div class="acts"><button class="btn" id="judge">⚖️ أعلن الحكم</button><button class="btn alt" id="hint">💡 تلميح</button><button class="btn alt" id="share">📤 تحدَّ صديقك</button></div>
 <div id="out" aria-live="polite"></div>
 </main>
-<section class="board"><h2 class="gold">قاعة المتصدرين</h2><p>متصدرو هذا الجهاز</p>
+<section class="board"><h2 class="gold">قاعة المتصدرين</h2><p>متصدرو AQX — أفضل المحققين على مستوى المنصة</p>
 <input id="name" maxlength="18" placeholder="اسم المحقق"> <button class="btn" id="join">ادخل باسمك</button>
 <div class="podium" id="podium"></div><ol id="list"></ol><h3 class="gold">أوسمتك</h3><div class="badges" id="badges"></div></section>
 </div>
@@ -95,7 +95,8 @@ if(!playerId){playerId=crypto.randomUUID();localStorage.setItem('aqxMysteryPlaye
 async function mysteryApi(payload){try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,player_id:playerId})});return await r.json()}catch(e){return {ok:false,error:String(e)}}}
 async function syncMysteryProfile(){await mysteryApi({action:'profile',display_name:DB.who||'محقق'});refreshMysteryBoard()}
 async function syncMysteryProgress(solved){const result=await mysteryApi({action:'progress',level_no:lv,case_no:no,attempts:miss+1,hints_used:used,selected_index:pick,solved});if(solved&&result.ok&&result.solved)await refreshMysteryBoard();return result}
-async function refreshMysteryBoard(){const d=await mysteryApi({action:'leaderboard'});if(d.ok){cloudPlayers=d.players||[];const all=cloudPlayers;$('podium').innerHTML=[1,0,2].map(i=>'<div class="step p'+(i+1)+'"><i>'+['👑','🥈','🥉'][i]+'</i>'+(all[i]?String(all[i].display_name).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')+'<br>'+all[i].score:'مكان شاغر')+'</div>').join('');$('list').innerHTML=all.slice(3,10).map((p,i)=>'<li><span>'+(i+4)+'. '+String(p.display_name).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')+'</span><b>'+p.score+'</b></li>').join('')}}
+function renderMysteryBoard(){const all=cloudPlayers,esc=t=>String(t||'محقق').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');$('podium').innerHTML=[1,0,2].map(i=>'<div class="step p'+(i+1)+'"><i>'+['👑','🥈','🥉'][i]+'</i>'+(all[i]?esc(all[i].display_name)+'<br>'+Number(all[i].score||0):'مكان شاغر')+'</div>').join('');$('list').innerHTML=all.slice(3,10).map((p,i)=>'<li><span>'+(i+4)+'. '+esc(p.display_name)+'</span><b>'+Number(p.score||0)+'</b></li>').join('')}
+async function refreshMysteryBoard(){const d=await mysteryApi({action:'leaderboard'});if(d.ok){cloudPlayers=Array.isArray(d.players)?d.players:[];renderMysteryBoard()}}
 
 function ctx(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();return ac}
 function tone(f,d=0){if(S.mute)return;try{const a=ctx(),o=a.createOscillator(),g=a.createGain(),t=a.currentTime+d;o.frequency.value=f;g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.4)}catch(e){}}
@@ -115,9 +116,7 @@ function stats(){const d=S.done.length;$('score').textContent=S.score;$('streak'
 $('levels').innerHTML=L.map((x,i)=>`<button class="tab${i==lv?' on':''}">${x[0]}<small>${inLv(i)} / ${i==5?C.length:PER}</small></button>`).join('');
 [...$('levels').children].forEach((b,i)=>b.onclick=()=>{lv=i;load(0);tone(660)});
 $('tabs').innerHTML='';for(let i=page*10;i<Math.min(count(),page*10+10);i++){const b=document.createElement('button');b.className='tab'+(i==no?' on':'')+(S.done.includes(lv+'-'+i)?' ok':'');b.textContent='قضية '+(i+1);b.onclick=()=>{load(i);tone(520)};$('tabs').append(b)}
-const all=Object.entries(DB.players).sort((a,b)=>b[1].score-a[1].score),esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-$('podium').innerHTML=[1,0,2].map(i=>`<div class="step p${i+1}"><i>${['👑','🥈','🥉'][i]}</i>${all[i]?esc(all[i][0])+'<br>'+all[i][1].score:'مكان شاغر'}</div>`).join('');
-$('list').innerHTML=all.slice(3,10).map(([n,v],i)=>`<li><span>${i+4}. ${esc(n)}</span><b>${v.score}</b></li>`).join('');
+renderMysteryBoard();
 $('badges').innerHTML=[['🔍 أول قضية',d>0],['🔥 خمس متتالية',S.best>=5],['🎯 عشر بلا خطأ ولا تلميح',S.clean>=10],['🧠 قاهر الخبير',inLv(3)>=10],['🐉 صائد الأساطير',inLv(4)>=10],['💯 مئة قضية',d>=100]].map(x=>`<span class="${x[1]?'got':''}">${x[0]}</span>`).join('')}
 function load(i){no=i;page=i/10|0;pick=-1;used=miss=0;t0=Date.now();const story=lv==5;cur=story?C[i]:make(lv,i);
 $('level').textContent='المستوى: '+L[lv][0];$('title').textContent=cur.n;$('story').textContent=cur.s;$('out').innerHTML='';$('note').value='';$('evbox').hidden=!story;
