@@ -94,7 +94,7 @@ let playerId=localStorage.getItem('aqxMysteryPlayerId');
 if(!playerId){playerId=crypto.randomUUID();localStorage.setItem('aqxMysteryPlayerId',playerId)}
 async function mysteryApi(payload){try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,player_id:playerId})});return await r.json()}catch(e){return {ok:false,error:String(e)}}}
 async function syncMysteryProfile(){await mysteryApi({action:'profile',display_name:DB.who||'محقق'});refreshMysteryBoard()}
-async function syncMysteryProgress(solved){mysteryApi({action:'progress',level_no:lv,case_no:no,attempts:miss+1,hints_used:used,solved,points_awarded:solved?worth():0});if(solved)refreshMysteryBoard()}
+async function syncMysteryProgress(solved){const result=await mysteryApi({action:'progress',level_no:lv,case_no:no,attempts:miss+1,hints_used:used,selected_index:pick,solved});if(solved&&result.ok&&result.solved)await refreshMysteryBoard();return result}
 async function refreshMysteryBoard(){const d=await mysteryApi({action:'leaderboard'});if(d.ok){cloudPlayers=d.players||[];const all=cloudPlayers;$('podium').innerHTML=[1,0,2].map(i=>'<div class="step p'+(i+1)+'"><i>'+['👑','🥈','🥉'][i]+'</i>'+(all[i]?String(all[i].display_name).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')+'<br>'+all[i].score:'مكان شاغر')+'</div>').join('');$('list').innerHTML=all.slice(3,10).map((p,i)=>'<li><span>'+(i+4)+'. '+String(p.display_name).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')+'</span><b>'+p.score+'</b></li>').join('')}}
 
 function ctx(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();return ac}
