@@ -360,7 +360,7 @@ $('#sky').onpointerenter=()=>hold=true;$('#sky').onpointerleave=()=>hold=false;
 (function orbit(){if(!hold&&!matchMedia('(prefers-reduced-motion:reduce)').matches)ang+=.0035;const w=Math.max(70,$('#sky').clientWidth/2-92);moons.forEach((m,i)=>{const a=ang+i*(Math.PI*2/Math.max(1,moons.length)),z=Math.sin(a);m.style.transform=`translate(${Math.cos(a)*w}px,${z*142}px) scale(${.86+z*.18})`;m.style.zIndex=z>0?3:0; m.style.opacity=.72+((z+1)/2)*.28});requestAnimationFrame(orbit)})();
 setInterval(()=>{const n=new Date;$('#clock').textContent=n.toLocaleTimeString('en-GB');$('#date').textContent=n.toLocaleDateString('en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'})},1000);
 fetch('https://ipwho.is/').then(r=>r.json()).then(j=>{const c=j.country_code;if(!/^[A-Z]{2}$/.test(c))return;$('#country').innerHTML=`<img src="https://flagcdn.com/w80/${c.toLowerCase()}.png" alt="" width="60"><br>${esc(new Intl.DisplayNames('ar',{type:'region'}).of(c))}`}).catch(()=>$('#country').textContent='🌍 زائر من العالم');
-setTimeout(()=>{$('#popup').classList.add('open');setTimeout(()=>$('#popup').classList.remove('open'),15000)},6000);
+setTimeout(()=>{$('#popup').classList.add('open');setTimeout(()=>$('#popup').classList.remove('open'),10000)},6000);
 render();load().then(()=>{const id=location.hash.split('#q/')[1];if(id)show(id)});
 </script><style>
 .fx{position:fixed;z-index:25}#back{left:16px;bottom:92px;width:58px;height:58px;padding:12px;border-radius:12px 50% 50% 50%}
