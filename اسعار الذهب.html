@@ -84,7 +84,7 @@ select{width:100%;padding:13px;margin-top:10px;border-radius:30px;border:2px sol
     const response=await fetch(endpoint,{
       method:'POST',
       cache:'no-store',
-      headers:{'Content-Type':'application/json','apikey':apiKey},
+      headers:{'Content-Type':'application/json','apikey':apiKey,'Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF4eWNnZHRqemxlYmNjcnN3d3djIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0Mjk5NTMsImV4cCI6MjExMjAwNTk1M30.QqJBGaMtUGQp_BbDrOLSp2vdZAfPMOK3x79_H9KEt4Y'},
       body:'{}'
     });
     if(!response.ok) throw new Error('تعذر الاتصال بمصدر الأسعار');
