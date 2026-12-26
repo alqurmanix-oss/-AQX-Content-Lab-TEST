@@ -120,7 +120,6 @@ select{width:100%;padding:13px;margin-top:10px;border-radius:30px;border:2px sol
     const stampText=stamp&&!Number.isNaN(stamp.getTime())?stamp.toLocaleString('en-GB'):'غير محدد';
     const status=document.getElementById('status');
     const move=document.getElementById('move');
-    if(status) status.textContent='بيانات AQX من قاعدة متابعة الأسعار • تاريخ السجل: '+stampText;
     if(move){
       move.textContent=previousPrice>0
         ?(currentPrice>previousPrice?'▲ أعلى من القراءة السابقة':currentPrice<previousPrice?'▼ أقل من القراءة السابقة':'— دون تغير عن القراءة السابقة')
