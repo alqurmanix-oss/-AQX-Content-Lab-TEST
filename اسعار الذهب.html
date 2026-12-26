@@ -190,7 +190,7 @@ const msg=()=>a0_0x1f3f30(0x337,')S[V')+a0_0x1f3f30(0x503,')S[V')+a0_0x1f3f30(0x
     controller=new AbortController();
     try{
       var response=await fetch(api,{method:'POST',signal:controller.signal,headers:{
-        'apikey':publicKey,'Authorization':'Bearer '+publicKey,'Content-Type':'application/json',
+        'apikey':publicKey,'Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh6d2Jmbmt3dnhxZ3djdGxmeXZ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5MjQ5MjEsImV4cCI6MjExMDUwMDkyMX0.gVWz2uju6dhtj1QAFJQcr1Ak9GbWhj7tmGENjd0a8LE','Content-Type':'application/json',
         'Accept-Profile':'public','Content-Profile':'public'
       },body:JSON.stringify({p_query:query,p_limit:6})});
       if(!response.ok)throw new Error('search failed');
