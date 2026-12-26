@@ -102,8 +102,20 @@ select{width:100%;padding:13px;margin-top:10px;border-radius:30px;border:2px sol
     const previousPrice=Number(get('aqx_gold_db_last',0))||Number(live)||Number(last)||0;
     R=rates;
     live=currentPrice;
-    put('aqx_gold_db_last',currentPrice);
-    draw();
+    // Render the core prices directly first, so a secondary calculator error cannot hide market prices.
+    const currencyRate=Number(rates[C])>0?Number(rates[C]):1;
+    const formatPrice=value=>Number(value).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+    const mainPrice=document.getElementById('big');
+    if(mainPrice) mainPrice.textContent=formatPrice(currentPrice/31.1034768*21/24*currencyRate)+' '+C;
+    const board=document.getElementById('board');
+    if(board) board.innerHTML=[24,22,21,18,14].map(carat=>{
+      const value=currentPrice/31.1034768*carat/24*currencyRate;
+      return '<div class="mini"><span>عيار '+carat+'</span><strong>'+formatPrice(value)+' '+C+'</strong></div>';
+    }).join('');
+    try{put('aqx_gold_db_last',currentPrice);}catch(storageError){}
+    try{draw();}catch(renderError){
+      if(mainPrice) mainPrice.textContent=formatPrice(currentPrice/31.1034768*21/24*currencyRate)+' '+C;
+    }
     const stamp=gold.observed_at?new Date(gold.observed_at):null;
     const stampText=stamp&&!Number.isNaN(stamp.getTime())?stamp.toLocaleString('en-GB'):'غير محدد';
     const status=document.getElementById('status');
