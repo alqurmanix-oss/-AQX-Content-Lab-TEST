@@ -484,6 +484,14 @@ function renderEvents(){
    .map((x,i)=>{const left=Math.round((x.e-t)/DAY);return`<div class="tile ${i?'':'now'}"><b>${x.n}</b><div style="font-size:2rem;font-weight:800">${left||'اليوم'}</div><small>${left?'يوماً متبقياً':''}</small><small>${gs(x.e)}</small></div>`}).join('')+'<p style="grid-column:1/-1;text-align:center">المواعيد تقديرية حسب أم القرى، والمعتمد رؤية الهلال في بلدك.</p>';
 }
 
+
+/* تحديث عدّاد المناسبات بعد بداية كل يوم محلي؛ وعند حلول المناسبة يبدأ العد للدورة السنوية التالية */
+function scheduleEventRefresh(){
+  const current=new Date();
+  const nextMidnight=new Date(current.getFullYear(),current.getMonth(),current.getDate()+1,0,0,2);
+  setTimeout(()=>{renderEvents();scheduleEventRefresh()},Math.max(1000,nextMidnight.getTime()-current.getTime()));
+}
+
 /* ===== موسوعة الشهور ===== */
 let tab='g',mi=0;
 function renderMonths(){
@@ -557,7 +565,7 @@ addEventListener('resize',fitAds);fitAds();
   }catch(e){out.textContent='—'}
 })();
 
-fillMonths();setInputs(sel);convert();renderToday();renderCal();renderEvents();renderMonths();renderSaved();age();diff();added();
+fillMonths();setInputs(sel);convert();renderToday();renderCal();renderEvents();scheduleEventRefresh();renderMonths();renderSaved();age();diff();added();
 })();
 </script>
 </body>
