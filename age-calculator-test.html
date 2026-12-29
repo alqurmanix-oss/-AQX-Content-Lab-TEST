@@ -562,13 +562,27 @@ const egypt=tz==="Africa/Cairo";
 $("#zone").textContent="📍 "+(egypt?"مصر":country||tz)+" • "+zoneName;
 $("#year").textContent=new Date().getFullYear();
 
-/* ========== ضيوف الصرح ========== */
+/* ========== ضيوف الصرح: قراءة مباشرة من قاعدة AQX ========== */
 (async()=>{
-  const counted=session.get("counted");
-  try{const r=await fetch("https://abacus.jasoncameron.dev/"+(counted?"get/":"hit/")+COUNTER,{referrerPolicy:"no-referrer"});
-    if(!r.ok)throw 0;const{value}=await r.json();session.set("counted","1");
-    const t0=performance.now(),step=t=>{const p=Math.min((t-t0)/1500,1);$("#count").textContent=Math.round(value*p).toLocaleString("en-US");if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);
-  }catch{$("#count").textContent="✨"}
+  const countEl=$("#count");
+  const endpoint="https://xzwbfnkwvxqgwctlfyvw.supabase.co/functions/v1/aqx-calculator-visitors";
+  let lastValue=null;
+  async function refreshGuestsCount(){
+    try{
+      const response=await fetch(endpoint,{method:"GET",headers:{Accept:"application/json"},cache:"no-store"});
+      if(!response.ok)throw new Error("counter_read_failed");
+      const payload=await response.json();
+      const value=Math.max(0,Number(payload.total)||0);
+      if(value!==lastValue){
+        lastValue=value;
+        countEl.textContent=value.toLocaleString("en-US");
+      }
+    }catch(error){
+      console.error("AQX guests count:",error);
+    }
+  }
+  await refreshGuestsCount();
+  window.setInterval(refreshGuestsCount,2000);
 })();
 
 /* ========== حكمة اللحظة: سحب عشوائي من قاعدة اسأل العالم ========== */
