@@ -1,118 +1,558 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b3fb8">
-<title>AQX | محول التاريخ</title>
-<meta name="description" content="محول تاريخ AQX للتحويل بين التاريخ الميلادي والهجري بتقويم أم القرى.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- ========== السيو: استبدل USERNAME و REPO بعنوان موقعك ========== -->
+<title>محول التاريخ الهجري والميلادي والقبطي بدقة | مرصد الأزمنة</title>
+<meta name="description" content="محول التاريخ من هجري إلى ميلادي ومن ميلادي إلى هجري حسب تقويم أم القرى، مع التاريخ القبطي، حساب العمر، الفرق بين تاريخين، أوجه القمر، وعد تنازلي لرمضان والعيدين.">
+<meta name="keywords" content="محول التاريخ, تحويل التاريخ من هجري الى ميلادي, تحويل التاريخ من ميلادي الى هجري, التاريخ الهجري اليوم, حساب العمر بالهجري, التقويم القبطي, الشهور الهجرية, الشهور الميلادية, موعد رمضان">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="مرصد الأزمنة">
+<link rel="canonical" href="https://USERNAME.github.io/REPO/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="مرصد الأزمنة">
+<meta property="og:title" content="مرصد الأزمنة | محول التاريخ الهجري والميلادي والقبطي">
+<meta property="og:description" content="حوّل أي تاريخ، احسب عمرك، وتابع العد التنازلي لرمضان والأعياد.">
+<meta property="og:url" content="https://USERNAME.github.io/REPO/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="مرصد الأزمنة | محول التاريخ">
+<meta name="twitter:description" content="هجري، ميلادي، قبطي، حساب العمر وأوجه القمر.">
+
+<!-- لون المتصفح والرمز المفضل -->
+<meta name="theme-color" content="#0f6b5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مرصد الأزمنة">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f6b5c'/%3E%3Cpath d='M40 12a21 21 0 1 0 12 34A18 18 0 0 1 40 12z' fill='%23f4c95d'/%3E%3Ccircle cx='47' cy='22' r='4' fill='%23fff'/%3E%3C/svg%3E">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebApplication","name":"مرصد الأزمنة - محول التاريخ","url":"https://USERNAME.github.io/REPO/","applicationCategory":"UtilitiesApplication","operatingSystem":"All","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"كيف أحول التاريخ من هجري إلى ميلادي؟","acceptedAnswer":{"@type":"Answer","text":"اختر تبويب من هجري إلى ميلادي، ثم حدد اليوم والشهر والسنة وتظهر النتيجة فوراً."}},
+  {"@type":"Question","name":"على أي تقويم يعتمد التحويل؟","acceptedAnswer":{"@type":"Answer","text":"على تقويم أم القرى، وقد يختلف يوماً أو يومين عن رؤية الهلال في بلدك."}}
+ ]}
+]}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;800&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--blue:#0b3fb8;--navy:#071d50;--gold:#f2b51b;--ink:#10295e;--muted:#64769a;--paper:#fff;--line:#dce6f8}
-*{box-sizing:border-box}body{margin:0;font-family:Cairo,Tahoma,sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 10%,#fff8df 0,transparent 27%),linear-gradient(145deg,#e5efff,#f8faff 52%,#e8f0ff);min-height:100vh}
-.wrap{max-width:1050px;margin:auto;padding:28px 18px 55px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font:800 34px Poppins,sans-serif;letter-spacing:-1.5px;color:var(--blue);text-decoration:none}.brand span{color:var(--gold)}.brand small{display:block;font:800 11px Poppins,sans-serif;letter-spacing:3px;color:#6680b1;margin-top:-5px}.topnote{font-weight:800;color:#5470a5;font-size:13px;border:1px solid #d4e1fa;background:#ffffffa8;border-radius:30px;padding:8px 14px}
-.hero{text-align:center;padding:45px 10px 26px}.emblem{width:74px;height:74px;margin:auto auto 15px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(145deg,#fff0b7,#f3bb2c);box-shadow:0 12px 28px #c58c183d;font-size:37px;border:3px solid #fff}.hero h1{font-size:clamp(31px,5vw,48px);line-height:1.25;margin:0;font-weight:900;color:#092b75}.hero h1 span{color:#d79b0d}.hero p{font-size:17px;color:#61749a;font-weight:700;margin:12px 0 0}
-.panel{max-width:780px;margin:12px auto 0;background:#ffffffed;border:1px solid #d8e4fa;border-radius:28px;padding:25px;box-shadow:0 22px 65px #153b8420;position:relative;overflow:hidden}.panel:before{content:"";position:absolute;top:0;right:0;left:0;height:5px;background:linear-gradient(90deg,#0b3fb8,#69a9ff,#f2b51b)}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:6px;background:#edf3ff;border-radius:16px;margin-bottom:23px}.tab{border:0;border-radius:12px;padding:12px 8px;font:800 16px Cairo;cursor:pointer;color:#57709e;background:transparent;transition:.2s}.tab.active{background:linear-gradient(135deg,#1554c8,#082c83);color:white;box-shadow:0 6px 16px #0b3fb833}
-.label{display:block;font-weight:900;font-size:15px;margin:0 0 9px}.field{width:100%;border:1.5px solid #d4e0f5;background:#fbfdff;border-radius:14px;padding:14px 15px;font:700 17px Cairo;color:#10295e;outline:none;min-height:54px}.field:focus{border-color:#4386f4;box-shadow:0 0 0 4px #4386f41c}.date-input{direction:ltr;text-align:center;font-family:Poppins,Cairo,sans-serif}
-.hijri-fields{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:10px}.input-block{margin-bottom:18px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:21px}.primary,.secondary{border:0;border-radius:14px;padding:13px 22px;font:900 16px Cairo;cursor:pointer;transition:.2s}.primary{flex:1;background:linear-gradient(135deg,#1456c9,#082b80);color:white;box-shadow:0 8px 18px #0b3fb833}.secondary{background:#fff5d8;color:#8c6500;border:1px solid #f1d58b}.primary:hover,.secondary:hover{transform:translateY(-2px)}
-.result{margin-top:22px;padding:22px 18px;text-align:center;border-radius:20px;background:linear-gradient(145deg,#092a78,#0c48b6);color:white;display:none;position:relative;overflow:hidden}.result.show{display:block;animation:appear .3s ease}.result:after{content:"AQX";position:absolute;left:12px;bottom:-22px;font:800 74px Poppins;color:#ffffff0c;direction:ltr}.result .caption{font-size:13px;color:#c5d8ff;font-weight:800}.result-date{font-size:clamp(24px,5vw,34px);font-weight:900;margin:7px 0;line-height:1.45}.weekday{font-weight:700;color:#ffdc79}.result-tools{display:flex;justify-content:center;gap:9px;margin-top:14px}.result-tools button{border:1px solid #ffffff55;background:#ffffff18;color:white;border-radius:10px;padding:8px 15px;font:700 14px Cairo;cursor:pointer}
-.info{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px auto 0;max-width:780px}.info article{padding:15px 10px;text-align:center;background:#ffffffa8;border:1px solid #dce6f8;border-radius:16px}.info b{display:block;font-size:15px}.info span{display:block;color:#6c7fa3;font-size:12px;font-weight:700;margin-top:3px}
-.foot{text-align:center;margin-top:35px;color:#8292b0;font-size:12px;font-weight:700}.foot strong{color:#2857a6;letter-spacing:1px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,15px);background:#082b80;color:white;border-radius:30px;padding:10px 18px;font-weight:800;opacity:0;pointer-events:none;transition:.25s}.toast.on{opacity:1;transform:translate(-50%,0)}
-@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media(max-width:600px){.wrap{padding:17px 12px 38px}.hero{padding:34px 5px 22px}.panel{padding:19px 14px;border-radius:22px}.hijri-fields{gap:7px}.field{padding:12px 8px;font-size:15px}.info{gap:7px}.info article{padding:12px 5px}.topnote{font-size:11px}.brand{font-size:29px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{--bg:#fbf6ea;--ink:#173a35;--mut:#5d7771;--a:#0f6b5c;--a2:#1f4e8c;--gold:#c8962e;--card:rgba(255,255,255,.78);--line:rgba(200,150,46,.35)}
+body.t-rose{--bg:#fff3f1;--ink:#4a1f33;--mut:#86606f;--a:#9d2b57;--a2:#6a3d9a}
+body.t-sky{--bg:#eef7ff;--ink:#12304f;--mut:#56718e;--a:#1763a6;--a2:#0e8f8a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;overflow-x:hidden;transition:background .5s,color .5s}
+body::before{content:"";position:fixed;inset:-20%;z-index:-2;background:radial-gradient(circle at 15% 20%,rgba(244,201,93,.45),transparent 38%),radial-gradient(circle at 85% 25%,rgba(84,200,180,.32),transparent 40%),radial-gradient(circle at 50% 90%,rgba(130,150,240,.25),transparent 42%);animation:drift 18s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='%23b7861f'%3E%3Cpath d='M20 20h40v40H20zM40 12l28 28-28 28-28-28z'/%3E%3C/svg%3E")}
+@keyframes drift{to{transform:translate(4%,3%) scale(1.08)}}
+.wrap{width:min(1100px,100% - 24px);margin-inline:auto}
+header{text-align:center;padding:64px 0 20px}
+h1{font-family:'Reem Kufi',Cairo,sans-serif;font-size:clamp(2.4rem,9vw,4.8rem);line-height:1.35;background:linear-gradient(100deg,var(--a),var(--gold),var(--a2),var(--a));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s linear infinite}
+@keyframes shine{to{background-position:300%}}
+h2{font-family:'Reem Kufi',Cairo,sans-serif;font-size:clamp(1.5rem,5vw,2.1rem);color:var(--a);text-align:center;margin-bottom:14px}
+h2::after{content:"✦ ❖ ✦";display:block;font-size:.8rem;color:var(--gold);letter-spacing:8px}
+.sub{color:var(--mut);font-size:1.05rem}
+.clock{font-size:1.9rem;font-weight:800;color:var(--a2);direction:ltr}
+.card{background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:28px;padding:clamp(16px,4vw,30px);box-shadow:0 20px 50px -22px rgba(30,70,60,.35),inset 0 0 0 4px rgba(255,255,255,.5);margin-block:26px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.tile{border-radius:20px;padding:16px;text-align:center;background:linear-gradient(145deg,#fff,rgba(255,255,255,.55));border:1px solid var(--line);color:#173a35;font:inherit;transition:transform .3s,box-shadow .3s}
+button.tile{cursor:pointer}
+.tile:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 16px 30px -16px rgba(200,150,46,.75)}
+.tile b{display:block;font-family:Amiri,serif;font-size:1.5rem;color:#0f6b5c}
+.tile small{color:#5d7771;display:block}
+.now{outline:3px solid var(--gold)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-block:12px}
+.btn{font:600 .95rem Cairo,sans-serif;cursor:pointer;border:1px solid var(--line);background:#fff;color:#173a35;padding:9px 18px;border-radius:40px;transition:.25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.on,.btn.main{background:linear-gradient(120deg,var(--a),var(--a2));color:#fff;border-color:transparent}
+input,select{font:600 1rem Cairo,sans-serif;width:100%;min-width:0;padding:11px 12px;border-radius:14px;border:1px solid var(--line);background:#fff;color:#173a35}
+label{font-weight:600;font-size:.9rem;display:block}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.result{margin-top:18px;text-align:center;border-radius:22px;padding:22px 12px;color:#fff;background:linear-gradient(135deg,var(--a),var(--a2));box-shadow:inset 0 0 0 2px #f4c95d,inset 0 0 0 7px rgba(255,255,255,.12)}
+.result .big{font-family:Amiri,serif;font-size:clamp(1.8rem,7vw,3rem);font-weight:700;line-height:1.5}
+.pop-in{animation:pop .5s ease}
+@keyframes pop{from{transform:scale(.93);opacity:.3}}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal i{font-style:normal;font-weight:800;font-size:.7rem;color:var(--a)}
+.cal button{border:1px solid var(--line);background:#fff;color:#173a35;border-radius:10px;padding:4px 0;cursor:pointer;font:800 1rem Cairo,sans-serif;line-height:1.3}
+.cal button small{display:block;font-size:.68rem;color:#c0861d}
+.cal button.now{background:#fdebb8}
+.moon{display:block;margin:auto;filter:drop-shadow(0 0 14px rgba(200,150,46,.55))}
+.split{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.split{grid-template-columns:minmax(0,1fr) 200px}}
+details{background:#fff;color:#173a35;border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:800}
+footer{text-align:center;padding:30px 0 110px;color:var(--mut)}
+.visitors{display:inline-block;padding:14px 34px;border-radius:50px;background:linear-gradient(120deg,#fff4d0,#fff);color:#6d4b08;border:2px solid var(--gold);font-weight:800}
+.visitors output{display:block;font-size:2rem}
+/* الإعلانات */
+.ad{margin:22px auto;text-align:center;max-width:100%}
+.ad>span.tag{font-size:.7rem;color:var(--mut)}
+.ad-box{position:relative;direction:ltr;overflow:hidden;width:100%}
+.ad-inner{position:absolute;top:0;left:50%;transform-origin:top center;transform:translateX(-50%)}
+.native{overflow:hidden;max-width:100%}
+.native *{max-width:100%}
+/* النافذة المنبثقة الإعلانية */
+#gate{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:rgba(251,240,210,.93);padding:8px;overflow:auto}
+#gate .box{width:min(360px,100%);background:#fff;color:#173a35;border:2px solid #c8962e;border-radius:26px;padding:16px 8px;text-align:center;box-shadow:0 30px 70px -20px rgba(90,60,0,.5);margin:auto}
+.bar{height:12px;border-radius:20px;background:#f1e6c8;overflow:hidden;margin:12px 10px 0}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#0f6b5c,#f4c95d,#1f4e8c);transform-origin:right;animation:fill 10s linear forwards}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+body.locked{overflow:hidden}
+/* نافذة تفاصيل الشهر */
+dialog{margin:auto;width:min(480px,94%);border:2px solid var(--gold);border-radius:26px;padding:24px;background:#fffdf6;color:#173a35;text-align:center}
+dialog::backdrop{background:rgba(20,80,70,.45);backdrop-filter:blur(5px)}
+/* الأزرار العائمة */
+.float{position:fixed;z-index:500;bottom:calc(18px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;border:3px solid #f4c95d;background:linear-gradient(140deg,var(--a),var(--a2));color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(0,60,50,.6)}
+#up{right:16px;opacity:0;pointer-events:none;transform:translateY(30px);transition:.4s}
+#up.show{opacity:1;pointer-events:auto;transform:none;animation:float 2.6s ease-in-out infinite}
+#up.flip svg{animation:flip .9s ease}
+@keyframes float{50%{translate:0 -7px}}
+@keyframes flip{to{transform:rotateX(720deg) rotateZ(360deg)}}
+#back{left:16px}
+#back[hidden]{display:none}
+.puff{position:fixed;z-index:499;pointer-events:none;animation:puff 1.3s ease-out forwards}
+@keyframes puff{to{transform:translate(var(--x),var(--y)) scale(1.9) rotate(var(--r));opacity:0}}
+#toast{position:fixed;z-index:900;bottom:92px;left:50%;translate:-50%;background:#fff;color:#173a35;border:2px solid var(--gold);border-radius:30px;padding:8px 20px;font-weight:800;width:max-content;max-width:90%;text-align:center}
+#toast:empty{display:none}
+@media(prefers-reduced-motion:reduce){body::before,h1,#up.show,.puff,.pop-in{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header class="top"><a class="brand" href="#" aria-label="AQX">AQ<span>X</span><small>TOOLS & UTILITIES</small></a><div class="topnote">✦ أدوات AQX الذكية</div></header>
-<section class="hero"><div class="emblem">📅</div><h1>محول <span>التاريخ</span></h1><p>حوّل بين التقويم الميلادي والهجري بسهولة ووضوح</p></section>
-<main class="panel">
-<div class="tabs" role="tablist" aria-label="نوع التحويل">
-<button class="tab active" id="toHijri" type="button" role="tab" aria-selected="true">ميلادي ← هجري</button>
-<button class="tab" id="toGregorian" type="button" role="tab" aria-selected="false">هجري ← ميلادي</button>
-</div>
-<section id="gregorianInput">
-<div class="input-block"><label class="label" for="gregDate">اختر التاريخ الميلادي</label><input class="field date-input" id="gregDate" type="date"></div>
-</section>
-<section id="hijriInput" hidden>
-<div class="input-block"><span class="label">أدخل التاريخ الهجري</span><div class="hijri-fields">
-<div><label class="label" for="hDay">اليوم</label><input class="field" id="hDay" type="number" min="1" max="30" value="1" inputmode="numeric"></div>
-<div><label class="label" for="hMonth">الشهر</label><select class="field" id="hMonth"></select></div>
-<div><label class="label" for="hYear">السنة</label><input class="field" id="hYear" type="number" min="1" max="3000" inputmode="numeric"></div>
-</div></div>
-</section>
-<div class="actions"><button class="primary" id="convert" type="button">تحويل التاريخ ↔</button><button class="secondary" id="today" type="button">تاريخ اليوم</button></div>
-<section class="result" id="result" aria-live="polite">
-<div class="caption" id="resultCaption">التاريخ المقابل</div><div class="result-date" id="resultDate">—</div><div class="weekday" id="resultWeekday"></div>
-<div class="result-tools"><button type="button" id="copy">نسخ التاريخ</button></div>
-</section>
-</main>
-<section class="info" aria-label="معلومات المحول"><article><b>🌙 تقويم أم القرى</b><span>للتاريخ الهجري</span></article><article><b>⚡ تحويل فوري</b><span>دون تسجيل أو بيانات شخصية</span></article><article><b>📱 متوافق</b><span>مع الهاتف والكمبيوتر</span></article></section>
-<footer class="foot">صُنع بعناية من <strong>AQX</strong> · أدوات تساعدك كل يوم</footer>
-</div>
-<div class="toast" id="toast" role="status">تم النسخ</div>
+
+<!-- ========== النافذة المنبثقة (10 ثواني) ========== -->
+<div id="gate" role="dialog" aria-modal="true" aria-label="إعلان">
+  <div class="box">
+    <b>✨ لحظات ويُفتح لك المرصد ✨</b><br><small>إعلان</small>
+    <div class="ad-box" data-w="300" data-h="250"><div class="ad-inner">
 <script>
-(()=>{'use strict';
-const $=id=>document.getElementById(id);
-const months=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
-const hijriFmt=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'});
-const arHijriFmt=new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
-const weekdayFmt=new Intl.DateTimeFormat('ar-EG',{weekday:'long',timeZone:'UTC'});
-let mode='hijri',lastCopy='';
-months.forEach((m,i)=>{const o=document.createElement('option');o.value=String(i+1);o.textContent=m;$('hMonth').appendChild(o)});
-function utcDate(y,m,d){return new Date(Date.UTC(y,m-1,d,12))}
-function parts(date){const p={};hijriFmt.formatToParts(date).forEach(x=>{if(x.type!=='literal')p[x.type]=Number(x.value)});return {y:p.year,m:p.month,d:p.day}}
-function compare(a,b){return a.y-b.y||a.m-b.m||a.d-b.d}
-function hijriToGregorian(y,m,d){
- if(!Number.isInteger(y)||!Number.isInteger(m)||!Number.isInteger(d)||y<1||y>3000||m<1||m>12||d<1||d>30)throw Error('تحقق من اليوم والشهر والسنة.');
- const target={y,m,d};let lo=utcDate(Math.floor((y-1)*0.970224)+621,m,d).getTime()-370*86400000;let hi=lo+1100*86400000;
- while(lo<=hi){const mid=Math.floor((lo+hi)/2/86400000)*86400000+43200000;const p=parts(new Date(mid));const c=compare(p,target);if(c===0)return new Date(mid);if(c<0)lo=mid+86400000;else hi=mid-86400000}
- throw Error('هذا التاريخ خارج نطاق تقويم أم القرى المتاح في هذا المتصفح.');
+  atOptions = {
+    'key' : 'f58a7c9dcb0bff77ad7aa431c5fadd9c',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script>
+/* العداد يبدأ قبل تحميل الإعلان حتى لا تعلق النافذة لو تأخر */
+document.body.classList.add('locked');
+setTimeout(function(){document.getElementById('gate').remove();document.body.classList.remove('locked')},10000);
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/f58a7c9dcb0bff77ad7aa431c5fadd9c"></script>
+    </div></div>
+    <div class="bar"><i></i></div>
+  </div>
+</div>
+
+<header class="wrap">
+  <h1>مرصد الأزمنة</h1>
+  <p class="sub">محول التاريخ الهجري والميلادي والقبطي… وكل ما يخص الأيام والشهور</p>
+  <div class="clock" id="clock"></div>
+  <div class="btns">
+    <button class="btn" data-go="conv">🔄 المحول</button>
+    <button class="btn" data-go="calsec">🗓 التقويم</button>
+    <button class="btn" data-go="tools">🎂 الأدوات</button>
+    <button class="btn" data-go="months">📜 الشهور</button>
+    <button class="btn" data-go="events">🌙 المناسبات</button>
+  </div>
+  <div class="btns">
+    <button class="btn" id="theme">🎨 غيّر الألوان</button>
+    <button class="btn" id="mute">🔊 الصوت</button>
+    <button class="btn" id="bm">⭐ أضف للمفضلة</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div class="ad"><span class="tag">إعلان</span><div class="ad-box" data-w="320" data-h="50"><div class="ad-inner">
+<script>
+  atOptions = {
+    'key' : '51f39a4b614c33c1a21619b38ef8ba39',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/51f39a4b614c33c1a21619b38ef8ba39"></script>
+</div></div></div>
+
+<section class="card"><h2>تاريخ اليوم</h2><div class="grid" id="today"></div></section>
+
+<section class="card" id="conv">
+  <h2>المحول الملكي</h2>
+  <div class="btns">
+    <button class="btn on" data-mode="g">من ميلادي</button>
+    <button class="btn" data-mode="h">من هجري</button>
+  </div>
+  <div class="grid">
+    <label>اليوم<select id="d"></select></label>
+    <label>الشهر<select id="m"></select></label>
+    <label>السنة<input id="y" type="number" inputmode="numeric"></label>
+    <label>ضبط رؤية الهلال<select id="adj"><option value="-2">−2 يوم</option><option value="-1">−1 يوم</option><option value="0" selected>أم القرى (بدون تعديل)</option><option value="1">+1 يوم</option><option value="2">+2 يوم</option></select></label>
+  </div>
+  <div class="result" id="res" aria-live="polite"></div>
+  <div class="btns">
+    <button class="btn" id="copy">📋 نسخ</button>
+    <button class="btn" id="share">📤 مشاركة</button>
+    <button class="btn" id="save">💾 احفظ التاريخ</button>
+    <button class="btn main" id="cert">🏅 حمّل بطاقة التاريخ</button>
+  </div>
+  <div id="saved" class="btns"></div>
+</section>
+
+<div class="ad"><span class="tag">إعلان</span><div class="ad-box" data-w="728" data-h="90"><div class="ad-inner">
+<script>
+  atOptions = {
+    'key' : '4b94ed9298409bfa9383bebca8d4fd3f',
+    'format' : 'iframe',
+    'height' : 90,
+    'width' : 728,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/4b94ed9298409bfa9383bebca8d4fd3f"></script>
+</div></div></div>
+
+<div class="split">
+  <section class="card" id="calsec">
+    <h2>التقويم المزدوج</h2>
+    <div class="btns"><button class="btn" id="prev">→ السابق</button><b id="caltitle"></b><button class="btn" id="next">التالي ←</button></div>
+    <div class="cal" id="cal"></div>
+    <p class="sub" style="text-align:center">اضغط على أي يوم ليظهر في المحول</p>
+  </section>
+  <aside>
+    <div class="ad"><span class="tag">إعلان</span><div class="ad-box" data-w="160" data-h="300"><div class="ad-inner">
+<script>
+  atOptions = {
+    'key' : 'e01e1661561306b6deed3b71203f7f43',
+    'format' : 'iframe',
+    'height' : 300,
+    'width' : 160,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/e01e1661561306b6deed3b71203f7f43"></script>
+    </div></div></div>
+  </aside>
+</div>
+
+<section class="card" id="moonsec"><h2>القمر في التاريخ المختار</h2><div id="moon" style="text-align:center"></div></section>
+
+<section class="card" id="tools">
+  <h2>حاسبة العمر</h2>
+  <label>تاريخ ميلادك (ميلادي)<input type="date" id="birth" min="1900-01-01"></label>
+  <div class="grid" id="ageout" style="margin-top:14px"></div>
+</section>
+
+<section class="card">
+  <h2>بين تاريخين</h2>
+  <div class="grid"><label>من<input type="date" id="from"></label><label>إلى<input type="date" id="to"></label></div>
+  <div class="result" id="diff"></div>
+</section>
+
+<section class="card">
+  <h2>آلة الزمن: أضف أو اطرح أياماً</h2>
+  <div class="grid"><label>ابدأ من<input type="date" id="base"></label><label>عدد الأيام (بالسالب للطرح)<input type="number" id="ndays" value="40"></label></div>
+  <div class="result" id="added"></div>
+</section>
+
+<div class="ad"><span class="tag">إعلان</span><div class="ad-box" data-w="468" data-h="60"><div class="ad-inner">
+<script>
+  atOptions = {
+    'key' : '2d53225fd23cc7e57b212adc661d0dee',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/2d53225fd23cc7e57b212adc661d0dee"></script>
+</div></div></div>
+
+<section class="card" id="events"><h2>العد التنازلي للمناسبات</h2><div class="grid" id="ev"></div></section>
+
+<section class="card" id="months">
+  <h2>موسوعة الشهور</h2>
+  <div class="btns">
+    <button class="btn on" data-tab="g">الميلادية</button>
+    <button class="btn" data-tab="h">الهجرية</button>
+    <button class="btn" data-tab="c">القبطية</button>
+    <button class="btn" data-tab="l">أوجه القمر</button>
+  </div>
+  <div class="grid" id="mgrid"></div>
+</section>
+
+<div class="ad native"><span class="tag">إعلان</span>
+<script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/4445047bd1cf7a7699c94fa287776ca9"></script>
+<div id="container-4445047bd1cf7a7699c94fa287776ca9"></div>
+</div>
+
+<section class="card">
+  <h2>أسئلة شائعة</h2>
+  <details><summary>كيف أحول التاريخ من هجري إلى ميلادي؟</summary><p>اختر «من هجري» ثم حدد اليوم والشهر والسنة، وتظهر النتيجة فوراً.</p></details>
+  <details><summary>على أي تقويم يعتمد التحويل؟</summary><p>على تقويم أم القرى، وقد يختلف يوماً أو يومين عن رؤية الهلال في بلدك. استخدم «ضبط رؤية الهلال».</p></details>
+  <details><summary>لماذا السنة الهجرية أقصر؟</summary><p>لأنها قمرية: ١٢ شهراً قمرياً تساوي نحو ٣٥٤ يوماً، أي أقل من السنة الشمسية بحوالي ١١ يوماً.</p></details>
+  <details><summary>ما فائدة التقويم القبطي؟</summary><p>تقويم شمسي مصري الأصل، ما زال الفلاح المصري يعرف به مواسم الزراعة والطقس.</p></details>
+</section>
+
+<div class="ad"><span class="tag">إعلان</span><div class="ad-box" data-w="320" data-h="50"><div class="ad-inner">
+<script>
+  atOptions = {
+    'key' : '51f39a4b614c33c1a21619b38ef8ba39',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/51f39a4b614c33c1a21619b38ef8ba39"></script>
+</div></div></div>
+</main>
+
+<footer class="wrap">
+  <div class="visitors">👑 ديوان الزوّار الكرام<output id="visits">…</output></div>
+  <p>مرصد الأزمنة © <span id="yr"></span></p>
+</footer>
+
+<dialog id="dlg"><div id="dlgbody"></div><div class="btns"><button class="btn" id="mprev">→ السابق</button><button class="btn main" id="mclose">تم</button><button class="btn" id="mnext">التالي ←</button></div></dialog>
+
+<button class="float" id="back" hidden aria-label="رجوع للصفحة السابقة" title="رجوع"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<button class="float" id="up" aria-label="الصعود لأعلى"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14V3M7 8l5-5 5 5"/><path d="M7 21a3.5 3.5 0 0 1-.4-6.9A5.5 5.5 0 0 1 9 14m6 0a4 4 0 0 1 3 7H7"/></svg></button>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id), DAY=864e5;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ===== بيانات الشهور ===== */
+const G=[['يناير','31 يوماً','من الإله الروماني يانوس حارس البدايات. يُعرف في الشام بكانون الثاني.'],['فبراير','28 أو 29 يوماً','من «فبروا» أي طقوس التطهير الرومانية. يزيد يوماً في السنة الكبيسة.'],['مارس','31 يوماً','من الإله مارس. فيه الاعتدال الربيعي.'],['أبريل','30 يوماً','يُرجَّح أنه من تفتّح الزهور.'],['مايو','31 يوماً','من الإلهة مايا، رمز النماء.'],['يونيو','30 يوماً','من الإلهة جونو. فيه الانقلاب الصيفي.'],['يوليو','31 يوماً','سُمي تكريماً ليوليوس قيصر.'],['أغسطس','31 يوماً','سُمي تكريماً للإمبراطور أغسطس.'],['سبتمبر','30 يوماً','معناه «السابع» في التقويم الروماني القديم. فيه الاعتدال الخريفي.'],['أكتوبر','31 يوماً','معناه «الثامن» قديماً.'],['نوفمبر','30 يوماً','معناه «التاسع» قديماً.'],['ديسمبر','31 يوماً','معناه «العاشر» قديماً. فيه الانقلاب الشتوي.']];
+const H=[['محرم','من الأشهر الحرم','أول السنة الهجرية، وفيه يوم عاشوراء (10 محرم).'],['صفر','الشهر الثاني','قيل سُمي لخلوّ الديار من أهلها وقت خروجهم.'],['ربيع الأول','الشهر الثالث','فيه الهجرة النبوية، ويُحتفى فيه بالمولد النبوي.'],['ربيع الآخر','الشهر الرابع','تسميته مرتبطة بموسم الربيع وقت وضعها.'],['جمادى الأولى','الشهر الخامس','قيل من جمود الماء في البرد.'],['جمادى الآخرة','الشهر السادس','تمام موسم الجمود بحسب التسمية القديمة.'],['رجب','من الأشهر الحرم','من الترجيب أي التعظيم.'],['شعبان','الشهر الثامن','قيل من تشعّب القبائل. يسبق رمضان.'],['رمضان','شهر الصيام','نزل فيه القرآن، وفيه ليلة القدر.'],['شوال','الشهر العاشر','أوله عيد الفطر.'],['ذو القعدة','من الأشهر الحرم','سُمي لقعود العرب عن القتال.'],['ذو الحجة','من الأشهر الحرم','شهر الحج: عرفة 9 وعيد الأضحى 10.']];
+const C=[['توت','11 سبتمبر','رأس السنة المصرية، وموسم البلح.'],['بابه','11 أكتوبر','موسم زراعة المحاصيل الشتوية.'],['هاتور','10 نوفمبر','شهر زراعة القمح.'],['كيهك','10 ديسمبر','أقصر نهار وأطول ليل.'],['طوبة','9 يناير','أشد أيام البرد.'],['أمشير','8 فبراير','شهر الرياح المتقلبة.'],['برمهات','10 مارس','بداية الدفء وحصاد بعض المحاصيل.'],['برمودة','9 أبريل','موسم حصاد القمح.'],['بشنس','9 مايو','اشتداد الحرارة.'],['بؤونة','8 يونيو','شدة الحر وجفاف الأرض.'],['أبيب','8 يوليو','موسم العنب.'],['مسرى','7 أغسطس','ذروة فيضان النيل قديماً.'],['النسيء','6 سبتمبر','الشهر الصغير: 5 أيام أو 6 في الكبيسة.']].map(x=>[x[0],'يبدأ حوالي '+x[1],x[2]]);
+const L=[['المحاق','اليوم 29 – 1','القمر بين الأرض والشمس فلا يُرى.'],['الهلال المتزايد','اليوم 2 – 6','خيط مضيء يظهر بعد الغروب.'],['التربيع الأول','اليوم 7 – 8','نصف القرص مضيء.'],['الأحدب المتزايد','اليوم 9 – 13','أكثر من نصف القرص.'],['البدر','اليوم 14 – 16','قرص كامل، وفيه الأيام البيض 13 و14 و15.'],['الأحدب المتناقص','اليوم 17 – 21','يبدأ النور في النقصان.'],['التربيع الثاني','اليوم 22 – 23','النصف الآخر مضيء.'],['الهلال المتناقص','اليوم 24 – 28','العرجون القديم قبل الفجر.']];
+const SETS={g:G,h:H,c:C,l:L};
+
+/* ===== التحويل ===== */
+const fmt=cal=>new Intl.DateTimeFormat('en-US-u-ca-'+cal+'-nu-latn',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'});
+const FH=fmt('islamic-umalqura'), FC=fmt('coptic');
+function parts(f,t){const o={};f.formatToParts(new Date(t)).forEach(p=>{if(['day','month','year','relatedYear'].includes(p.type))o[p.type]=parseInt(p.value,10)});return{y:o.year??o.relatedYear,m:o.month,d:o.day}}
+let adj=store.get('adj',0);
+const hijri=t=>parts(FH,t+adj*DAY), coptic=t=>parts(FC,t);
+function fromHijri(y,m,d){
+  const est=Date.UTC(622,6,19,12)+Math.floor((y-1)*354.367+(m-1)*29.5306+d-1)*DAY;
+  const base=Math.floor(est/DAY)*DAY+DAY/2;
+  for(let i=0;i<=45;i++)for(const s of [i,-i]){const t=base+s*DAY,p=parts(FH,t);if(p.y===y&&p.m===m&&p.d===d)return t-adj*DAY}
+  return null;
 }
-function showResult(date,caption,formatted){
- $('resultCaption').textContent=caption;$('resultDate').textContent=formatted;$('resultWeekday').textContent=weekdayFmt.format(date);$('result').classList.add('show');lastCopy=formatted;
+const utc=(y,m,d)=>{const x=new Date(Date.UTC(2000,0,1,12));x.setUTCFullYear(y,m-1,d);return x.getTime()};
+const now=()=>{const n=new Date();return utc(n.getFullYear(),n.getMonth()+1,n.getDate())};
+const iso=t=>new Date(t).toISOString().slice(0,10);
+const fromIso=s=>{if(!s)return null;const[a,b,c]=s.split('-').map(Number);return utc(a,b,c)};
+const weekday=t=>new Intl.DateTimeFormat('ar-EG',{weekday:'long',timeZone:'UTC'}).format(t);
+const gs=t=>{const x=new Date(t);return `${x.getUTCDate()} ${G[x.getUTCMonth()][0]} ${x.getUTCFullYear()} م`};
+const hs=t=>{const p=hijri(t);return `${p.d} ${H[p.m-1][0]} ${p.y} هـ`};
+const cs=t=>{const p=coptic(t);return `${p.d} ${C[p.m-1][0]} ${p.y} ق`};
+const MIN=utc(1900,1,1), MAX=utc(2076,11,1);
+const inRange=t=>t!==null&&t>=MIN&&t<=MAX;
+
+/* ===== القمر ===== */
+const moonAge=t=>{const c=29.530588853;return(((t/DAY+2440587.5-2451550.1)%c)+c)%c};
+function moonInfo(t){
+  const a=moonAge(t),f=a/29.530588853,ill=Math.round((1-Math.cos(2*Math.PI*f))/2*100);
+  const idx=Math.round(f*8)%8;
+  const k=Math.cos(2*Math.PI*f),rx=Math.abs(k)*48,wax=f<.5;
+  const path=`M50 2A48 48 0 0 ${wax?1:0} 50 98A${rx} 48 0 0 ${(k>0)===wax?0:1} 50 2`;
+  return{a,ill,name:L[idx][0],svg:`<svg class="moon" width="130" height="130" viewBox="0 0 100 100" role="img" aria-label="${L[idx][0]}"><circle cx="50" cy="50" r="48" fill="#8d9bb8"/><path d="${path}" fill="#ffe6a3"/></svg>`};
 }
+
+/* ===== المحول ===== */
+let mode='g', sel=now(), lastText='';
+const d=$('d'),m=$('m'),y=$('y');
+for(let i=1;i<=31;i++)d.add(new Option(i,i));
+function fillMonths(){m.length=0;(mode==='g'?G:H).forEach((x,i)=>m.add(new Option(`${i+1} - ${x[0]}`,i+1)));y.min=mode==='g'?1900:1318;y.max=mode==='g'?2076:1500}
+function setInputs(t){const p=mode==='g'?{y:new Date(t).getUTCFullYear(),m:new Date(t).getUTCMonth()+1,d:new Date(t).getUTCDate()}:hijri(t);y.value=p.y;m.value=p.m;d.value=p.d}
 function convert(){
- try{
-  if(mode==='hijri'){
-   const v=$('gregDate').value;if(!v)throw Error('اختر التاريخ الميلادي أولاً.');
-   const [y,m,d]=v.split('-').map(Number),date=utcDate(y,m,d);
-   const p=parts(date);if(!p.y)throw Error('تعذر قراءة التاريخ في هذا المتصفح.');
-   const formatted=arHijriFmt.format(date);
-   showResult(date,'التاريخ الهجري المقابل · أم القرى',formatted+' هـ');
-  }else{
-   const y=Number($('hYear').value),m=Number($('hMonth').value),d=Number($('hDay').value);
-   const date=hijriToGregorian(y,m,d);
-   const formatted=new Intl.DateTimeFormat('ar-EG-u-ca-gregory',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(date);
-   showResult(date,'التاريخ الميلادي المقابل',formatted+' م');
-  }
- }catch(e){alert(e.message||'تعذر تحويل التاريخ.');}
+  const a=+y.value,b=+m.value,c=+d.value;let t=null;
+  if(a){ if(mode==='g'){t=utc(a,b,c);const x=new Date(t);if(x.getUTCDate()!==c)t=null}else if(a>=1300&&a<=1500)t=fromHijri(a,b,c) }
+  const r=$('res');
+  if(!inRange(t)){r.innerHTML='<div>⚠️ تاريخ غير موجود أو خارج النطاق (1900 – 2076 م). بعض الشهور الهجرية 29 يوماً فقط.</div>';lastText='';return}
+  sel=t;
+  const main=mode==='g'?hs(t):gs(t);
+  lastText=`${weekday(t)}\n${gs(t)}\n${hs(t)}\n${cs(t)}`;
+  r.innerHTML=`<div>${weekday(t)}</div><div class="big">${main}</div><div>${gs(t)} • ${hs(t)}</div><div>القبطي: ${cs(t)}</div>`;
+  r.classList.remove('pop-in');void r.offsetWidth;r.classList.add('pop-in');
+  const mi=moonInfo(t);
+  $('moon').innerHTML=`${mi.svg}<h3>${mi.name}</h3><p>الإضاءة التقريبية ${mi.ill}% • عمر القمر ${mi.a.toFixed(1)} يوم</p>`;
 }
-function setMode(next){
- mode=next;const isH=mode==='hijri';
- $('toHijri').classList.toggle('active',isH);$('toGregorian').classList.toggle('active',!isH);
- $('toHijri').setAttribute('aria-selected',String(isH));$('toGregorian').setAttribute('aria-selected',String(!isH));
- $('gregorianInput').hidden=!isH;$('hijriInput').hidden=isH;$('result').classList.remove('show');
- $('convert').textContent=isH?'تحويل إلى التاريخ الهجري ↔':'تحويل إلى التاريخ الميلادي ↔';
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('on',x===b));fillMonths();setInputs(sel);convert()});
+[d,m,y].forEach(e=>e.addEventListener('input',convert));
+$('adj').value=adj;
+$('adj').onchange=e=>{adj=+e.target.value;store.set('adj',adj);setInputs(sel);convert();renderToday();renderCal();renderEvents();age();diff();added()};
+
+function toast(s){$('toast').textContent=s;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').textContent='',3500)}
+async function copy(text){try{await navigator.clipboard.writeText(text);toast('تم النسخ ✅')}catch(e){toast('المتصفح منع النسخ')}}
+$('copy').onclick=()=>lastText&&copy(lastText);
+$('share').onclick=()=>{if(!lastText)return;if(navigator.share)navigator.share({title:'مرصد الأزمنة',text:lastText,url:location.href}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(lastText+'\n'+location.href),'_blank','noopener')};
+function renderSaved(){
+  const box=$('saved');box.innerHTML='';
+  store.get('saved',[]).forEach(t=>{const b=document.createElement('button');b.className='btn';b.textContent='⭐ '+gs(t);b.onclick=()=>{sel=t;setInputs(t);convert()};box.appendChild(b)});
 }
-function today(){
- const now=new Date(),y=now.getFullYear(),m=String(now.getMonth()+1).padStart(2,'0'),d=String(now.getDate()).padStart(2,'0');
- if(mode==='hijri'){$('gregDate').value=y+'-'+m+'-'+d}
- else{const p=parts(utcDate(y,Number(m),Number(d)));$('hYear').value=p.y;$('hMonth').value=String(p.m);$('hDay').value=p.d}
- convert();
+$('save').onclick=()=>{if(!lastText)return;store.set('saved',[sel,...store.get('saved',[]).filter(x=>x!==sel)].slice(0,6));renderSaved();toast('تم الحفظ')};
+$('cert').onclick=async()=>{
+  if(!lastText)return;
+  try{await document.fonts.load('700 60px Amiri','مرصد')}catch(e){}
+  const c=document.createElement('canvas');c.width=c.height=1080;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,1080,1080);g.addColorStop(0,'#fff8e6');g.addColorStop(.5,'#fff');g.addColorStop(1,'#e2f4ef');x.fillStyle=g;x.fillRect(0,0,1080,1080);
+  x.strokeStyle='#c8962e';x.lineWidth=14;x.strokeRect(36,36,1008,1008);x.lineWidth=3;x.strokeRect(62,62,956,956);
+  x.textAlign='center';x.direction='rtl';
+  const line=(s,py,size,color)=>{x.font=`700 ${size}px Amiri, serif`;x.fillStyle=color;x.fillText(s,540,py,900)};
+  line('✦ مرصد الأزمنة ✦',200,66,'#0f6b5c');line(weekday(sel),340,58,'#c8962e');line(gs(sel),480,80,'#173a35');line(hs(sel),630,80,'#0f6b5c');line(cs(sel),780,62,'#1f4e8c');line('طور القمر: '+moonInfo(sel).name,920,46,'#5d7771');
+  const a=document.createElement('a');a.download='date-card.png';a.href=c.toDataURL('image/png');a.click();
+};
+
+/* ===== اليوم ===== */
+function renderToday(){
+  const t=now(),h=hijri(t),mi=moonInfo(t),x=new Date(t);
+  const start=utc(x.getUTCFullYear(),1,1),end=utc(x.getUTCFullYear()+1,1,1),n=(t-start)/DAY+1,total=(end-start)/DAY;
+  $('today').innerHTML=[['اليوم',weekday(t)],['الميلادي',gs(t)],['الهجري',hs(t)],['القبطي',cs(t)],['القمر',mi.name],['مضى من السنة الميلادية',Math.round(n/total*100)+'%']].map(a=>`<div class="tile"><small>${a[0]}</small><b>${a[1]}</b></div>`).join('');
 }
-$('toHijri').addEventListener('click',()=>setMode('hijri'));$('toGregorian').addEventListener('click',()=>setMode('gregorian'));
-$('convert').addEventListener('click',convert);$('today').addEventListener('click',today);
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(lastCopy);$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),1800)}catch(_){alert('تعذر النسخ تلقائياً. يمكنك تحديد التاريخ ونسخه.')}});
-const now=new Date();$('gregDate').value=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
-const hp=parts(utcDate(now.getFullYear(),now.getMonth()+1,now.getDate()));$('hYear').value=hp.y;$('hMonth').value=String(hp.m);$('hDay').value=hp.d;
-convert();
+setInterval(()=>$('clock').textContent=new Date().toLocaleTimeString('en-GB'),1000);
+$('clock').textContent=new Date().toLocaleTimeString('en-GB');
+
+/* ===== التقويم ===== */
+let cy=new Date(now()).getUTCFullYear(),cm=new Date(now()).getUTCMonth()+1;
+function renderCal(){
+  $('caltitle').textContent=`${G[cm-1][0]} ${cy}`;
+  const first=utc(cy,cm,1),lead=(new Date(first).getUTCDay()+1)%7,len=new Date(utc(cy,cm+1,0)).getUTCDate();
+  const box=$('cal');box.innerHTML=['سبت','أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة'].map(s=>`<i>${s}</i>`).join('')+'<span></span>'.repeat(lead);
+  for(let i=1;i<=len;i++){const t=utc(cy,cm,i),b=document.createElement('button');b.innerHTML=`${i}<small>${hijri(t).d}</small>`;b.title=hs(t);if(t===now())b.className='now';
+    b.onclick=()=>{sel=t;setInputs(t);convert();$('conv').scrollIntoView()};box.appendChild(b)}
+}
+const moveCal=s=>{const t=utc(cy,cm+s,1);if(!inRange(t))return;cy=new Date(t).getUTCFullYear();cm=new Date(t).getUTCMonth()+1;renderCal()};
+$('prev').onclick=()=>moveCal(-1);$('next').onclick=()=>moveCal(1);
+
+/* ===== العمر والفرق ===== */
+function ymd(a,b){
+  const A=new Date(a),B=new Date(b);
+  let months=(B.getUTCFullYear()-A.getUTCFullYear())*12+B.getUTCMonth()-A.getUTCMonth();
+  const add=k=>{const last=new Date(utc(A.getUTCFullYear(),A.getUTCMonth()+k+2,0)).getUTCDate();return utc(A.getUTCFullYear(),A.getUTCMonth()+k+1,Math.min(A.getUTCDate(),last))};
+  if(add(months)>b)months--;
+  return[Math.floor(months/12),months%12,Math.round((b-add(months))/DAY)];
+}
+function age(){
+  const b=fromIso($('birth').value),t=now(),o=$('ageout');
+  if(b===null||b>t||b<MIN){o.innerHTML='';return}
+  store.set('birth',$('birth').value);
+  const[a,bm,bd]=ymd(b,t),days=Math.round((t-b)/DAY),h1=hijri(b),h2=hijri(t);
+  let ha=h2.y-h1.y;if(h2.m<h1.m||(h2.m===h1.m&&h2.d<h1.d))ha--;
+  const B=new Date(b);let yr=new Date(t).getUTCFullYear(),nx=utc(yr,B.getUTCMonth()+1,B.getUTCDate());if(nx<t)nx=utc(yr+1,B.getUTCMonth()+1,B.getUTCDate());
+  o.innerHTML=[['عمرك',`${a} سنة`],['وأيضاً',`${bm} شهر و${bd} يوم`],['عمرك الهجري',`${ha} سنة`],['عشت',`${days.toLocaleString('en')} يوماً`],['وُلدت يوم',weekday(b)],['ميلادك الهجري',hs(b)],['عيد ميلادك القادم',nx===t?'🎉 اليوم!':`بعد ${Math.round((nx-t)/DAY)} يوماً`],['قمر ليلة ميلادك',moonInfo(b).name]].map(x=>`<div class="tile"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('');
+}
+function diff(){
+  let a=fromIso($('from').value),b=fromIso($('to').value);
+  if(a===null||b===null){$('diff').textContent='اختر التاريخين';return}
+  if(a>b)[a,b]=[b,a];const n=Math.round((b-a)/DAY),p=ymd(a,b);
+  $('diff').innerHTML=`<div class="big">${n.toLocaleString('en')} يوماً</div><div>${p[0]} سنة و${p[1]} شهر و${p[2]} يوم • ${Math.floor(n/7)} أسبوعاً</div>`;
+}
+function added(){
+  const a=fromIso($('base').value),n=+$('ndays').value,t=a===null?null:a+Math.round(n)*DAY;
+  $('added').innerHTML=inRange(t)?`<div>${weekday(t)}</div><div class="big">${gs(t)}</div><div>${hs(t)}</div>`:'أدخل تاريخاً وعدد أيام داخل النطاق';
+}
+$('birth').max=iso(now());$('birth').value=store.get('birth','');
+$('from').value=$('base').value=iso(now());$('to').value=iso(utc(new Date(now()).getUTCFullYear()+1,1,1));
+$('birth').oninput=age;$('from').oninput=$('to').oninput=diff;$('base').oninput=$('ndays').oninput=added;
+
+/* ===== المناسبات ===== */
+function renderEvents(){
+  const list=[['🌙 رمضان',9,1],['🎉 عيد الفطر',10,1],['🕋 يوم عرفة',12,9],['🐑 عيد الأضحى',12,10],['📅 رأس السنة الهجرية',1,1],['🤲 عاشوراء',1,10],['🕌 المولد النبوي',3,12],['✨ الإسراء والمعراج',7,27]];
+  const t=now(),hy=hijri(t).y;
+  $('ev').innerHTML=list.map(([n,mm,dd])=>{let e=fromHijri(hy,mm,dd);if(e===null||e<t)e=fromHijri(hy+1,mm,dd);return{n,e}}).filter(x=>x.e!==null).sort((a,b)=>a.e-b.e)
+   .map((x,i)=>{const left=Math.round((x.e-t)/DAY);return`<div class="tile ${i?'':'now'}"><b>${x.n}</b><div style="font-size:2rem;font-weight:800">${left||'اليوم'}</div><small>${left?'يوماً متبقياً':''}</small><small>${gs(x.e)}</small></div>`}).join('')+'<p style="grid-column:1/-1;text-align:center">المواعيد تقديرية حسب أم القرى، والمعتمد رؤية الهلال في بلدك.</p>';
+}
+
+/* ===== موسوعة الشهور ===== */
+let tab='g',mi=0;
+function renderMonths(){
+  const t=now(),x=new Date(t);
+  const cur={g:x.getUTCMonth(),h:hijri(t).m-1,c:coptic(t).m-1,l:Math.round(moonAge(t)/29.530588853*8)%8}[tab];
+  $('mgrid').innerHTML='';
+  SETS[tab].forEach((s,i)=>{const b=document.createElement('button');b.className='tile pop-in'+(i===cur?' now':'');b.style.animationDelay=i*40+'ms';b.innerHTML=`<small>${i+1}</small><b>${s[0]}</b><small>${i===cur?'● الحالي':s[1]}</small>`;b.onclick=()=>{mi=i;showMonth();$('dlg').showModal();chime()};$('mgrid').appendChild(b)});
+}
+function showMonth(){const s=SETS[tab][mi];$('dlgbody').innerHTML=`<small>${mi+1} من ${SETS[tab].length}</small><h2>${s[0]}</h2><p><b>${s[1]}</b></p><p class="pop-in">${s[2]}</p>`}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));renderMonths();chime()});
+const step=s=>{mi=(mi+s+SETS[tab].length)%SETS[tab].length;showMonth();chime()};
+$('mprev').onclick=()=>step(-1);$('mnext').onclick=()=>step(1);$('mclose').onclick=()=>$('dlg').close();
+
+/* ===== الصوت ===== */
+let ac,muted=store.get('muted',false);
+function audio(){if(muted)return null;const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=ac||new A();ac.resume();return ac}
+function tone(f,when,len,vol){const a=audio();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+when;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(a.destination);o.start(t);o.stop(t+len)}
+function chime(){tone(660+Math.random()*440,0,.35,.08)}
+function cloudSound(){
+  const a=audio();if(!a)return;const len=1.3,buf=a.createBuffer(1,a.sampleRate*len,a.sampleRate),data=buf.getChannelData(0);
+  for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+  const src=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime;src.buffer=buf;f.type='bandpass';f.Q.value=1.2;
+  f.frequency.setValueAtTime(250,t);f.frequency.exponentialRampToValueAtTime(1800+Math.random()*1200,t+.8);
+  g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.25,t+.45);g.gain.exponentialRampToValueAtTime(.001,t+len);
+  src.connect(f).connect(g).connect(a.destination);src.start();
+  const scale=[523,587,659,784,880,1047,1175];
+  for(let i=0;i<5;i++)tone(scale[Math.floor(Math.random()*scale.length)],.15+i*.12,.6,.06);
+}
+const muteLabel=()=>$('mute').textContent=muted?'🔇 الصوت مغلق':'🔊 الصوت يعمل';
+$('mute').onclick=()=>{muted=!muted;store.set('muted',muted);muteLabel();chime()};muteLabel();
+
+/* ===== سهم الصعود ===== */
+const up=$('up');
+addEventListener('scroll',()=>up.classList.toggle('show',scrollY>350),{passive:true});
+up.onclick=()=>{
+  up.classList.remove('flip');void up.offsetWidth;up.classList.add('flip');cloudSound();
+  const r=up.getBoundingClientRect(),icons=['☁️','✨','⭐','☁️','💫'];
+  for(let i=0;i<14;i++){const s=document.createElement('span');s.className='puff';s.textContent=icons[Math.floor(Math.random()*icons.length)];s.style.cssText=`left:${r.left+15}px;top:${r.top+10}px;font-size:${14+Math.random()*22}px;--x:${Math.random()*-220+30}px;--y:${Math.random()*-260}px;--r:${Math.random()*360}deg`;document.body.appendChild(s);setTimeout(()=>s.remove(),1350)}
+  scrollTo({top:0,behavior:'smooth'});
+};
+
+/* ===== سهم الرجوع للصفحة التي جاء منها (فقط) ===== */
+const back=$('back'),ref=document.referrer;
+back.hidden=!(ref||history.length>1);
+/* خطوة واحدة للخلف فقط؛ ولو فُتحت الصفحة في تبويب جديد نرجع لرابط المصدر */
+back.onclick=()=>{if(history.length>1)history.back();else if(ref)location.href=ref};
+
+/* ===== إضافات ===== */
+const themes=['','t-rose','t-sky'],colors=['#0f6b5c','#9d2b57','#1763a6'];let th=store.get('theme',0);
+const applyTheme=()=>{document.body.classList.remove('t-rose','t-sky');if(themes[th])document.body.classList.add(themes[th]);document.querySelector('meta[name=theme-color]').content=colors[th]};
+$('theme').onclick=()=>{th=(th+1)%3;store.set('theme',th);applyTheme();chime()};applyTheme();
+$('bm').onclick=()=>{const mob=/Android|iPhone|iPad/i.test(navigator.userAgent);toast(mob?'من قائمة المتصفح اختر ⭐ أو «إضافة للشاشة الرئيسية»':'اضغط Ctrl + D (أو ⌘ + D) لإضافتنا للمفضلة')};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>$(b.dataset.go).scrollIntoView());
+$('yr').textContent=new Date().getFullYear();
+
+/* ===== تجاوب الإعلانات ===== */
+function fitAds(){document.querySelectorAll('.ad-box').forEach(box=>{const w=+box.dataset.w,h=+box.dataset.h,s=Math.min(1,box.clientWidth/w),inner=box.firstElementChild;inner.style.width=w+'px';inner.style.height=h+'px';inner.style.transform=`translateX(-50%) scale(${s})`;box.style.height=h*s+'px'})}
+addEventListener('resize',fitAds);fitAds();
+
+/* ===== عداد الزوار الحقيقي ===== */
+(async()=>{
+  const out=$('visits');
+  if(!location.protocol.startsWith('http')||['localhost','127.0.0.1'].includes(location.hostname)){out.textContent='يظهر بعد النشر';return}
+  const key=('marsad-'+location.hostname+location.pathname.replace(/index\.html$/,'')).replace(/[^A-Za-z0-9_.-]/g,'-').slice(0,64);
+  let seen=false;try{seen=!!sessionStorage.getItem('seen')}catch(e){}
+  try{
+    const r=await fetch(`https://abacus.jasoncameron.dev/${seen?'get':'hit'}/marsad-alazmina/${key}`);
+    if(!r.ok)throw 0;
+    out.textContent=(await r.json()).value.toLocaleString('en');
+    try{sessionStorage.setItem('seen','1')}catch(e){}
+  }catch(e){out.textContent='—'}
+})();
+
+fillMonths();setInputs(sel);convert();renderToday();renderCal();renderEvents();renderMonths();renderSaved();age();diff();added();
 })();
 </script>
 </body>
