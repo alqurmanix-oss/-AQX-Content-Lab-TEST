@@ -574,25 +574,40 @@ updateFooterYear();
 function fitAds(){document.querySelectorAll('.ad-box').forEach(box=>{const w=+box.dataset.w,h=+box.dataset.h,s=Math.min(1,box.clientWidth/w),inner=box.firstElementChild;inner.style.width=w+'px';inner.style.height=h+'px';inner.style.transform=`translateX(-50%) scale(${s})`;box.style.height=h*s+'px'})}
 addEventListener('resize',fitAds);fitAds();
 
-/* ===== إجماليات AQX العامة: قراءة + بث لحظي مباشر ===== */
+/* ===== عداد زيارات الصفحة: قراءة مباشرة + Realtime + مزامنة احتياطية ===== */
 (async()=>{
   const byId=id=>document.getElementById(id);
-  const fields={visits:'total_views'};
   const projectUrl='https://xzwbfnkwvxqgwctlfyvw.supabase.co';
   const edgeUrl=projectUrl+'/functions/v1/aqx-date-converter-visitors';
   const publishableKey='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh6d2Jmbmt3dnhxZ3djdGxmeXZ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5MjQ5MjEsImV4cCI6MjExMDUwMDkyMX0.gVWz2uju6dhtj1QAFJQcr1Ak9GbWhj7tmGENjd0a8LE';
+  let lastValue=null, refreshBusy=false;
   const render=row=>{
     if(!row)return;
-    Object.entries(fields).forEach(([id,key])=>{
-      const el=byId(id),value=Number(row[key]??0);
-      if(el&&Number.isFinite(value)&&value>=0)el.textContent=value.toLocaleString('en-US');
-    });
+    const value=Number(row.total_views);
+    const el=byId('visits');
+    if(el&&Number.isFinite(value)&&value>=0){
+      lastValue=value;
+      el.textContent=value.toLocaleString('en-US');
+    }
   };
-  try{
-    const response=await fetch(edgeUrl,{method:'GET',cache:'no-store',headers:{Accept:'application/json'}});
-    if(response.ok)render(await response.json());
-  }catch(e){}
+  const refresh=async()=>{
+    if(refreshBusy||document.visibilityState==='hidden')return;
+    refreshBusy=true;
+    try{
+      const response=await fetch(edgeUrl,{
+        method:'GET',
+        cache:'no-store',
+        headers:{Accept:'application/json',apikey:publishableKey}
+      });
+      if(!response.ok)throw new Error('Counter endpoint returned '+response.status);
+      const row=await response.json();
+      if(Number.isFinite(Number(row.total_views)))render(row);
+    }catch(error){
+      console.warn('AQX page counter refresh failed.');
+    }finally{refreshBusy=false}
+  };
 
+  await refresh();
   const loadRealtime=()=>new Promise((resolve,reject)=>{
     if(window.supabase?.createClient){resolve();return}
     const script=document.createElement('script');
@@ -613,18 +628,19 @@ addEventListener('resize',fitAds);fitAds();
         filter:'page_key=eq.date-converter'
       },payload=>render(payload.new))
       .subscribe(status=>{
-        if(status==='SUBSCRIBED'){
-          client.from('aqx_live_visitor_counts')
-            .select('total_views')
-            .eq('page_key','date-converter')
-            .maybeSingle()
-            .then(({data,error})=>{if(!error&&data)render(data)});
+        if(status==='SUBSCRIBED')refresh();
+        if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){
+          setTimeout(refresh,2000);
         }
       });
     window.addEventListener('pagehide',()=>client.removeChannel(channel),{once:true});
   }catch(error){
-    console.warn('AQX live totals are temporarily unavailable.');
+    console.warn('AQX Realtime unavailable; periodic counter refresh remains active.');
   }
+
+  const refreshTimer=setInterval(refresh,15000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh()});
+  window.addEventListener('pagehide',()=>clearInterval(refreshTimer),{once:true});
 })();
 
 fillMonths();setInputs(sel);convert();renderToday();renderCal();renderEvents();scheduleEventRefresh();renderMonths();renderSaved();age();diff();added();
