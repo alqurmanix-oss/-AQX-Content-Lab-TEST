@@ -533,11 +533,11 @@ up.onclick=()=>{
   scrollTo({top:0,behavior:'smooth'});
 };
 
-/* ===== سهم الرجوع للصفحة التي جاء منها (فقط) ===== */
-const back=$('back'),ref=document.referrer;
-back.hidden=!(ref||history.length>1);
-/* خطوة واحدة للخلف فقط؛ ولو فُتحت الصفحة في تبويب جديد نرجع لرابط المصدر */
-back.onclick=()=>{if(history.length>1)history.back();else if(ref)location.href=ref};
+/* ===== سهم الرجوع الحصري عبر سجل التصفح ===== */
+const back=$('back');
+back.hidden=history.length<=1;
+/* يرجع خطوة واحدة إلى الصفحة السابقة في سجل المتصفح فقط؛ بلا تحويل للرئيسية أو لأي مسار بديل */
+back.onclick=()=>history.back();
 
 /* ===== إضافات ===== */
 const themes=['','t-rose','t-sky'],colors=['#0f6b5c','#9d2b57','#1763a6'];let th=store.get('theme',0);
