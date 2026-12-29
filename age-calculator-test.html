@@ -120,6 +120,12 @@ h2{text-align:center;font:700 clamp(24px,6vw,34px) 'Aref Ruqaa',serif;margin:34p
 #hist{list-style:none;max-height:150px;overflow:auto;margin-top:14px;direction:ltr;font-weight:600}
 #hist li{padding:6px 10px;border-bottom:1px dashed #c4b5fd;cursor:pointer}
 
+/* إعلان AQX 300×250 */
+.adsterra-feature{max-width:390px;margin:30px auto 24px;padding:18px;text-align:center;border:1px solid rgba(124,58,237,.2);border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(243,233,255,.88));box-shadow:0 18px 45px -20px rgba(90,40,160,.4)}
+.adsterra-feature .adsterra-label{font-weight:900;font-size:14px;letter-spacing:.3px;margin-bottom:12px;color:var(--v)}
+.adsterra-slot{width:300px;height:250px;max-width:100%;margin:0 auto;display:grid;place-items:center;overflow:hidden;border-radius:14px;background:rgba(255,255,255,.65)}
+.pop .adsterra-popup-slot{width:300px;height:250px;max-width:100%;margin:12px auto 16px;overflow:hidden;border-radius:14px;background:#fff}
+.pop .load{margin-top:14px}
 /* المساحات الإعلانية */
 .ads{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin:36px 0}
 .ad{position:relative;display:grid;place-content:center;justify-items:center;gap:4px;min-height:210px;text-align:center;padding:26px;font-weight:800;transition:.4s;background-size:300% 300%;animation:pan 7s ease infinite alternate}
@@ -246,6 +252,15 @@ footer nav{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:14
       <ul id="hist" aria-label="سجل العمليات"></ul>
     </section>
 
+    <section class="adsterra-feature" aria-label="مساحة إعلانية">
+      <div class="adsterra-label">مساحة مميزة</div>
+      <div class="adsterra-slot" id="adsterra-inline"></div>
+    </section>
+    <script>
+      atOptions = {'key':'f58a7c9dcb0bff77ad7aa431c5fadd9c','format':'iframe','height':250,'width':300,'params':{}};
+    </script>
+    <script data-cfasync="false" src="https://bicea.org/22/f58a7c9dcb0bff77ad7aa431c5fadd9c"></script>
+
     <section class="ads" id="ads"></section>
 
     <section class="guests glass">
@@ -285,13 +300,14 @@ footer nav{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:14
 
 <div id="modal" role="dialog" aria-modal="true" aria-label="إعلان">
   <div class="pop"><div tabindex="-1" id="popBody">
-    <span class="gem">💎</span>
-    <h3 class="gradtext">أعلن لدينا</h3>
-    <p><b>مساحتك الملكية في انتظارك</b><br>خلّي علامتك تلمع قدام ضيوف AQX ✨</p>
-    <a class="cta" id="popCta" target="_blank" rel="noopener noreferrer">احجز مساحتك الآن 👑</a>
-    <div class="load"><i></i></div>
+    <div class="adsterra-popup-slot" id="adsterra-popup"></div>
+    <div class="load" aria-label="ينتهي الإعلان تلقائياً بعد عشر ثوانٍ"><i></i></div>
   </div></div>
 </div>
+<script>
+  atOptions = {'key':'f58a7c9dcb0bff77ad7aa431c5fadd9c','format':'iframe','height':250,'width':300,'params':{}};
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/f58a7c9dcb0bff77ad7aa431c5fadd9c"></script>
 
 <a id="note" class="glass" target="_blank" rel="noopener noreferrer"><span class="bell">🔔</span><span><b class="gradtext">إشعار ملكي: أعلن لدينا</b><br><small>مكان إعلانك محجوز للمميزين، اضغط وتواصل معنا</small></span></a>
 <div id="toast" role="status"></div>
@@ -475,13 +491,11 @@ addEventListener("keydown",e=>{
 [["hex","💠","مساحة الكريستال"],["arch","🏛️","بوابة القصر"],["ticket","🎟️","التذكرة الذهبية"],["blob","🫧","فقاعة النجوم"]].forEach(([c,i,t])=>{
   const a=el("a","ad "+c);a.href=AD_URL;a.target="_blank";a.rel="noopener noreferrer";
   a.append(el("em","",i),el("b","","أعلن لدينا"),el("span","",t),el("small","","تواصل معنا ←"));a.onclick=()=>react("يلا نعلن سوا");$("#ads").append(a)});
-$("#popCta").href=$("#note").href=AD_URL;
-$("#popCta").onclick=$("#note").onclick=()=>react("اختيار ملكي");
-function showNote(){if(session.get("note"))return;session.set("note","1");$("#note").classList.add("on");magic();setTimeout(()=>$("#note").classList.remove("on"),9000)}
+$("#note").remove();
 if(!session.get("pop")){
   setTimeout(()=>{session.set("pop","1");closeMenu();$("#modal").classList.add("on");document.body.classList.add("lock");$("#popBody").focus();magic();
-    setTimeout(()=>{$("#modal").classList.remove("on");document.body.classList.remove("lock");setTimeout(showNote,8000)},10000)},2500);
-}else setTimeout(showNote,8000);
+    setTimeout(()=>{$("#modal").classList.remove("on");document.body.classList.remove("lock");/* no secondary promo popup */},10000)},2500);
+}
 
 /* ========== الأسهم ========== */
 const up=$("#up"),back=$("#back");
