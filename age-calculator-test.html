@@ -571,9 +571,27 @@ $("#year").textContent=new Date().getFullYear();
   }catch{$("#count").textContent="✨"}
 })();
 
-/* ========== حكمة اللحظة ========== */
-const WISE=["ادخر قبل ما تصرف، مش بعد ما تصرف.","اكتب مصاريفك، اللي بيتقاس بيتحسن.","القرار المالي الهادي أحسن من السريع.","قبل أي قرض احسب إجمالي اللي هتدفعه.","صندوق الطوارئ راحة بال.","الزكاة طهارة للمال وبركة."];
-let w=Math.floor(Math.random()*WISE.length);const wise=()=>$("#wisdom").textContent=WISE[w++%WISE.length];wise();setInterval(wise,7000);
+/* ========== حكمة اللحظة: سحب عشوائي من قاعدة اسأل العالم ========== */
+(async function loadMomentWisdom(){
+  const card=$("#wisdom");
+  if(!card)return;
+  card.textContent="تتفتح لك حكمة جديدة...";
+  try{
+    const response=await fetch("https://uwsqbpwukkbcmtedamwc.supabase.co/functions/v1/aqx-moment-wisdom",{
+      method:"GET",
+      headers:{Accept:"application/json"},
+      cache:"no-store"
+    });
+    if(!response.ok)throw new Error("wisdom_fetch_failed");
+    const payload=await response.json();
+    const body=payload?.wisdom?.body;
+    if(typeof body!=="string"||!body.trim())throw new Error("wisdom_empty");
+    card.textContent=body.trim();
+  }catch(error){
+    console.error("AQX moment wisdom:",error);
+    card.textContent="حكمة اللحظة غير متاحة الآن، حاول تحديث الصفحة.";
+  }
+})();
 
 /* ========== أزرار الأدوات ========== */
 const THEMES=["","t-rose","t-sea"],COLORS=["#f3e9ff","#ffe4ee","#dcf7ff"];let th=+store.get("theme")||0;
