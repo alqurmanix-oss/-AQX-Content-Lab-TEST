@@ -567,51 +567,60 @@ updateFooterYear();
 function fitAds(){document.querySelectorAll('.ad-box').forEach(box=>{const w=+box.dataset.w,h=+box.dataset.h,s=Math.min(1,box.clientWidth/w),inner=box.firstElementChild;inner.style.width=w+'px';inner.style.height=h+'px';inner.style.transform=`translateX(-50%) scale(${s})`;box.style.height=h*s+'px'})}
 addEventListener('resize',fitAds);fitAds();
 
-/* ===== عداد الزوار الحقيقي ===== */
+/* ===== عداد الزوار: قراءة فقط وتحديث لحظي عبر AQX Realtime ===== */
 (async()=>{
   const out=$('visits');
-  if(!location.protocol.startsWith('http')||['localhost','127.0.0.1'].includes(location.hostname)){out.textContent='يظهر بعد النشر';return}
-  const key=('marsad-'+location.hostname+location.pathname.replace(/index\.html$/,'')).replace(/[^A-Za-z0-9_.-]/g,'-').slice(0,64);
-  let seen=false;try{seen=!!sessionStorage.getItem('seen')}catch(e){}
+  if(!out)return;
+  const projectUrl='https://xzwbfnkwvxqgwctlfyvw.supabase.co';
+  const edgeUrl=projectUrl+'/functions/v1/aqx-date-converter-visitors';
+  const publishableKey='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh6d2Jmbmt3dnhxZ3djdGxmeXZ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5MjQ5MjEsImV4cCI6MjExMDUwMDkyMX0.gVWz2uju6dhtj1QAFJQcr1Ak9GbWhj7tmGENjd0a8LE';
+  const showCount=row=>{
+    const value=Number(row?.unique_visitors ?? row?.visitors);
+    if(Number.isFinite(value)&&value>=0)out.textContent=value.toLocaleString('en-US');
+  };
   try{
-    const r=await fetch(`https://abacus.jasoncameron.dev/${seen?'get':'hit'}/marsad-alazmina/${key}`);
-    if(!r.ok)throw 0;
-    out.textContent=(await r.json()).value.toLocaleString('en');
-    try{sessionStorage.setItem('seen','1')}catch(e){}
-  }catch(e){out.textContent='—'}
+    const response=await fetch(edgeUrl,{method:'GET',cache:'no-store',headers:{Accept:'application/json'}});
+    if(response.ok)showCount(await response.json());
+  }catch(e){}
+
+  const loadRealtime=()=>new Promise((resolve,reject)=>{
+    if(window.supabase?.createClient){resolve();return}
+    const script=document.createElement('script');
+    script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
+    script.onload=resolve;
+    script.onerror=reject;
+    document.head.appendChild(script);
+  });
+
+  try{
+    await loadRealtime();
+    if(!window.supabase?.createClient)throw new Error('Realtime client unavailable');
+    const client=window.supabase.createClient(projectUrl,publishableKey,{
+      auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}
+    });
+    const channel=client.channel('aqx-date-converter-live-count')
+      .on('postgres_changes',{
+        event:'*',
+        schema:'public',
+        table:'aqx_live_visitor_counts',
+        filter:'page_key=eq.date-converter'
+      },payload=>showCount(payload.new))
+      .subscribe(status=>{
+        if(status==='SUBSCRIBED'){
+          client.from('aqx_live_visitor_counts')
+            .select('unique_visitors')
+            .eq('page_key','date-converter')
+            .maybeSingle()
+            .then(({data,error})=>{if(!error&&data)showCount(data)});
+        }
+      });
+    window.addEventListener('pagehide',()=>client.removeChannel(channel),{once:true});
+  }catch(error){
+    console.warn('AQX live visitor updates are temporarily unavailable.');
+  }
 })();
 
 fillMonths();setInputs(sel);convert();renderToday();renderCal();renderEvents();scheduleEventRefresh();renderMonths();renderSaved();age();diff();added();
-})();
-</script>
-
-<!-- قراءة عدد الزوار من قاعدة AQX فقط؛ لا يسجل زيارات ولا يتتبع المستخدمين -->
-<script>
-(function(){
-  const output = document.getElementById("visits");
-  const endpoint = "https://xzwbfnkwvxqgwctlfyvw.supabase.co/functions/v1/aqx-date-converter-visitors";
-  if (!output) return;
-
-  async function refreshVisitorCount(){
-    try {
-      const response = await fetch(endpoint, {
-        method: "GET",
-        cache: "no-store",
-        headers: { "Accept": "application/json" }
-      });
-      if (!response.ok) throw new Error("Visitor count request failed");
-      const data = await response.json();
-      const count = Number(data.visitors);
-      if (Number.isFinite(count) && count >= 0) {
-        output.textContent = count.toLocaleString("en-US");
-      }
-    } catch (error) {
-      console.warn("AQX visitor count is temporarily unavailable.");
-    }
-  }
-
-  refreshVisitorCount();
-  window.setInterval(refreshVisitorCount, 5000);
 })();
 </script>
 
