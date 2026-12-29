@@ -329,14 +329,7 @@ setTimeout(closeGate,10000);
 
 <footer class="wrap">
   <div class="visitors">👑 ديوان الزوّار الكرام
-    <div class="visitor-total"><span>إجمالي الزيارات على AQX</span><output id="visits">…</output></div>
-    <div class="visitor-details">
-      <span>الزوار الفريدون: <output id="visitor-unique">…</output></span>
-      <span>الجلسات: <output id="visitor-sessions">…</output></span>
-      <span>كل الأحداث: <output id="visitor-events">…</output></span>
-      <span>مرات الظهور: <output id="visitor-impressions">…</output></span>
-      <span>التفاعلات: <output id="visitor-interactions">…</output></span>
-    </div>
+    <div class="visitor-total"><span>إجمالي زيارات هذه الصفحة</span><output id="visits">…</output></div>
   </div>
   <p>مرصد الأزمنة © <span id="yr"></span></p>
 </footer>
@@ -584,14 +577,7 @@ addEventListener('resize',fitAds);fitAds();
 /* ===== إجماليات AQX العامة: قراءة + بث لحظي مباشر ===== */
 (async()=>{
   const byId=id=>document.getElementById(id);
-  const fields={
-    visits:'total_views',
-    'visitor-unique':'unique_visitors',
-    'visitor-sessions':'total_sessions',
-    'visitor-events':'total_events',
-    'visitor-impressions':'total_impressions',
-    'visitor-interactions':'total_interactions'
-  };
+  const fields={visits:'total_views'};
   const projectUrl='https://xzwbfnkwvxqgwctlfyvw.supabase.co';
   const edgeUrl=projectUrl+'/functions/v1/aqx-date-converter-visitors';
   const publishableKey='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh6d2Jmbmt3dnhxZ3djdGxmeXZ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5MjQ5MjEsImV4cCI6MjExMDUwMDkyMX0.gVWz2uju6dhtj1QAFJQcr1Ak9GbWhj7tmGENjd0a8LE';
@@ -621,16 +607,16 @@ addEventListener('resize',fitAds);fitAds();
     const client=window.supabase.createClient(projectUrl,publishableKey,{
       auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}
     });
-    const channel=client.channel('aqx-global-visitor-totals')
+    const channel=client.channel('aqx-date-converter-page-views')
       .on('postgres_changes',{
         event:'*',schema:'public',table:'aqx_live_visitor_counts',
-        filter:'page_key=eq.aqx-global'
+        filter:'page_key=eq.date-converter'
       },payload=>render(payload.new))
       .subscribe(status=>{
         if(status==='SUBSCRIBED'){
           client.from('aqx_live_visitor_counts')
-            .select('total_views,unique_visitors,total_sessions,total_events,total_impressions,total_interactions')
-            .eq('page_key','aqx-global')
+            .select('total_views')
+            .eq('page_key','date-converter')
             .maybeSingle()
             .then(({data,error})=>{if(!error&&data)render(data)});
         }
