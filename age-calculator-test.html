@@ -82,12 +82,21 @@ header{text-align:center;margin-top:8px}
 #date{font-weight:600;font-size:15px}#zone{font-size:12px;opacity:.7}
 
 /* البحث: ماء وثعبان */
-.search{position:relative;max-width:640px;margin:14px auto;padding:18px}
+.search{position:relative;z-index:30;max-width:640px;margin:14px auto;padding:18px}
 .search .box{position:relative;height:78px;border-radius:40px;overflow:hidden;background:#fff;box-shadow:0 14px 34px -12px rgba(8,145,178,.55),inset 0 0 18px #bae6fd}
 #water{position:absolute;inset:0;width:100%;height:100%}
 #q{position:relative;width:100%;height:100%;background:transparent;border:0;outline:0;text-align:center;font:900 19px Cairo,sans-serif;color:#08344a;text-shadow:0 0 8px #fff,0 0 4px #fff}
 #q::placeholder{color:#0c4a6e}
 #snake{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.aqx-suggestions{position:absolute;z-index:8;top:calc(100% - 8px);left:18px;right:18px;max-height:min(360px,55vh);overflow:auto;background:rgba(255,255,255,.98);border:1px solid rgba(14,116,144,.2);border-radius:20px;box-shadow:0 18px 42px rgba(8,47,73,.2);padding:7px;text-align:right;backdrop-filter:blur(14px)}
+.aqx-suggestions[hidden]{display:none!important}
+.aqx-suggest-item{display:block;padding:11px 13px;border-radius:13px;color:#12344a;text-decoration:none;text-align:right;transition:background .18s}
+.aqx-suggest-item+.aqx-suggest-item{border-top:1px solid rgba(14,116,144,.1)}
+.aqx-suggest-item:hover,.aqx-suggest-item:focus{outline:0;background:#e8f7ff}
+.aqx-suggest-title{display:block;font-weight:900;font-size:14px;line-height:1.6}
+.aqx-suggest-desc{display:block;margin-top:2px;color:#526b7b;font-size:12px;line-height:1.6}
+.aqx-suggest-source{display:block;padding:8px 12px 3px;color:#0e7490;font-size:11px;font-weight:800}
+@media(max-width:520px){.aqx-suggestions{left:8px;right:8px;max-height:52vh}.aqx-suggest-item{padding:10px}}
 
 /* البنود */
 h2{text-align:center;font:700 clamp(24px,6vw,34px) 'Aref Ruqaa',serif;margin:34px 0 14px}
@@ -241,6 +250,7 @@ footer nav{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:14
     <div class="search" id="searchWrap">
       <div class="box"><canvas id="water"></canvas><input id="q" type="search" placeholder="ابحث في AQX" autocomplete="off" maxlength="40" aria-label="ابحث في AQX"></div>
       <canvas id="snake"></canvas>
+      <div id="searchSuggestions" class="aqx-suggestions" role="listbox" aria-label="اقتراحات من قاعدة بيانات AQX" hidden></div>
     </div>
   </header>
 
@@ -622,12 +632,69 @@ function dust(t){dx.clearRect(0,0,DW,DH);P.forEach((p,i)=>{p.y-=p.s;if(p.y<0){p.
   dx.globalAlpha=.35+.35*Math.sin(t/500+i);dx.fillStyle=`hsl(${p.h} 90% 60%)`;dx.beginPath();dx.arc(p.x*DW,p.y*DH,p.r,0,7);dx.fill()})}
 (function loop(t=0){water(t);snake(t);dust(t);requestAnimationFrame(loop)})();
 
-/* ========== البحث ========== */
+/* ========== البحث الذكي من قاعدة AQX + أدوات الصفحة ========== */
 const norm=s=>s.toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").trim();
-$("#q").addEventListener("input",e=>{const v=norm(e.target.value);let n=0;
-  [...$("#grid").children].forEach(a=>{if(a.dataset.ad==="1"){a.style.display=v?"none":"";return}const ok=norm(a.textContent).includes(v);a.style.display=ok?"":"none";n+=ok});
-  $("#none").style.display=n?"none":"block";splash(Math.random(),12);tone(900,1500,.08,"sine",.05)});
-$("#q").addEventListener("keydown",e=>{if(e.key==="Enter"){const a=[...$("#grid").children].find(a=>a.classList.contains("item")&&a.style.display!=="none");if(a&&e.target.value){e.target.blur();a.click()}}});
+const AQX_SUGGEST_ENDPOINT="https://xzwbfnkwvxqgwctlfyvw.supabase.co/functions/v1/aqx-sidebar-suggest";
+const qInput=$("#q"),suggestBox=$("#searchSuggestions");
+let suggestTimer=null,suggestAbort=null,remoteMatches=0,localMatches=0;
+function hideSuggestions(){suggestBox.hidden=true;qInput.setAttribute("aria-expanded","false")}
+function renderSuggestions(rows){
+  suggestBox.replaceChildren();remoteMatches=0;
+  (Array.isArray(rows)?rows:[]).slice(0,8).forEach(row=>{
+    if(!row||typeof row.url!=="string")return;
+    let target;try{target=new URL(row.url)}catch{return}
+    if(!["http:","https:"].includes(target.protocol))return;
+    const link=el("a");link.className="aqx-suggest-item";link.href=target.href;link.setAttribute("role","option");
+    const title=el("span");title.className="aqx-suggest-title";title.textContent=String(row.title||target.hostname).slice(0,180);
+    link.append(title);
+    const description=String(row.description||"").trim();
+    if(description){const desc=el("span");desc.className="aqx-suggest-desc";desc.textContent=description.slice(0,220);link.append(desc)}
+    link.addEventListener("click",hideSuggestions);
+    suggestBox.append(link);remoteMatches++;
+  });
+  if(remoteMatches){
+    const label=el("span");label.className="aqx-suggest-source";label.textContent="نتائج مباشرة من دليل AQX";suggestBox.prepend(label);
+    suggestBox.hidden=false;qInput.setAttribute("aria-expanded","true");
+  }else hideSuggestions();
+  $("#none").style.display=(localMatches||remoteMatches)?"none":"block";
+}
+async function loadSuggestions(query){
+  if(suggestAbort)suggestAbort.abort();
+  if(!query){renderSuggestions([]);return}
+  const controller=new AbortController();suggestAbort=controller;
+  try{
+    const response=await fetch(AQX_SUGGEST_ENDPOINT+"?q="+encodeURIComponent(query),{
+      method:"GET",headers:{Accept:"application/json"},cache:"no-store",signal:controller.signal
+    });
+    if(!response.ok)throw new Error("suggestions unavailable");
+    const payload=await response.json();
+    if(qInput.value.trim()===query)renderSuggestions(payload.results||[]);
+  }catch(error){
+    if(error.name!=="AbortError"&&qInput.value.trim()===query){renderSuggestions([])}
+  }
+}
+qInput.setAttribute("aria-controls","searchSuggestions");qInput.setAttribute("aria-expanded","false");
+qInput.addEventListener("input",e=>{
+  const raw=e.target.value.trim(),v=norm(raw);localMatches=0;
+  [...$("#grid").children].forEach(a=>{
+    if(a.dataset.ad==="1"){a.style.display=v?"none":"";return}
+    const ok=!v||norm(a.textContent).includes(v);a.style.display=ok?"":"none";if(ok)localMatches++;
+  });
+  $("#none").style.display=localMatches?"none":"block";
+  clearTimeout(suggestTimer);if(suggestAbort)suggestAbort.abort();
+  if(!raw){renderSuggestions([])}else suggestTimer=setTimeout(()=>loadSuggestions(raw),160);
+  splash(Math.random(),12);tone(900,1500,.08,"sine",.05);
+});
+qInput.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){hideSuggestions();return}
+  if(e.key==="Enter"){
+    const first=suggestBox.querySelector("a.aqx-suggest-item");
+    if(first&&!suggestBox.hidden){e.preventDefault();location.href=first.href;return}
+    const a=[...$("#grid").children].find(a=>a.classList.contains("item")&&a.style.display!=="none");
+    if(a&&e.target.value){e.target.blur();a.click()}
+  }
+});
+document.addEventListener("pointerdown",e=>{if(!$("#searchWrap").contains(e.target))hideSuggestions()});
 window.speechSynthesis?.getVoices();
 
 /* اختبار المحرك */
