@@ -406,7 +406,16 @@ $('adj').onchange=e=>{adj=+e.target.value;store.set('adj',adj);setInputs(sel);co
 function toast(s){$('toast').textContent=s;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').textContent='',3500)}
 async function copy(text){try{await navigator.clipboard.writeText(text);toast('تم النسخ ✅')}catch(e){toast('المتصفح منع النسخ')}}
 $('copy').onclick=()=>lastText&&copy(lastText);
-$('share').onclick=()=>{if(!lastText)return;if(navigator.share)navigator.share({title:'مرصد الأزمنة',text:lastText,url:location.href}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(lastText+'\n'+location.href),'_blank','noopener')};
+$('share').onclick=()=>{
+  if(!lastText)return;
+  const shareTitle='✨ مرصد الأزمنة | اكتشف حكاية تاريخك';
+  const shareText='🌟 لكل تاريخ حكاية… اكتشفها بأكثر من تقويم!\n\n📅 التاريخ الذي اخترته:\n'+lastText+'\n\n🌙 ميلادي وهجري وقبطي، مع أسرار القمر وحساب العمر والمناسبات.\n\n🚀 جرّب التحويل بنفسك واكتشف تاريخك القادم مع مرصد الأزمنة:';
+  if(navigator.share){
+    navigator.share({title:shareTitle,text:shareText,url:location.href}).catch(()=>{});
+  }else{
+    window.open('https://wa.me/?text='+encodeURIComponent(shareTitle+'\n\n'+shareText+'\n'+location.href),'_blank','noopener');
+  }
+};
 function renderSaved(){
   const box=$('saved');box.innerHTML='';
   store.get('saved',[]).forEach(t=>{const b=document.createElement('button');b.className='btn';b.textContent='⭐ '+gs(t);b.onclick=()=>{sel=t;setInputs(t);convert()};box.appendChild(b)});
