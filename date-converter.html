@@ -545,7 +545,14 @@ const applyTheme=()=>{document.body.classList.remove('t-rose','t-sky');if(themes
 $('theme').onclick=()=>{th=(th+1)%3;store.set('theme',th);applyTheme();chime()};applyTheme();
 $('bm').onclick=()=>{const mob=/Android|iPhone|iPad/i.test(navigator.userAgent);toast(mob?'من قائمة المتصفح اختر ⭐ أو «إضافة للشاشة الرئيسية»':'اضغط Ctrl + D (أو ⌘ + D) لإضافتنا للمفضلة')};
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>$(b.dataset.go).scrollIntoView());
-$('yr').textContent=new Date().getFullYear();
+/* تحديث سنة حقوق النشر تلقائياً كل أول يناير حتى لو ظلت الصفحة مفتوحة */
+function updateFooterYear(){
+  $('yr').textContent=new Date().getFullYear();
+  const now=new Date();
+  const nextYear=new Date(now.getFullYear()+1,0,1,0,0,1);
+  setTimeout(updateFooterYear,Math.max(1000,nextYear.getTime()-now.getTime()));
+}
+updateFooterYear();
 
 /* ===== تجاوب الإعلانات ===== */
 function fitAds(){document.querySelectorAll('.ad-box').forEach(box=>{const w=+box.dataset.w,h=+box.dataset.h,s=Math.min(1,box.clientWidth/w),inner=box.firstElementChild;inner.style.width=w+'px';inner.style.height=h+'px';inner.style.transform=`translateX(-50%) scale(${s})`;box.style.height=h*s+'px'})}
