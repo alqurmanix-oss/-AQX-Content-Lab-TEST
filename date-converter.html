@@ -91,6 +91,11 @@ summary{cursor:pointer;font-weight:800}
 footer{text-align:center;padding:30px 0 110px;color:var(--mut)}
 .visitors{display:inline-block;padding:14px 34px;border-radius:50px;background:linear-gradient(120deg,#fff4d0,#fff);color:#6d4b08;border:2px solid var(--gold);font-weight:800}
 .visitors output{display:block;font-size:2rem}
+.visitor-total{margin-top:8px}
+.visitor-total>span{display:block;font-size:.88rem}
+.visitor-details{display:flex;flex-wrap:wrap;justify-content:center;gap:7px 14px;margin-top:10px;font-size:.78rem;font-weight:700}
+.visitor-details span{white-space:nowrap}
+.visitor-details output{display:inline;font-size:inherit;font-variant-numeric:tabular-nums}
 /* الإعلانات */
 .ad{margin:22px auto;text-align:center;max-width:100%}
 .ad>span.tag{font-size:.7rem;color:var(--mut)}
@@ -323,7 +328,16 @@ setTimeout(closeGate,10000);
 </main>
 
 <footer class="wrap">
-  <div class="visitors">👑 ديوان الزوّار الكرام<output id="visits">…</output></div>
+  <div class="visitors">👑 ديوان الزوّار الكرام
+    <div class="visitor-total"><span>إجمالي الزيارات على AQX</span><output id="visits">…</output></div>
+    <div class="visitor-details">
+      <span>الزوار الفريدون: <output id="visitor-unique">…</output></span>
+      <span>الجلسات: <output id="visitor-sessions">…</output></span>
+      <span>كل الأحداث: <output id="visitor-events">…</output></span>
+      <span>مرات الظهور: <output id="visitor-impressions">…</output></span>
+      <span>التفاعلات: <output id="visitor-interactions">…</output></span>
+    </div>
+  </div>
   <p>مرصد الأزمنة © <span id="yr"></span></p>
 </footer>
 
@@ -567,20 +581,30 @@ updateFooterYear();
 function fitAds(){document.querySelectorAll('.ad-box').forEach(box=>{const w=+box.dataset.w,h=+box.dataset.h,s=Math.min(1,box.clientWidth/w),inner=box.firstElementChild;inner.style.width=w+'px';inner.style.height=h+'px';inner.style.transform=`translateX(-50%) scale(${s})`;box.style.height=h*s+'px'})}
 addEventListener('resize',fitAds);fitAds();
 
-/* ===== عداد الزوار: قراءة فقط وتحديث لحظي عبر AQX Realtime ===== */
+/* ===== إجماليات AQX العامة: قراءة + بث لحظي مباشر ===== */
 (async()=>{
-  const out=$('visits');
-  if(!out)return;
+  const byId=id=>document.getElementById(id);
+  const fields={
+    visits:'total_views',
+    'visitor-unique':'unique_visitors',
+    'visitor-sessions':'total_sessions',
+    'visitor-events':'total_events',
+    'visitor-impressions':'total_impressions',
+    'visitor-interactions':'total_interactions'
+  };
   const projectUrl='https://xzwbfnkwvxqgwctlfyvw.supabase.co';
   const edgeUrl=projectUrl+'/functions/v1/aqx-date-converter-visitors';
   const publishableKey='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh6d2Jmbmt3dnhxZ3djdGxmeXZ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5MjQ5MjEsImV4cCI6MjExMDUwMDkyMX0.gVWz2uju6dhtj1QAFJQcr1Ak9GbWhj7tmGENjd0a8LE';
-  const showCount=row=>{
-    const value=Number(row?.unique_visitors ?? row?.visitors);
-    if(Number.isFinite(value)&&value>=0)out.textContent=value.toLocaleString('en-US');
+  const render=row=>{
+    if(!row)return;
+    Object.entries(fields).forEach(([id,key])=>{
+      const el=byId(id),value=Number(row[key]??0);
+      if(el&&Number.isFinite(value)&&value>=0)el.textContent=value.toLocaleString('en-US');
+    });
   };
   try{
     const response=await fetch(edgeUrl,{method:'GET',cache:'no-store',headers:{Accept:'application/json'}});
-    if(response.ok)showCount(await response.json());
+    if(response.ok)render(await response.json());
   }catch(e){}
 
   const loadRealtime=()=>new Promise((resolve,reject)=>{
@@ -591,32 +615,29 @@ addEventListener('resize',fitAds);fitAds();
     script.onerror=reject;
     document.head.appendChild(script);
   });
-
   try{
     await loadRealtime();
     if(!window.supabase?.createClient)throw new Error('Realtime client unavailable');
     const client=window.supabase.createClient(projectUrl,publishableKey,{
       auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}
     });
-    const channel=client.channel('aqx-date-converter-live-count')
+    const channel=client.channel('aqx-global-visitor-totals')
       .on('postgres_changes',{
-        event:'*',
-        schema:'public',
-        table:'aqx_live_visitor_counts',
-        filter:'page_key=eq.date-converter'
-      },payload=>showCount(payload.new))
+        event:'*',schema:'public',table:'aqx_live_visitor_counts',
+        filter:'page_key=eq.aqx-global'
+      },payload=>render(payload.new))
       .subscribe(status=>{
         if(status==='SUBSCRIBED'){
           client.from('aqx_live_visitor_counts')
-            .select('unique_visitors')
-            .eq('page_key','date-converter')
+            .select('total_views,unique_visitors,total_sessions,total_events,total_impressions,total_interactions')
+            .eq('page_key','aqx-global')
             .maybeSingle()
-            .then(({data,error})=>{if(!error&&data)showCount(data)});
+            .then(({data,error})=>{if(!error&&data)render(data)});
         }
       });
     window.addEventListener('pagehide',()=>client.removeChannel(channel),{once:true});
   }catch(error){
-    console.warn('AQX live visitor updates are temporarily unavailable.');
+    console.warn('AQX live totals are temporarily unavailable.');
   }
 })();
 
