@@ -601,8 +601,18 @@ $("#themeBtn").onclick=()=>{th=(th+1)%3;store.set("theme",th);theme();magic();sa
 const mark=()=>{$("#sfxBtn").classList.toggle("off",!sfxOn);$("#voiceBtn").classList.toggle("off",!voiceOn)};mark();
 $("#sfxBtn").onclick=()=>{sfxOn=!sfxOn;store.set("sfx",+sfxOn);mark();blip()};
 $("#voiceBtn").onclick=()=>{voiceOn=!voiceOn;store.set("voice",+voiceOn);mark();blip();if(voiceOn)say("رجعتلك يا قمر");else window.speechSynthesis?.cancel()};
-$("#shareBtn").onclick=()=>{react("شاركها مع حبايبك");const d={title:document.title,url:location.href};
-  if(navigator.share)navigator.share(d).catch(()=>{});else navigator.clipboard?.writeText(location.href).then(()=>toast("اتنسخ الرابط ✅"))};
+$("#shareBtn").onclick=async()=>{
+  react("انشر الفائدة وشارك الحاسبة");
+  const pageUrl=location.href;
+  const shareText="🧮 جرّب حاسبة AQX الذكية!\n\nأداة سهلة وسريعة تساعدك في إجراء الحسابات واستخدام مجموعة من الأدوات المفيدة في مكان واحد، بتجربة بسيطة وتصميم أنيق.\n\n✨ جرّبها بنفسك وشاركها مع أصدقائك؛ يمكن توفر عليهم وقت وتسهّل عليهم حساباتهم.\n\nافتح الحاسبة الآن:\n"+pageUrl+"\n\nAQX — نقود الرؤية. نصنع التأثير.";
+  const shareData={title:"الحاسبة الذكية AQX",text:shareText,url:pageUrl};
+  if(navigator.share){
+    try{await navigator.share(shareData)}catch(e){if(e.name!=="AbortError")toast("تعذرت المشاركة، حاول مرة أخرى")}
+  }else{
+    try{await navigator.clipboard.writeText(shareText);toast("تم نسخ رسالة المشاركة والرابط ✅")}
+    catch(e){toast("تعذر النسخ من المتصفح")}
+  }
+};
 $("#fullBtn").onclick=()=>{react();document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{})};
 
 /* رابط canonical تلقائي */
