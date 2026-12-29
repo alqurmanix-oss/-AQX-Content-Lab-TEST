@@ -100,7 +100,9 @@ footer{text-align:center;padding:30px 0 110px;color:var(--mut)}
 .native *{max-width:100%}
 /* النافذة المنبثقة الإعلانية */
 #gate{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:rgba(251,240,210,.93);padding:8px;overflow:auto}
-#gate .box{width:min(360px,100%);background:#fff;color:#173a35;border:2px solid #c8962e;border-radius:26px;padding:16px 8px;text-align:center;box-shadow:0 30px 70px -20px rgba(90,60,0,.5);margin:auto}
+#gate .box{position:relative;width:min(360px,100%);background:#fff;color:#173a35;border:2px solid #c8962e;border-radius:26px;padding:16px 8px;text-align:center;box-shadow:0 30px 70px -20px rgba(90,60,0,.5);margin:auto}
+#gate-close{position:absolute;top:8px;left:10px;width:34px;height:34px;border:1px solid #c8962e;border-radius:50%;background:#fff;color:#173a35;font:800 24px/1 Cairo,sans-serif;cursor:pointer;display:grid;place-items:center}
+#gate-close:focus-visible{outline:3px solid #c8962e;outline-offset:2px}
 .bar{height:12px;border-radius:20px;background:#f1e6c8;overflow:hidden;margin:12px 10px 0}
 .bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#0f6b5c,#f4c95d,#1f4e8c);transform-origin:right;animation:fill 10s linear forwards}
 @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -129,6 +131,7 @@ dialog::backdrop{background:rgba(20,80,70,.45);backdrop-filter:blur(5px)}
 <!-- ========== النافذة المنبثقة (10 ثواني) ========== -->
 <div id="gate" role="dialog" aria-modal="true" aria-label="إعلان">
   <div class="box">
+    <button type="button" id="gate-close" aria-label="إغلاق الإعلان" title="إغلاق">×</button>
     <b>✨ لحظات ويُفتح لك المرصد ✨</b><br><small>إعلان</small>
     <div class="ad-box" data-w="300" data-h="250"><div class="ad-inner">
 <script>
@@ -143,7 +146,9 @@ dialog::backdrop{background:rgba(20,80,70,.45);backdrop-filter:blur(5px)}
 <script>
 /* العداد يبدأ قبل تحميل الإعلان حتى لا تعلق النافذة لو تأخر */
 document.body.classList.add('locked');
-setTimeout(function(){document.getElementById('gate').remove();document.body.classList.remove('locked')},10000);
+function closeGate(){var gate=document.getElementById('gate');if(gate)gate.remove();document.body.classList.remove('locked')}
+document.getElementById('gate-close').addEventListener('click',closeGate);
+setTimeout(closeGate,10000);
 </script>
 <script data-cfasync="false" src="https://bicea.org/22/f58a7c9dcb0bff77ad7aa431c5fadd9c"></script>
     </div></div>
@@ -361,7 +366,7 @@ const weekday=t=>new Intl.DateTimeFormat('ar-EG',{weekday:'long',timeZone:'UTC'}
 const gs=t=>{const x=new Date(t);return `${x.getUTCDate()} ${G[x.getUTCMonth()][0]} ${x.getUTCFullYear()} م`};
 const hs=t=>{const p=hijri(t);return `${p.d} ${H[p.m-1][0]} ${p.y} هـ`};
 const cs=t=>{const p=coptic(t);return `${p.d} ${C[p.m-1][0]} ${p.y} ق`};
-const MIN=utc(1900,1,1), MAX=utc(2076,11,1);
+const MIN=utc(1900,1,1), MAX=utc(2077,1,1)-DAY;
 const inRange=t=>t!==null&&t>=MIN&&t<=MAX;
 
 /* ===== القمر ===== */
